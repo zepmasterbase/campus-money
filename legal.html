@@ -1,0 +1,1512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#B8E94B">
+
+  <title>Legal & Policies | Campus Money</title>
+  <meta name="description" content="Read the Campus Money terms of use, privacy policy, cookies policy, ambassador programme terms, affiliate disclosures and important legal information.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --lime: #B8E94B;
+      --lime-dark: #9CCB31;
+      --forest: #17251A;
+      --forest-light: #263B2A;
+      --white: #FFFFFF;
+      --soft: #F5F8F0;
+      --grey: #687267;
+      --border: #E5EBDD;
+      --shadow: 0 18px 55px rgba(23,37,26,.07);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--forest);
+      background: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    .announcement {
+      background: var(--forest);
+      color: white;
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 11px;
+      letter-spacing: .4px;
+    }
+
+    .announcement span {
+      color: var(--lime);
+      font-weight: 800;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      background: rgba(255,255,255,.96);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(15px);
+    }
+
+    .navbar {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--forest);
+      color: var(--lime);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      border: 2px solid var(--lime);
+    }
+
+    .logo small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      color: var(--grey);
+      letter-spacing: 1.7px;
+      font-weight: 700;
+      margin-top: -4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #719A24;
+    }
+
+    .nav-cta {
+      background: var(--lime);
+      padding: 12px 18px;
+      border-radius: 9px;
+      font-weight: 800;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: var(--soft);
+      width: 43px;
+      height: 43px;
+      border-radius: 10px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(184,233,75,.28), transparent 31%),
+        linear-gradient(135deg, #F7FAF2, #FFFFFF 70%);
+      padding: 85px 0 75px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #EDF7D8;
+      color: #587D1C;
+      border: 1px solid #D9EDB1;
+      padding: 8px 13px;
+      border-radius: 100px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #83B82B;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 68px);
+      max-width: 780px;
+      font-weight: 800;
+    }
+
+    h1 span {
+      color: #83B52E;
+    }
+
+    .hero p {
+      color: var(--grey);
+      font-size: 14px;
+      max-width: 650px;
+      margin-top: 20px;
+    }
+
+    .last-updated {
+      margin-top: 25px;
+      display: inline-block;
+      padding: 9px 13px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--grey);
+      font-size: 11px;
+    }
+
+    /* LEGAL CONTENT */
+
+    .legal-section {
+      padding: 75px 0 100px;
+    }
+
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 55px;
+      align-items: start;
+    }
+
+    .legal-nav {
+      position: sticky;
+      top: 110px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      padding: 24px 20px;
+      border-radius: 16px;
+    }
+
+    .legal-nav h3 {
+      font-size: 15px;
+      margin-bottom: 17px;
+    }
+
+    .legal-nav a {
+      display: block;
+      padding: 9px 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--grey);
+      border-bottom: 1px solid #E7EDDF;
+      transition: .2s;
+    }
+
+    .legal-nav a:last-child {
+      border-bottom: 0;
+    }
+
+    .legal-nav a:hover {
+      color: #709B20;
+      padding-left: 4px;
+    }
+
+    .legal-content {
+      min-width: 0;
+    }
+
+    .legal-intro {
+      background: #F7FAF2;
+      border-left: 4px solid var(--lime);
+      border-radius: 0 12px 12px 0;
+      padding: 22px 24px;
+      margin-bottom: 38px;
+      color: #53604F;
+      font-size: 12px;
+    }
+
+    .legal-block {
+      padding: 0 0 37px;
+      margin-bottom: 37px;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 110px;
+    }
+
+    .legal-block:last-child {
+      border-bottom: 0;
+    }
+
+    .section-number {
+      color: #83B52E;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      margin-bottom: 9px;
+    }
+
+    .legal-block h2 {
+      font-size: 25px;
+      margin-bottom: 17px;
+    }
+
+    .legal-block h3 {
+      font-size: 15px;
+      margin: 23px 0 9px;
+      letter-spacing: -.3px;
+    }
+
+    .legal-block p {
+      font-size: 12px;
+      color: #606B5F;
+      margin-bottom: 13px;
+    }
+
+    .legal-block ul,
+    .legal-block ol {
+      padding-left: 21px;
+      margin: 10px 0 17px;
+      color: #606B5F;
+      font-size: 12px;
+    }
+
+    .legal-block li {
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    .legal-block strong {
+      color: var(--forest);
+    }
+
+    .legal-block a {
+      color: #6D9820;
+      text-decoration: underline;
+      overflow-wrap: anywhere;
+    }
+
+    .important-note {
+      background: #F1F7E6;
+      border: 1px solid #DCEBBF;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 18px 0;
+      color: #53604F;
+      font-size: 12px;
+    }
+
+    .warning-note {
+      background: #FFF8E8;
+      border: 1px solid #F2E1B7;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 18px 0;
+      color: #725A26;
+      font-size: 12px;
+    }
+
+    /* CONTACT STRIP */
+
+    .legal-help {
+      background: var(--forest);
+      color: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin-top: 20px;
+    }
+
+    .legal-help h3 {
+      font-size: 22px;
+      margin-bottom: 9px;
+    }
+
+    .legal-help p {
+      font-size: 12px;
+      color: #C4D0C3;
+      margin-bottom: 18px;
+    }
+
+    .legal-help a {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--forest);
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--forest);
+      color: white;
+      padding: 60px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 35px;
+      padding-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: #B9C6B8;
+      font-size: 11px;
+      max-width: 260px;
+      margin-top: 15px;
+      line-height: 1.8;
+    }
+
+    .footer-col h4 {
+      font-size: 11px;
+      margin-bottom: 16px;
+      color: var(--lime);
+    }
+
+    .footer-col a {
+      display: block;
+      color: #B9C6B8;
+      font-size: 11px;
+      margin-bottom: 11px;
+    }
+
+    .footer-col a:hover {
+      color: var(--lime);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.13);
+      padding-top: 21px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: #AAB9A8;
+      font-size: 10px;
+    }
+
+    .footer-bottom span {
+      color: var(--lime);
+    }
+
+    @media(max-width: 900px) {
+      .legal-layout {
+        grid-template-columns: 210px 1fr;
+        gap: 30px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 650px) {
+      .navbar {
+        height: 72px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        padding: 18px 5%;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px 0;
+      }
+
+      .nav-cta {
+        text-align: center;
+        margin-top: 8px;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      .legal-section {
+        padding: 45px 0 70px;
+      }
+
+      .legal-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .legal-nav {
+        position: static;
+      }
+
+      .legal-nav a {
+        padding: 10px 0;
+      }
+
+      .legal-block h2 {
+        font-size: 22px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 16px;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    <span>LEARN · DISCOVER · EARN · BUILD · GROW</span>
+    &nbsp; The student opportunity network.
+  </div>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="container navbar">
+
+      <a href="index.html" class="logo">
+        <div class="logo-mark">CM</div>
+        <div>
+          CAMPUS MONEY
+          <small>STUDENT OPPORTUNITY NETWORK</small>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="earn.html">Earn</a>
+        <a href="brands.html">Brands</a>
+        <a href="kover.html">KOVÉR</a>
+        <a href="contact.html">Contact</a>
+        <a href="earn.html#apply" class="nav-cta">Join Campus Money ↗</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+
+      <div class="eyebrow">
+        <span class="dot"></span>
+        TRANSPARENCY & TRUST
+      </div>
+
+      <h1>
+        Our policies. <span>Your rights.</span>
+      </h1>
+
+      <p>
+        Welcome to the Campus Money legal and policies centre.
+        These documents explain how our platform works, how information
+        is handled, and what students, partners and visitors can expect
+        when using our services.
+      </p>
+
+      <div class="last-updated">
+        Last updated: 29 November 2026
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LEGAL CONTENT -->
+  <section class="legal-section">
+    <div class="container">
+
+      <div class="legal-layout">
+
+        <!-- TABLE OF CONTENTS -->
+        <aside class="legal-nav">
+          <h3>Legal centre</h3>
+          <a href="#terms">1. Terms of Use</a>
+          <a href="#eligibility">2. Eligibility & Accounts</a>
+          <a href="#students">3. Student Programme</a>
+          <a href="#commissions">4. Referral Earnings</a>
+          <a href="#brands">5. Brand Partnerships</a>
+          <a href="#payments">6. Payments & Rewards</a>
+          <a href="#privacy">7. Privacy Policy</a>
+          <a href="#popia">8. POPIA Rights</a>
+          <a href="#cookies">9. Cookies Policy</a>
+          <a href="#intellectual">10. Intellectual Property</a>
+          <a href="#conduct">11. Acceptable Use</a>
+          <a href="#disclaimers">12. Disclaimers</a>
+          <a href="#liability">13. Liability</a>
+          <a href="#termination">14. Suspension</a>
+          <a href="#changes">15. Policy Changes</a>
+          <a href="#law">16. Governing Law</a>
+          <a href="#contact">17. Contact & Complaints</a>
+        </aside>
+
+        <!-- LEGAL DOCUMENT -->
+        <main class="legal-content">
+
+          <div class="legal-intro">
+            <strong>Important information:</strong>
+            Please read these policies carefully before using Campus Money.
+            By accessing the platform, creating an account or participating
+            in an available programme, you acknowledge that these terms
+            apply to your use of the relevant services. Where applicable,
+            you will be asked to provide a separate affirmative acceptance.
+          </div>
+
+          <!-- 1 -->
+          <section class="legal-block" id="terms">
+            <div class="section-number">SECTION 01</div>
+            <h2>Terms of Use</h2>
+
+            <p>
+              Welcome to Campus Money. These Terms of Use govern your
+              access to and use of the Campus Money website, platform,
+              campaigns, student opportunities and related services.
+            </p>
+
+            <p>
+              In these terms, "Campus Money", "we", "our" and "us" refer
+              to the operator of the Campus Money platform. "You" and
+              "your" refer to any visitor, student, user, business,
+              brand or partner accessing our services.
+            </p>
+
+            <p>
+              Campus Money aims to connect students with commercial brands,
+              businesses, opportunities and activities that support the
+              growth of the student economy.
+            </p>
+
+            <h3>Acceptance of these terms</h3>
+
+            <p>
+              By using our website or participating in a programme,
+              you agree to comply with these terms and any additional
+              campaign-specific conditions presented to you.
+            </p>
+
+            <p>
+              If you do not agree with these terms, you should discontinue
+              use of the relevant services.
+            </p>
+
+            <h3>Our services</h3>
+
+            <p>Campus Money may provide services such as:</p>
+
+            <ul>
+              <li>Student ambassador and referral programmes.</li>
+              <li>Brand campaigns and promotional opportunities.</li>
+              <li>Business and student partnership opportunities.</li>
+              <li>Campaign tracking and performance reporting.</li>
+              <li>Student rewards and qualifying earning opportunities.</li>
+              <li>Information, educational resources and community initiatives.</li>
+            </ul>
+
+            <p>
+              Features may change, be added, suspended or discontinued
+              as the platform develops.
+            </p>
+          </section>
+
+          <!-- 2 -->
+          <section class="legal-block" id="eligibility">
+            <div class="section-number">SECTION 02</div>
+            <h2>Eligibility & Accounts</h2>
+
+            <h3>Who may use Campus Money?</h3>
+
+            <p>
+              Users must provide accurate information and meet the
+              eligibility requirements of the particular service or
+              campaign they wish to join.
+            </p>
+
+            <p>
+              Unless a campaign specifies otherwise, users applying for
+              student opportunities should be able to demonstrate a
+              genuine connection to a recognised educational institution
+              or student community.
+            </p>
+
+            <p>
+              Certain campaigns may require participants to be at least
+              18 years old. Where a participant is under 18, participation
+              is permitted only where legally appropriate and with any
+              required parent or guardian consent.
+            </p>
+
+            <h3>Your account responsibilities</h3>
+
+            <ul>
+              <li>Provide accurate and current registration information.</li>
+              <li>Keep your login details confidential.</li>
+              <li>Do not create duplicate or misleading accounts.</li>
+              <li>Notify us if you suspect unauthorised account access.</li>
+              <li>Do not impersonate another student or person.</li>
+              <li>Update your information when it changes.</li>
+            </ul>
+
+            <p>
+              You are responsible for activity conducted through your
+              account, except where applicable law provides otherwise.
+            </p>
+          </section>
+
+          <!-- 3 -->
+          <section class="legal-block" id="students">
+            <div class="section-number">SECTION 03</div>
+            <h2>Student Ambassador Programme</h2>
+
+            <p>
+              Campus Money may invite students to participate in ambassador,
+              referral, promotional and other approved brand campaigns.
+            </p>
+
+            <h3>Applications and approval</h3>
+
+            <p>
+              Submitting an application does not guarantee acceptance,
+              campaign placement, employment, income or payment.
+              Participation may require identity, student-status or
+              other eligibility verification.
+            </p>
+
+            <h3>Participant responsibilities</h3>
+
+            <ul>
+              <li>Promote campaigns honestly and responsibly.</li>
+              <li>Use only approved campaign information and materials.</li>
+              <li>Follow the individual brand's campaign instructions.</li>
+              <li>Disclose referral or affiliate relationships when promoting offers.</li>
+              <li>Respect the rights, privacy and choices of potential customers.</li>
+              <li>Do not make false claims about products, services or earnings.</li>
+              <li>Do not use spam, deceptive advertising or unauthorised automation.</li>
+            </ul>
+
+            <h3>No guaranteed income</h3>
+
+            <p>
+              Campus Money does not promise that any student will earn
+              a particular amount. Results depend on campaign availability,
+              individual performance, customer decisions, verified
+              transactions and applicable campaign conditions.
+            </p>
+
+            <div class="important-note">
+              <strong>Important:</strong> Campus Money opportunities are
+              not a promise of employment, a guaranteed salary or
+              guaranteed investment returns. Any employment relationship
+              must be established separately and expressly.
+            </div>
+          </section>
+
+          <!-- 4 -->
+          <section class="legal-block" id="commissions">
+            <div class="section-number">SECTION 04</div>
+            <h2>Referral Earnings & Commissions</h2>
+
+            <p>
+              Certain campaigns may allow approved participants to earn
+              commissions from qualifying referrals or completed customer
+              transactions.
+            </p>
+
+            <h3>How referral earnings work</h3>
+
+            <p>
+              Where a campaign supports referral tracking, a participant
+              may receive a unique referral link, code or other tracking
+              method. A commission may become payable only when the
+              relevant campaign conditions have been satisfied.
+            </p>
+
+            <h3>Qualifying transactions</h3>
+
+            <p>
+              Unless campaign-specific terms state otherwise, a qualifying
+              transaction must be genuine, attributable to the participant
+              under the campaign's tracking rules, completed and verified,
+              and not cancelled, fraudulent, refunded or reversed.
+            </p>
+
+            <h3>Commission rates</h3>
+
+            <p>
+              Commission rates, fixed rewards, attribution periods,
+              exclusions and other earning conditions are determined
+              separately for each campaign.
+            </p>
+
+            <p>
+              No commission rate should be assumed unless it is expressly
+              published in the applicable campaign terms or confirmed
+              in writing by Campus Money.
+            </p>
+
+            <h3>Commission status</h3>
+
+            <p>A campaign may use the following commission stages:</p>
+
+            <ul>
+              <li><strong>Pending:</strong> A referral or transaction has been recorded but is not yet verified.</li>
+              <li><strong>Approved:</strong> The transaction has passed the applicable verification process.</li>
+              <li><strong>Payable:</strong> The commission is eligible for payment under the campaign rules.</li>
+              <li><strong>Paid:</strong> Payment has been processed to the participant.</li>
+              <li><strong>Rejected or reversed:</strong> The transaction did not qualify or was subsequently cancelled or refunded.</li>
+            </ul>
+
+            <h3>Prohibited referral activity</h3>
+
+            <ul>
+              <li>Purchasing through your own referral link where prohibited by campaign rules.</li>
+              <li>Generating fake clicks, leads, accounts or orders.</li>
+              <li>Manipulating attribution or tracking systems.</li>
+              <li>Using misleading advertising or false product claims.</li>
+              <li>Offering unauthorised discounts or making false promises.</li>
+              <li>Claiming commissions from transactions that did not genuinely occur.</li>
+            </ul>
+
+            <p>
+              We may investigate suspicious activity, withhold disputed
+              commissions while investigating, and reverse commissions
+              that do not satisfy campaign requirements, subject to
+              applicable law and fair procedures.
+            </p>
+
+            <div class="warning-note">
+              <strong>No recruitment-based income:</strong>
+              Campus Money referral earnings are intended to arise from
+              qualifying commercial activity, not merely from recruiting
+              other participants or paying to join a programme.
+            </div>
+          </section>
+
+          <!-- 5 -->
+          <section class="legal-block" id="brands">
+            <div class="section-number">SECTION 05</div>
+            <h2>Brand & Business Partnerships</h2>
+
+            <p>
+              Campus Money may work with independent brands, retailers,
+              service providers, institutions and other commercial
+              partners.
+            </p>
+
+            <h3>Independent partners</h3>
+
+            <p>
+              Unless expressly stated otherwise, partner brands and
+              businesses are independent entities. They are responsible
+              for their own products, services, pricing, descriptions,
+              stock, customer service, warranties, delivery and fulfilment.
+            </p>
+
+            <h3>Campaign-specific conditions</h3>
+
+            <p>
+              Each campaign may have its own eligibility requirements,
+              commission structure, promotional guidelines, timeframes,
+              exclusions and verification process.
+            </p>
+
+            <p>
+              Where a campaign's specific conditions conflict with
+              general platform guidance, the applicable campaign
+              conditions will govern that campaign to the extent
+              permitted by law.
+            </p>
+
+            <h3>Partner responsibilities</h3>
+
+            <p>
+              Partners are responsible for supplying accurate campaign
+              information and honouring the commitments they make
+              directly to customers and participants.
+            </p>
+
+            <p>
+              A partnership listing does not automatically constitute
+              an endorsement or guarantee by Campus Money.
+            </p>
+          </section>
+
+          <!-- 6 -->
+          <section class="legal-block" id="payments">
+            <div class="section-number">SECTION 06</div>
+            <h2>Payments, Rewards & Withdrawals</h2>
+
+            <p>
+              Payment methods, minimum withdrawal thresholds, processing
+              periods, supported currencies and payment requirements
+              may vary by campaign and location.
+            </p>
+
+            <h3>Payment requirements</h3>
+
+            <p>
+              Participants must provide accurate payment details and
+              any legally required verification information before
+              payments can be processed.
+            </p>
+
+            <h3>Payment processing</h3>
+
+            <p>
+              Payment processing may depend on third-party financial
+              institutions, payment service providers and banking
+              networks. Processing times may therefore vary.
+            </p>
+
+            <h3>Taxes</h3>
+
+            <p>
+              Participants are responsible for understanding and
+              complying with their personal tax obligations relating
+              to income or rewards received through the platform.
+            </p>
+
+            <h3>Separate rewards and digital assets</h3>
+
+            <p>
+              Any promotional points, rewards, tokens, wallet balances
+              or digital assets made available through a Campus Money
+              programme are governed by their own applicable terms.
+              They are not automatically equivalent to cash, deposits,
+              bank balances or guaranteed redeemable value.
+            </p>
+
+            <div class="important-note">
+              Campus Money does not represent that every displayed reward,
+              token or account balance is immediately withdrawable.
+              Availability, redemption and transfer rights depend on
+              the specific programme and its published conditions.
+            </div>
+          </section>
+
+          <!-- 7 -->
+          <section class="legal-block" id="privacy">
+            <div class="section-number">SECTION 07</div>
+            <h2>Privacy Policy</h2>
+
+            <p>
+              We respect your privacy and aim to handle personal
+              information responsibly and transparently.
+            </p>
+
+            <h3>Information we may collect</h3>
+
+            <p>Depending on how you use Campus Money, we may collect:</p>
+
+            <ul>
+              <li>Name and contact information.</li>
+              <li>Email address and telephone number.</li>
+              <li>Student or institutional information supplied during applications.</li>
+              <li>Account registration and authentication information.</li>
+              <li>Campaign applications, referrals and transaction records.</li>
+              <li>Payment details necessary to process approved payouts.</li>
+              <li>Technical information such as device, browser and usage data.</li>
+              <li>Communications and support enquiries.</li>
+            </ul>
+
+            <p>
+              We aim to collect only information that is relevant and
+              reasonably necessary for the purposes explained in this policy.
+            </p>
+
+            <h3>Why we use personal information</h3>
+
+            <ul>
+              <li>To create and manage user accounts.</li>
+              <li>To assess applications and eligibility.</li>
+              <li>To administer student and brand campaigns.</li>
+              <li>To track qualifying referrals and transactions.</li>
+              <li>To verify commissions and process payments.</li>
+              <li>To provide customer support and respond to enquiries.</li>
+              <li>To maintain platform security and prevent fraud.</li>
+              <li>To comply with legal and regulatory obligations.</li>
+              <li>To improve the performance and usability of our services.</li>
+            </ul>
+
+            <h3>Sharing information</h3>
+
+            <p>
+              We may share relevant information with service providers
+              and partners where necessary for legitimate platform
+              operations, such as campaign administration, referral
+              verification, payment processing, hosting, security and
+              customer support.
+            </p>
+
+            <p>
+              Where information is shared with a brand to administer
+              a campaign, we aim to limit the information to what is
+              necessary for that purpose.
+            </p>
+
+            <p>
+              We may also disclose information where required by law,
+              a competent authority or a valid legal process.
+            </p>
+
+            <h3>Data storage and security</h3>
+
+            <p>
+              We use reasonable technical and organisational safeguards
+              intended to protect personal information against
+              unauthorised access, loss, misuse, alteration or disclosure.
+            </p>
+
+            <p>
+              No online system can be guaranteed completely secure.
+              Users should protect their account credentials and report
+              suspected security incidents promptly.
+            </p>
+
+            <h3>Retention</h3>
+
+            <p>
+              Personal information is retained only for as long as
+              reasonably necessary for the purposes for which it was
+              collected, subject to legal, accounting, contractual
+              and dispute-resolution requirements.
+            </p>
+
+            <h3>Third-party services</h3>
+
+            <p>
+              Campus Money may use third-party services for hosting,
+              authentication, analytics, communications and payment
+              processing. Those services may process information under
+              their own privacy terms and security practices.
+            </p>
+
+            <h3>International transfers</h3>
+
+            <p>
+              Some service providers may process or store information
+              outside South Africa. Where this occurs, we aim to ensure
+              that applicable legal requirements for cross-border
+              transfers are satisfied.
+            </p>
+          </section>
+
+          <!-- 8 -->
+          <section class="legal-block" id="popia">
+            <div class="section-number">SECTION 08</div>
+            <h2>Your Privacy Rights & POPIA</h2>
+
+            <p>
+              Where applicable, the South African Protection of Personal
+              Information Act 4 of 2013 (POPIA) governs the processing
+              of personal information by responsible parties.
+            </p>
+
+            <p>Subject to applicable law, you may have the right to:</p>
+
+            <ul>
+              <li>Request access to personal information we hold about you.</li>
+              <li>Request correction or updating of inaccurate information.</li>
+              <li>Request deletion or destruction where legally appropriate.</li>
+              <li>Object to certain forms of processing.</li>
+              <li>Object to direct marketing communications.</li>
+              <li>Withdraw consent where processing is based on consent.</li>
+              <li>Raise a complaint with the relevant Information Regulator.</li>
+            </ul>
+
+            <p>
+              These rights are subject to legal limitations and other
+              applicable requirements. We may need to verify your identity
+              before responding to a request.
+            </p>
+
+            <p>
+              To make a privacy request, contact:
+              <a href="mailto:hello@campusmoney.xyz">hello@campusmoney.xyz</a>
+              with the subject line "Privacy Request".
+            </p>
+
+            <p>
+              You may also contact the South African Information Regulator
+              through its official website:
+              <a href="https://inforegulator.org.za/" target="_blank" rel="noopener">
+                inforegulator.org.za
+              </a>.
+            </p>
+
+            <div class="important-note">
+              The final production version of this policy should identify
+              the actual legal entity responsible for processing personal
+              information, its Information Officer and the appropriate
+              privacy contact details.
+            </div>
+          </section>
+
+          <!-- 9 -->
+          <section class="legal-block" id="cookies">
+            <div class="section-number">SECTION 09</div>
+            <h2>Cookies Policy</h2>
+
+            <p>
+              Campus Money may use cookies and similar technologies
+              to support website functionality and improve the user
+              experience.
+            </p>
+
+            <h3>What cookies may do</h3>
+
+            <ul>
+              <li>Remember preferences and session information.</li>
+              <li>Support account login and security.</li>
+              <li>Understand website performance and usage.</li>
+              <li>Help measure campaign and referral activity.</li>
+            </ul>
+
+            <p>
+              Some cookies may be provided by third-party services
+              integrated into the website.
+            </p>
+
+            <h3>Managing cookies</h3>
+
+            <p>
+              You can manage or delete cookies through your browser
+              settings. Disabling certain cookies may affect website
+              functionality.
+            </p>
+
+            <p>
+              Where legally required, non-essential cookies or similar
+              technologies will be used only after obtaining the
+              appropriate consent.
+            </p>
+          </section>
+
+          <!-- 10 -->
+          <section class="legal-block" id="intellectual">
+            <div class="section-number">SECTION 10</div>
+            <h2>Intellectual Property</h2>
+
+            <p>
+              Unless otherwise stated, Campus Money's website design,
+              original text, branding, graphics, logos, platform
+              materials and other original content are owned by or
+              licensed to the relevant rights holder.
+            </p>
+
+            <p>
+              You may not copy, reproduce, distribute, modify or
+              commercially exploit our protected materials without
+              prior written permission, except where permitted by law.
+            </p>
+
+            <h3>Partner trademarks</h3>
+
+            <p>
+              Third-party brand names, logos, product images and
+              trademarks remain the property of their respective owners.
+              Their appearance on Campus Money does not transfer
+              ownership to us.
+            </p>
+
+            <h3>Approved campaign materials</h3>
+
+            <p>
+              Participants may use campaign assets only within the
+              permission and guidelines provided for the relevant
+              campaign. Permission may be withdrawn or expire when
+              a campaign ends.
+            </p>
+          </section>
+
+          <!-- 11 -->
+          <section class="legal-block" id="conduct">
+            <div class="section-number">SECTION 11</div>
+            <h2>Acceptable Use</h2>
+
+            <p>
+              You agree to use Campus Money responsibly and lawfully.
+              You must not:
+            </p>
+
+            <ul>
+              <li>Use the platform for fraud, scams or unlawful activity.</li>
+              <li>Submit false, misleading or impersonated information.</li>
+              <li>Attempt to access accounts or systems without authorisation.</li>
+              <li>Interfere with platform security or normal operation.</li>
+              <li>Upload malicious software or harmful content.</li>
+              <li>Manipulate referral tracking, orders or commission records.</li>
+              <li>Harass, threaten, discriminate against or exploit other users.</li>
+              <li>Use the platform to distribute unsolicited or deceptive promotions.</li>
+              <li>Infringe another person's intellectual property or privacy rights.</li>
+            </ul>
+
+            <p>
+              We may investigate suspected misuse and take proportionate
+              action where necessary to protect users, partners and
+              platform operations.
+            </p>
+          </section>
+
+          <!-- 12 -->
+          <section class="legal-block" id="disclaimers">
+            <div class="section-number">SECTION 12</div>
+            <h2>Disclaimers</h2>
+
+            <h3>Platform information</h3>
+
+            <p>
+              Information on Campus Money is provided for general
+              informational and programme-administration purposes.
+              We aim to keep information accurate and current, but
+              we do not guarantee that every listing, description,
+              opportunity or campaign detail will always be complete
+              or available.
+            </p>
+
+            <h3>Third-party products and services</h3>
+
+            <p>
+              Product purchases, service agreements, warranties,
+              delivery arrangements and customer disputes involving
+              independent partners are generally governed by the
+              agreement between the customer and the relevant provider,
+              subject to applicable consumer protection laws.
+            </p>
+
+            <h3>No financial or investment advice</h3>
+
+            <p>
+              Campus Money does not provide personal financial,
+              investment, tax or legal advice merely by publishing
+              earning opportunities, rewards or general educational
+              information.
+            </p>
+
+            <h3>No guaranteed opportunities</h3>
+
+            <p>
+              The availability of a campaign, student position,
+              commission or partnership is not guaranteed.
+              Campaigns may have limited places, dates, stock,
+              geographical restrictions or other conditions.
+            </p>
+          </section>
+
+          <!-- 13 -->
+          <section class="legal-block" id="liability">
+            <div class="section-number">SECTION 13</div>
+            <h2>Limitation of Liability</h2>
+
+            <p>
+              To the extent permitted by applicable law, Campus Money
+              is not responsible for indirect or consequential losses
+              arising from circumstances outside our reasonable control,
+              including third-party service interruptions, partner
+              conduct, unauthorised activity by third parties or
+              inaccurate information supplied by users or partners.
+            </p>
+
+            <p>
+              Nothing in these terms excludes or limits any liability,
+              right or remedy that cannot lawfully be excluded or limited.
+            </p>
+
+            <p>
+              Nothing in these terms is intended to remove consumer
+              protections, privacy rights or other mandatory legal
+              protections available under applicable law.
+            </p>
+          </section>
+
+          <!-- 14 -->
+          <section class="legal-block" id="termination">
+            <div class="section-number">SECTION 14</div>
+            <h2>Account Suspension & Termination</h2>
+
+            <p>
+              We may restrict, suspend or terminate access to a user
+              account or campaign where reasonably necessary, including
+              where:
+            </p>
+
+            <ul>
+              <li>These terms or campaign rules have been materially breached.</li>
+              <li>Fraudulent or abusive activity is suspected or established.</li>
+              <li>Required verification cannot be completed.</li>
+              <li>Continued access creates a security, legal or operational risk.</li>
+              <li>A programme or service is discontinued.</li>
+            </ul>
+
+            <p>
+              Where appropriate and legally permissible, we will provide
+              notice and an opportunity to address the issue.
+            </p>
+
+            <p>
+              Termination does not automatically remove rights or
+              obligations that arose before termination. Outstanding
+              payments will be assessed under the applicable campaign
+              rules and law.
+            </p>
+          </section>
+
+          <!-- 15 -->
+          <section class="legal-block" id="changes">
+            <div class="section-number">SECTION 15</div>
+            <h2>Changes to These Policies</h2>
+
+            <p>
+              We may update these terms and policies to reflect changes
+              in our services, legal requirements, technology, commercial
+              arrangements or operating practices.
+            </p>
+
+            <p>
+              Updated documents will be published on this page with a
+              revised date. Where a change materially affects users,
+              we will take reasonable steps to provide notice or obtain
+              renewed consent where required by law.
+            </p>
+
+            <p>
+              Your continued use of the relevant services after an
+              update takes effect is subject to the updated terms,
+              to the extent permitted by applicable law.
+            </p>
+          </section>
+
+          <!-- 16 -->
+          <section class="legal-block" id="law">
+            <div class="section-number">SECTION 16</div>
+            <h2>Governing Law & Disputes</h2>
+
+            <p>
+              These terms are intended to be governed by the laws of
+              the Republic of South Africa, subject to any mandatory
+              consumer, privacy or other legal protections that apply
+              in the country where a user resides.
+            </p>
+
+            <p>
+              We encourage users to contact us first so that concerns
+              can be reviewed and, where possible, resolved informally.
+            </p>
+
+            <p>
+              Nothing in this section prevents a user from exercising
+              a right to approach a court, regulator, ombud or other
+              competent dispute-resolution body.
+            </p>
+          </section>
+
+          <!-- 17 -->
+          <section class="legal-block" id="contact">
+            <div class="section-number">SECTION 17</div>
+            <h2>Contact & Complaints</h2>
+
+            <p>
+              For questions about these terms, student programmes,
+              brand campaigns, privacy or account-related matters,
+              contact the Campus Money team.
+            </p>
+
+            <h3>General enquiries</h3>
+
+            <p>
+              Email:
+              <a href="mailto:hello@campusmoney.xyz">hello@campusmoney.xyz</a>
+            </p>
+
+            <p>
+              Website:
+              <a href="index.html">Campus Money</a>
+            </p>
+
+            <h3>Privacy enquiries</h3>
+
+            <p>
+              Please use the subject line "Privacy Request" when
+              contacting us about personal information, access,
+              correction or deletion requests.
+            </p>
+
+            <div class="legal-help">
+              <h3>Need clarification?</h3>
+              <p>
+                If you have a question about our terms, campaigns or
+                privacy practices, contact our team. We're here to help.
+              </p>
+              <a href="contact.html">Contact Campus Money →</a>
+            </div>
+
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">CM</div>
+            <div>
+              CAMPUS MONEY
+              <small style="color:#AAB9A8;">STUDENT OPPORTUNITY NETWORK</small>
+            </div>
+          </a>
+
+          <p>
+            Connecting students to brands, businesses and opportunities.
+            Building a more connected and empowered student economy.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="earn.html">Earn Opportunities</a>
+          <a href="brands.html">Partner Brands</a>
+          <a href="kover.html">KOVÉR Campaign</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get Involved</h4>
+          <a href="earn.html#apply">Join Campus Money</a>
+          <a href="brands.html">Become a Partner</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#terms">Terms of Use</a>
+          <a href="#privacy">Privacy Policy</a>
+          <a href="#cookies">Cookies Policy</a>
+          <a href="#commissions">Referral Terms</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>© <span id="year"></span> Campus Money. All rights reserved.</div>
+        <div>LEARN · DISCOVER · EARN · BUILD · GROW</div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // MOBILE NAVIGATION
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // CURRENT YEAR
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
