@@ -1,0 +1,1619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17251A">
+
+  <title>About Campus Money | Building the Future of the Student Economy</title>
+
+  <meta name="description" content="Campus Money is building a future digital currency for Africa's student economy while connecting students globally to earning opportunities, partnerships and income-generating activities.">
+
+  <meta name="keywords" content="Campus Money, student economy, student earning opportunities, student ambassadors, African student economy, digital currency, KOVÉR">
+
+  <meta property="og:title" content="About Campus Money">
+  <meta property="og:description" content="Building the future of the student economy. Starting in Africa. Connecting students globally.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #17251A;
+      --green-light: #243B29;
+      --lime: #B8E94B;
+      --lime-dark: #A5D638;
+      --white: #FFFFFF;
+      --cream: #F7F8F3;
+      --text: #17251A;
+      --muted: #687269;
+      --border: #E6EAE2;
+      --dark: #101A12;
+      --radius: 22px;
+      --shadow: 0 18px 55px rgba(23, 37, 26, .08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      white-space: nowrap;
+    }
+
+    .brand img {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+    }
+
+    .brand-fallback {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: var(--lime);
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: #526054;
+      transition: .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--green);
+    }
+
+    .nav-links .nav-cta {
+      background: var(--lime);
+      color: var(--green);
+      padding: 12px 19px;
+      border-radius: 30px;
+      font-weight: 800;
+    }
+
+    .nav-links .nav-cta:hover {
+      background: var(--lime-dark);
+      transform: translateY(-2px);
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(184,233,75,.16), transparent 28%),
+        linear-gradient(135deg, #17251A 0%, #203927 55%, #111D14 100%);
+      color: white;
+      padding: 110px 0 115px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border: 1px solid rgba(184,233,75,.14);
+      border-radius: 50%;
+      right: -140px;
+      bottom: -280px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border: 1px solid rgba(184,233,75,.10);
+      border-radius: 50%;
+      right: 30px;
+      bottom: -200px;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--lime);
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 25px;
+      height: 2px;
+      background: var(--lime);
+    }
+
+    .hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(43px, 6vw, 75px);
+      line-height: 1.08;
+      letter-spacing: -3px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: var(--lime);
+    }
+
+    .hero-description {
+      color: rgba(255,255,255,.77);
+      max-width: 700px;
+      font-size: 17px;
+      line-height: 1.85;
+      margin-bottom: 34px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 23px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: .25s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--lime);
+      color: var(--green);
+    }
+
+    .btn-primary:hover {
+      background: var(--lime-dark);
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.35);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,.1);
+    }
+
+    /* INTRO */
+
+    .intro {
+      padding: 105px 0;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 75px;
+      align-items: center;
+    }
+
+    .section-label {
+      color: #75952F;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(31px, 4vw, 46px);
+      line-height: 1.2;
+      letter-spacing: -1.8px;
+      margin-bottom: 22px;
+    }
+
+    .section-copy {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
+    .intro-card {
+      background: var(--cream);
+      border-radius: 28px;
+      padding: 42px;
+      position: relative;
+      overflow: hidden;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .intro-card::after {
+      content: "CM";
+      position: absolute;
+      right: -10px;
+      bottom: -65px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 190px;
+      font-weight: 800;
+      color: rgba(23,37,26,.045);
+      line-height: 1;
+    }
+
+    .intro-card .big-quote {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 30px;
+      line-height: 1.35;
+      font-weight: 800;
+      letter-spacing: -1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .intro-card .big-quote span {
+      color: #779C2F;
+    }
+
+    .intro-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 23px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* TWO MISSIONS */
+
+    .vision {
+      padding: 100px 0;
+      background: var(--cream);
+    }
+
+    .center-heading {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 55px;
+    }
+
+    .center-heading .section-copy {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .vision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 23px;
+    }
+
+    .vision-card {
+      border-radius: 25px;
+      padding: 40px;
+      background: white;
+      border: 1px solid var(--border);
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .vision-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .vision-card.africa {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+
+    .vision-tag {
+      display: inline-block;
+      padding: 7px 12px;
+      background: var(--lime);
+      color: var(--green);
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .vision-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 29px;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+
+    .vision-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .vision-card.africa p {
+      color: rgba(255,255,255,.72);
+    }
+
+    .vision-card .vision-foot {
+      margin-top: 24px;
+      font-weight: 800;
+      font-size: 12px;
+      color: #779C2F;
+    }
+
+    .vision-card.africa .vision-foot {
+      color: var(--lime);
+    }
+
+    /* MISSION STATEMENT */
+
+    .mission {
+      background: white;
+      padding: 105px 0;
+      text-align: center;
+    }
+
+    .mission-inner {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .mission h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(32px, 4vw, 49px);
+      line-height: 1.2;
+      letter-spacing: -1.8px;
+      margin-bottom: 22px;
+    }
+
+    .mission h2 span {
+      color: #779C2F;
+    }
+
+    .mission p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    /* EARNING JOURNEY */
+
+    .journey {
+      padding: 105px 0;
+      background: var(--cream);
+    }
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+    }
+
+    .journey-card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 27px 20px;
+      transition: .25s;
+      background: white;
+    }
+
+    .journey-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+      border-color: var(--lime);
+    }
+
+    .journey-number {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: var(--lime);
+      color: var(--green);
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 23px;
+    }
+
+    .journey-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .journey-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* KOVER AMBASSADOR PROGRAMME */
+
+    .ambassador {
+      padding: 105px 0;
+      background: var(--green);
+      color: white;
+      overflow: hidden;
+    }
+
+    .ambassador-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .ambassador .section-label {
+      color: var(--lime);
+    }
+
+    .ambassador h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(34px, 4vw, 48px);
+      line-height: 1.17;
+      letter-spacing: -1.8px;
+      margin-bottom: 20px;
+    }
+
+    .ambassador h2 span {
+      color: var(--lime);
+    }
+
+    .ambassador-copy {
+      color: rgba(255,255,255,.72);
+      font-size: 14px;
+      line-height: 1.9;
+      margin-bottom: 25px;
+    }
+
+    .ambassador .btn {
+      margin-top: 8px;
+    }
+
+    .commission-card {
+      background: #203927;
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 30px;
+      border-radius: 24px;
+    }
+
+    .commission-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .commission-subtitle {
+      color: rgba(255,255,255,.6);
+      font-size: 12px;
+      margin-bottom: 25px;
+    }
+
+    .commission-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .stat-box {
+      padding: 20px;
+      background: rgba(255,255,255,.06);
+      border-radius: 16px;
+    }
+
+    .stat-box strong {
+      display: block;
+      color: var(--lime);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 35px;
+      line-height: 1.2;
+      margin-bottom: 5px;
+    }
+
+    .stat-box span {
+      color: rgba(255,255,255,.68);
+      font-size: 11px;
+    }
+
+    .steps {
+      list-style: none;
+      display: grid;
+      gap: 15px;
+    }
+
+    .steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      color: rgba(255,255,255,.82);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .commission-note {
+      color: rgba(255,255,255,.52);
+      font-size: 10px;
+      line-height: 1.7;
+      margin-top: 22px;
+      padding-top: 17px;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+
+    /* WHO WE CONNECT */
+
+    .community {
+      padding: 105px 0;
+    }
+
+    .community-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .community-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .community-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: white;
+      transition: .2s;
+    }
+
+    .community-item:hover {
+      border-color: var(--lime);
+      transform: translateX(4px);
+    }
+
+    .community-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: var(--lime);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .community-item h3 {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .community-item p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    /* VALUES */
+
+    .values {
+      background: var(--cream);
+      padding: 105px 0;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .value-card {
+      padding: 30px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      transition: .25s;
+    }
+
+    .value-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .value-symbol {
+      color: #789C31;
+      font-size: 25px;
+      font-weight: 800;
+      margin-bottom: 17px;
+    }
+
+    .value-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .value-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* FINAL CTA */
+
+    .final-cta {
+      padding: 90px 0;
+    }
+
+    .cta-panel {
+      background: var(--lime);
+      border-radius: 28px;
+      padding: 65px 35px;
+      text-align: center;
+    }
+
+    .cta-panel h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+      color: var(--green);
+      margin-bottom: 16px;
+    }
+
+    .cta-panel p {
+      max-width: 620px;
+      margin: 0 auto 25px;
+      color: rgba(23,37,26,.76);
+      font-size: 14px;
+    }
+
+    .cta-panel .btn {
+      background: var(--green);
+      color: white;
+    }
+
+    .cta-panel .btn:hover {
+      background: #263D2B;
+      transform: translateY(-3px);
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #101A12;
+      color: white;
+      padding: 65px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 50px;
+      padding-bottom: 45px;
+    }
+
+    .footer-brand p {
+      color: rgba(255,255,255,.58);
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 340px;
+      margin-top: 18px;
+    }
+
+    .footer-column h4 {
+      color: var(--lime);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 19px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: rgba(255,255,255,.7);
+      font-size: 13px;
+      margin-bottom: 12px;
+      transition: .2s;
+    }
+
+    .footer-column a:hover {
+      color: var(--lime);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: rgba(255,255,255,.45);
+      font-size: 11px;
+    }
+
+    .footer-bottom a {
+      color: rgba(255,255,255,.65);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 950px) {
+      .journey-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .intro-grid,
+      .ambassador-grid,
+      .community-grid {
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        padding: 13px 0;
+      }
+
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      .nav-links {
+        width: 100%;
+        gap: 17px;
+        overflow-x: auto;
+        padding-bottom: 5px;
+        white-space: nowrap;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .nav-links .nav-cta {
+        padding: 9px 14px;
+      }
+
+      .hero {
+        padding: 80px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .intro,
+      .vision,
+      .mission,
+      .journey,
+      .ambassador,
+      .community,
+      .values {
+        padding: 75px 0;
+      }
+
+      .intro-grid,
+      .vision-grid,
+      .ambassador-grid,
+      .community-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-card {
+        padding: 32px;
+        min-height: 280px;
+      }
+
+      .vision-card {
+        padding: 30px;
+        min-height: auto;
+      }
+
+      .journey-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .commission-card {
+        padding: 24px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 20px;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+
+      .cta-panel {
+        padding: 48px 23px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .journey-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-brand {
+        grid-column: auto;
+      }
+
+      .commission-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-inner">
+
+      <a href="index.html" class="brand">
+        <img
+          src="assets/campus-money-logo.png"
+          alt="Campus Money logo"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
+        >
+        <span class="brand-fallback" style="display:none;">CM</span>
+        <span>Campus Money</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="opportunities.html">Opportunities</a>
+        <a href="contact.html">Contact</a>
+        <a href="auth.html" class="nav-cta">Join the Network</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="eyebrow">The Future of the Student Economy</div>
+
+        <h1>
+          Building the future of the student economy.
+          <span>Starting in Africa. Connecting the world.</span>
+        </h1>
+
+        <p class="hero-description">
+          Campus Money is building a future digital currency for
+          Africa's student economy while creating a global platform
+          where students can discover earning opportunities, connect
+          with businesses and brands, and turn their potential into income.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="auth.html" class="btn btn-primary">Join Campus Money →</a>
+          <a href="opportunities.html" class="btn btn-outline">Explore Opportunities</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- OUR STORY -->
+  <section class="intro">
+    <div class="container">
+      <div class="intro-grid">
+
+        <div>
+          <div class="section-label">Who We Are</div>
+
+          <h2 class="section-title">
+            Students are more than future employees.
+          </h2>
+
+          <p class="section-copy">
+            Students are creators, entrepreneurs, marketers,
+            ambassadors, service providers and emerging business leaders.
+            They have skills to offer, ideas to develop and ambitions
+            that deserve opportunities.
+          </p>
+
+          <p class="section-copy">
+            But having potential is not always enough. Students need
+            access to opportunities, connections and practical ways
+            to earn while studying and building their futures.
+          </p>
+
+          <p class="section-copy">
+            Campus Money is being built to help make those connections.
+            Our platform focuses on finding earning opportunities for
+            students globally, while our longer-term vision is to
+            introduce a digital currency designed for Africa's student economy.
+          </p>
+        </div>
+
+        <div class="intro-card">
+          <div class="section-label">Our Belief</div>
+
+          <div class="big-quote">
+            Your campus is more than a place to study.
+            <span>It's a place to discover, earn and build.</span>
+          </div>
+
+          <p>
+            Your Campus. Your Money. Your Opportunities.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- AFRICA + GLOBAL VISION -->
+  <section class="vision">
+    <div class="container">
+
+      <div class="center-heading">
+        <div class="section-label">One Vision. Two Connected Directions.</div>
+
+        <h2 class="section-title">
+          Built for Africa. Open to the world.
+        </h2>
+
+        <p class="section-copy">
+          Campus Money has an African economic vision and a global
+          opportunity mission. Both are connected by one belief:
+          students should have more ways to participate in the economy.
+        </p>
+      </div>
+
+      <div class="vision-grid">
+
+        <div class="vision-card africa">
+          <div class="vision-tag">African Student Economy</div>
+
+          <h3>A future digital currency for Africa's students.</h3>
+
+          <p>
+            Our long-term vision is to develop Campus Money as a
+            digital currency designed to support and power the African
+            student economy.
+          </p>
+
+          <p style="margin-top:14px;">
+            We envision a connected ecosystem where student activity,
+            earning opportunities, businesses and economic participation
+            can contribute to a stronger student economy across Africa.
+          </p>
+
+          <div class="vision-foot">
+            A new vision for the African student economy.
+          </div>
+        </div>
+
+        <div class="vision-card">
+          <div class="vision-tag">Global Student Network</div>
+
+          <h3>Earning opportunities for students everywhere.</h3>
+
+          <p>
+            Campus Money is also a global platform for students who
+            want to earn, whether they are studying in Africa or
+            anywhere else in the world.
+          </p>
+
+          <p style="margin-top:14px;">
+            Through approved ambassador programmes, referrals,
+            brand partnerships and other earning opportunities,
+            students can discover ways to generate income and
+            develop real-world experience.
+          </p>
+
+          <div class="vision-foot">
+            Opportunities without borders.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- OUR MISSION -->
+  <section class="mission">
+    <div class="container">
+      <div class="mission-inner">
+
+        <div class="section-label">Our Mission</div>
+
+        <h2>
+          Make it easier for students to
+          <span>find opportunities to earn.</span>
+        </h2>
+
+        <p>
+          We want to connect students with businesses, brands,
+          organisations and opportunities that recognise their
+          potential and give them practical ways to participate
+          in the economy.
+          <br><br>
+          Whether a student is earning through a referral programme,
+          becoming a brand ambassador, promoting a product or
+          discovering another approved opportunity, Campus Money
+          aims to make those possibilities easier to find.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- THE JOURNEY -->
+  <section class="journey">
+    <div class="container">
+
+      <div class="center-heading">
+        <div class="section-label">The Campus Money Journey</div>
+
+        <h2 class="section-title">
+          Discover. Connect. Earn. Build. Grow.
+        </h2>
+
+        <p class="section-copy">
+          A simple journey designed to help students move from
+          discovering opportunities to building their own futures.
+        </p>
+      </div>
+
+      <div class="journey-grid">
+
+        <div class="journey-card">
+          <div class="journey-number">01</div>
+          <h3>Discover</h3>
+          <p>
+            Find earning opportunities, programmes, partnerships
+            and ways to get involved.
+          </p>
+        </div>
+
+        <div class="journey-card">
+          <div class="journey-number">02</div>
+          <h3>Connect</h3>
+          <p>
+            Connect with businesses, brands, organisations and
+            people creating opportunities.
+          </p>
+        </div>
+
+        <div class="journey-card">
+          <div class="journey-number">03</div>
+          <h3>Earn</h3>
+          <p>
+            Participate in approved opportunities and earn through
+            your skills, referrals and contributions.
+          </p>
+        </div>
+
+        <div class="journey-card">
+          <div class="journey-number">04</div>
+          <h3>Build</h3>
+          <p>
+            Develop experience, grow your network and create
+            new possibilities for yourself.
+          </p>
+        </div>
+
+        <div class="journey-card">
+          <div class="journey-number">05</div>
+          <h3>Grow</h3>
+          <p>
+            Expand your opportunities and contribute to a stronger
+            global student economy.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CAMPUS MONEY X KOVER -->
+  <section class="ambassador">
+    <div class="container">
+      <div class="ambassador-grid">
+
+        <div>
+          <div class="section-label">A Real Earning Opportunity</div>
+
+          <h2>
+            Campus Money × KOVÉR:
+            <span>Share. Refer. Earn.</span>
+          </h2>
+
+          <p class="ambassador-copy">
+            The Campus Money × KOVÉR Student Ambassador Programme
+            demonstrates how students can access earning opportunities
+            through brand partnerships.
+          </p>
+
+          <p class="ambassador-copy">
+            Approved student ambassadors receive unique referral codes.
+            They share those codes with potential customers and earn
+            commissions when qualifying purchases are completed.
+          </p>
+
+          <a href="auth.html" class="btn btn-primary">
+            Register to Join →
+          </a>
+        </div>
+
+        <div class="commission-card">
+
+          <div class="commission-heading">
+            How the Ambassador Programme Works
+          </div>
+
+          <p class="commission-subtitle">
+            Campus Money × KOVÉR Student Ambassador Programme
+          </p>
+
+          <div class="commission-stats">
+
+            <div class="stat-box">
+              <strong>5%</strong>
+              <span>Discount for qualifying customers</span>
+            </div>
+
+            <div class="stat-box">
+              <strong>$10</strong>
+              <span>Commission per verified completed order</span>
+            </div>
+
+          </div>
+
+          <ol class="steps">
+
+            <li>
+              <span class="step-number">1</span>
+              <span>
+                Register with Campus Money and apply to become
+                an approved student ambassador.
+              </span>
+            </li>
+
+            <li>
+              <span class="step-number">2</span>
+              <span>
+                Receive your unique referral code once approved.
+              </span>
+            </li>
+
+            <li>
+              <span class="step-number">3</span>
+              <span>
+                Share your code with friends, classmates and
+                potential KOVÉR customers.
+              </span>
+            </li>
+
+            <li>
+              <span class="step-number">4</span>
+              <span>
+                Customers receive 5% off qualifying KOVÉR watches
+                when they purchase using your code.
+              </span>
+            </li>
+
+            <li>
+              <span class="step-number">5</span>
+              <span>
+                Earn $10 for every verified, completed qualifying
+                order referred through your code.
+              </span>
+            </li>
+
+          </ol>
+
+          <p class="commission-note">
+            Referral activity and commissions are tracked. Eligible
+            commissions become payable once the qualifying order
+            is confirmed and fulfilled, subject to programme terms,
+            approval and applicable payout requirements.
+          </p>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- WHO WE CONNECT -->
+  <section class="community">
+    <div class="container">
+      <div class="community-grid">
+
+        <div>
+          <div class="section-label">A Connected Ecosystem</div>
+
+          <h2 class="section-title">
+            An economy created around student opportunity.
+          </h2>
+
+          <p class="section-copy">
+            A stronger student economy needs more than students alone.
+            It needs businesses, brands, institutions and partners
+            willing to create meaningful opportunities.
+          </p>
+
+          <p class="section-copy">
+            Campus Money aims to bring these groups together through
+            a growing network built around earning, collaboration
+            and economic participation.
+          </p>
+
+        </div>
+
+        <div class="community-list">
+
+          <div class="community-item">
+            <div class="community-icon">S</div>
+            <div>
+              <h3>Students</h3>
+              <p>
+                Discover earning opportunities, become ambassadors,
+                develop skills and build experience.
+              </p>
+            </div>
+          </div>
+
+          <div class="community-item">
+            <div class="community-icon">B</div>
+            <div>
+              <h3>Businesses & Brands</h3>
+              <p>
+                Reach student communities, promote products,
+                build partnerships and access emerging talent.
+              </p>
+            </div>
+          </div>
+
+          <div class="community-item">
+            <div class="community-icon">U</div>
+            <div>
+              <h3>Universities & Colleges</h3>
+              <p>
+                Help students connect their education with
+                practical opportunities and real-world experience.
+              </p>
+            </div>
+          </div>
+
+          <div class="community-item">
+            <div class="community-icon">P</div>
+            <div>
+              <h3>Global Partners</h3>
+              <p>
+                Collaborate with a growing student network
+                and create opportunities across borders.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- OUR VALUES -->
+  <section class="values">
+    <div class="container">
+
+      <div class="center-heading">
+        <div class="section-label">What We Believe</div>
+
+        <h2 class="section-title">
+          The principles behind Campus Money.
+        </h2>
+
+        <p class="section-copy">
+          We believe students should have more ways to participate
+          in the economy and create opportunities for themselves.
+        </p>
+      </div>
+
+      <div class="values-grid">
+
+        <div class="value-card">
+          <div class="value-symbol">01</div>
+          <h3>Opportunity Without Borders</h3>
+          <p>
+            Students around the world should be able to discover
+            opportunities beyond their immediate surroundings.
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-symbol">02</div>
+          <h3>Student Economic Power</h3>
+          <p>
+            We believe students can be active contributors to
+            the economy, not just consumers of education.
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-symbol">03</div>
+          <h3>Skills Have Value</h3>
+          <p>
+            Every student has something to contribute.
+            Skills, creativity and initiative deserve recognition.
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-symbol">04</div>
+          <h3>Innovation for Africa</h3>
+          <p>
+            We believe in building a future digital currency
+            vision that supports Africa's student economy.
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-symbol">05</div>
+          <h3>Partnership Creates Possibility</h3>
+          <p>
+            Students, businesses and institutions can create
+            greater opportunities when they work together.
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-symbol">06</div>
+          <h3>Build for the Future</h3>
+          <p>
+            We are focused on creating an ecosystem that can
+            grow with students and the next generation.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="container">
+
+      <div class="cta-panel">
+
+        <h2>
+          Your campus. Your money. Your opportunities.
+        </h2>
+
+        <p>
+          Whether you are studying in Africa or anywhere else in
+          the world, Campus Money is building a network to help
+          you discover opportunities, connect and earn.
+        </p>
+
+        <a href="auth.html" class="btn">
+          Join the Campus Money Network →
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+
+          <a href="index.html" class="brand">
+            <img
+              src="assets/campus-money-logo.png"
+              alt="Campus Money logo"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
+            >
+            <span class="brand-fallback" style="display:none;">CM</span>
+            <span style="color:white;">Campus Money</span>
+          </a>
+
+          <p>
+            Building the future of the student economy.
+            A future digital currency vision for Africa,
+            and earning opportunities for students globally.
+            <br><br>
+            Your Campus. Your Money. Your Opportunities.
+          </p>
+
+        </div>
+
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="opportunities.html">Opportunities</a>
+          <a href="auth.html">Join Campus Money</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Connect</h4>
+          <a href="https://x.com/campusmoneyhq?s=11" target="_blank" rel="noopener noreferrer">Follow us on X</a>
+          <a href="https://t.me/+jYcKKBNCIMoyZjY0" target="_blank" rel="noopener noreferrer">Join our Telegram</a>
+          <a href="contact.html">Business Partnerships</a>
+          <a href="contact.html">Campus Ambassadors</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <span>
+          © <span id="year"></span> Campus Money. All rights reserved.
+        </span>
+
+        <span>
+          <a href="privacy.html">Privacy Policy</a>
+          &nbsp; · &nbsp;
+          <a href="terms.html">Terms & Conditions</a>
+        </span>
+
+      </div>
+
+    </div>
+  </footer>
+
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
