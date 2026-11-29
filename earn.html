@@ -2,1563 +2,1026 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#B8E94B">
-  <meta name="description" content="Discover student earning opportunities with Campus Money. Join campaigns, refer customers, promote brands and earn from verified sales.">
-  <title>Earn | Campus Money</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --lime: #B8E94B;
-      --lime-dark: #91BD29;
-      --forest: #17251A;
-      --green: #355C32;
-      --white: #FFFFFF;
-      --soft: #F5F8F0;
-      --text: #17251A;
-      --muted: #687368;
-      --border: #E5EBDD;
-      --shadow: 0 15px 45px rgba(23,37,26,.07);
-      --radius: 20px;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--white);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    .container {
-      width: min(1160px, 90%);
-      margin: auto;
-    }
-
-    .top-strip {
-      background: var(--forest);
-      color: white;
-      text-align: center;
-      padding: 9px 15px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255,255,255,.96);
-      backdrop-filter: blur(15px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .navbar {
-      min-height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -1px;
-    }
-
-    .brand img {
-      width: 43px;
-      height: 43px;
-      object-fit: contain;
-    }
-
-    .brand span {
-      color: var(--green);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .nav-links a {
-      transition: .2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--lime-dark);
-    }
-
-    .nav-cta,
-    .btn {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      border: none;
-      border-radius: 100px;
-      padding: 14px 23px;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-      transition: .25s;
-    }
-
-    .nav-cta,
-    .btn-primary {
-      background: var(--lime);
-      color: var(--forest);
-    }
-
-    .nav-cta:hover,
-    .btn-primary:hover {
-      background: var(--lime-dark);
-      transform: translateY(-2px);
-    }
-
-    .btn-dark {
-      background: var(--forest);
-      color: white;
-    }
-
-    .btn-dark:hover {
-      background: var(--green);
-      transform: translateY(-2px);
-    }
-
-    .menu-toggle {
-      display: none;
-      border: 0;
-      background: var(--soft);
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-size: 20px;
-      cursor: pointer;
-    }
-
-    .hero {
-      background:
-        radial-gradient(circle at 85% 20%, rgba(184,233,75,.35), transparent 30%),
-        linear-gradient(135deg, #F7FAF2, #FFFFFF 65%);
-      padding: 95px 0 85px;
-      overflow: hidden;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 65px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #EDF7D9;
-      color: var(--green);
-      border-radius: 100px;
-      padding: 8px 13px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.3px;
-      margin-bottom: 23px;
-    }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      background: var(--lime-dark);
-      border-radius: 50%;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.12;
-      letter-spacing: -1.5px;
-    }
-
-    h1 {
-      font-size: clamp(43px, 6vw, 69px);
-      margin-bottom: 23px;
-      max-width: 650px;
-    }
-
-    h1 span {
-      color: #83AF27;
-    }
-
-    .hero-copy {
-      color: var(--muted);
-      max-width: 520px;
-      font-size: 16px;
-      margin-bottom: 30px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-note {
-      margin-top: 22px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .hero-visual {
-      position: relative;
-      min-height: 420px;
-      border-radius: 28px;
-      background: var(--lime);
-      padding: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .hero-visual::before {
-      content: "";
-      position: absolute;
-      width: 300px;
-      height: 300px;
-      border: 1px solid rgba(23,37,26,.15);
-      border-radius: 50%;
-    }
-
-    .hero-visual::after {
-      content: "";
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      border: 1px solid rgba(23,37,26,.15);
-      border-radius: 50%;
-    }
-
-    .earning-card {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 340px;
-      padding: 28px;
-      background: white;
-      border-radius: 22px;
-      box-shadow: 0 25px 65px rgba(23,37,26,.16);
-      transform: rotate(-3deg);
-    }
-
-    .earning-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 30px;
-    }
-
-    .earning-card-top strong {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px;
-    }
-
-    .earning-icon {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      background: var(--lime);
-      border-radius: 12px;
-      font-size: 19px;
-    }
-
-    .earning-label {
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .earning-amount {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 39px;
-      font-weight: 800;
-      letter-spacing: -2px;
-      margin: 5px 0 18px;
-    }
-
-    .earning-status {
-      display: inline-block;
-      background: #EDF7D9;
-      color: #426D24;
-      border-radius: 100px;
-      padding: 7px 11px;
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-    .earning-bottom {
-      display: flex;
-      justify-content: space-between;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-      margin-top: 20px;
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    .floating-note {
-      position: absolute;
-      z-index: 3;
-      background: white;
-      border-radius: 13px;
-      padding: 13px 16px;
-      font-size: 11px;
-      font-weight: 800;
-      box-shadow: var(--shadow);
-    }
-
-    .note-one {
-      top: 35px;
-      right: 15px;
-    }
-
-    .note-two {
-      bottom: 35px;
-      left: 10px;
-    }
-
-    .trust-strip {
-      border-bottom: 1px solid var(--border);
-      padding: 24px 0;
-    }
-
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      text-align: center;
-    }
-
-    .trust-item strong {
-      display: block;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      margin-bottom: 3px;
-    }
-
-    .trust-item span {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    section {
-      padding: 90px 0;
-    }
-
-    .section-heading {
-      max-width: 650px;
-      margin-bottom: 42px;
-    }
-
-    .section-heading.center {
-      text-align: center;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(31px, 4vw, 45px);
-      margin-bottom: 15px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .opportunity-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .opportunity-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      background: white;
-      transition: .3s;
-    }
-
-    .opportunity-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow);
-      border-color: var(--lime);
-    }
-
-    .card-icon {
-      width: 53px;
-      height: 53px;
-      display: grid;
-      place-items: center;
-      border-radius: 16px;
-      background: #F0F7E3;
-      font-size: 24px;
-      margin-bottom: 23px;
-    }
-
-    .opportunity-card h3 {
-      font-size: 19px;
-      margin-bottom: 11px;
-      letter-spacing: -.5px;
-    }
-
-    .opportunity-card p {
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 20px;
-    }
-
-    .text-link {
-      color: #628D20;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .featured {
-      background: var(--soft);
-    }
-
-    .campaign {
-      display: grid;
-      grid-template-columns: .95fr 1.05fr;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 27px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .campaign-image {
-      min-height: 420px;
-      background: #111;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .campaign-image img {
-      width: 100%;
-      height: 100%;
-      position: absolute;
-      inset: 0;
-      object-fit: cover;
-    }
-
-    .campaign-image .image-placeholder {
-      color: white;
-      text-align: center;
-      padding: 35px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .campaign-image .image-placeholder strong {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 40px;
-      letter-spacing: 5px;
-    }
-
-    .campaign-content {
-      padding: 45px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .campaign-tag {
-      display: inline-block;
-      width: fit-content;
-      background: #EDF7D9;
-      color: #537A25;
-      padding: 8px 12px;
-      border-radius: 100px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      margin-bottom: 20px;
-    }
-
-    .campaign-content h2 {
-      font-size: clamp(29px, 4vw, 43px);
-      margin-bottom: 16px;
-    }
-
-    .campaign-content p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-
-    .campaign-list {
-      list-style: none;
-      margin-bottom: 25px;
-    }
-
-    .campaign-list li {
-      font-size: 12px;
-      margin: 11px 0;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-
-    .check {
-      width: 19px;
-      height: 19px;
-      flex-shrink: 0;
-      background: var(--lime);
-      color: var(--forest);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 11px;
-      font-weight: 900;
-    }
-
-    .campaign-small {
-      margin-top: 13px;
-      font-size: 10px !important;
-      color: #858D81 !important;
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .step {
-      padding: 25px 20px;
-      border-radius: 18px;
-      background: var(--soft);
-    }
-
-    .step-number {
-      width: 37px;
-      height: 37px;
-      background: var(--lime);
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      margin-bottom: 21px;
-    }
-
-    .step h3 {
-      font-size: 16px;
-      margin-bottom: 10px;
-      letter-spacing: -.4px;
-    }
-
-    .step p {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .commission-section {
-      background: var(--forest);
-      color: white;
-    }
-
-    .commission-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 60px;
-    }
-
-    .commission-section .eyebrow {
-      background: rgba(184,233,75,.13);
-      color: var(--lime);
-    }
-
-    .commission-section h2 {
-      font-size: clamp(33px, 4vw, 47px);
-      margin-bottom: 18px;
-    }
-
-    .commission-section p {
-      color: #C4CEC1;
-      font-size: 13px;
-      max-width: 500px;
-    }
-
-    .commission-example {
-      background: #243627;
-      border: 1px solid rgba(255,255,255,.12);
-      padding: 30px;
-      border-radius: 22px;
-    }
-
-    .commission-example h3 {
-      font-size: 17px;
-      margin-bottom: 8px;
-      letter-spacing: -.5px;
-    }
-
-    .commission-example > p {
-      font-size: 11px;
-      margin-bottom: 25px;
-    }
-
-    .example-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 0;
-      border-bottom: 1px solid rgba(255,255,255,.1);
-      font-size: 12px;
-    }
-
-    .example-row strong {
-      color: var(--lime);
-    }
-
-    .example-total {
-      padding-top: 20px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .example-total strong {
-      font-size: 25px;
-      color: var(--lime);
-      display: block;
-      margin-top: 5px;
-    }
-
-    .disclaimer {
-      font-size: 10px !important;
-      color: #AEBBAA !important;
-      margin-top: 15px;
-    }
-
-    .eligibility {
-      background: #F7FAF2;
-    }
-
-    .eligibility-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 45px;
-      align-items: center;
-    }
-
-    .eligibility h2 {
-      font-size: 38px;
-      margin-bottom: 17px;
-    }
-
-    .eligibility p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 20px;
-    }
-
-    .eligibility-list {
-      list-style: none;
-    }
-
-    .eligibility-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px 0;
-      font-size: 12px;
-      font-weight: 600;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .eligibility-box {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 32px;
-      box-shadow: var(--shadow);
-    }
-
-    .eligibility-box h3 {
-      font-size: 21px;
-      margin-bottom: 12px;
-    }
-
-    .eligibility-box p {
-      font-size: 12px;
-    }
-
-    .eligibility-box .btn {
-      width: 100%;
-      margin-top: 5px;
-    }
-
-    .faq-list {
-      max-width: 800px;
-      margin: auto;
-    }
-
-    details {
-      border-bottom: 1px solid var(--border);
-      padding: 20px 0;
-    }
-
-    summary {
-      cursor: pointer;
-      list-style: none;
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    summary::-webkit-details-marker {
-      display: none;
-    }
-
-    summary::after {
-      content: "+";
-      font-size: 21px;
-      color: #83AF27;
-    }
-
-    details[open] summary::after {
-      content: "−";
-    }
-
-    details p {
-      color: var(--muted);
-      font-size: 12px;
-      padding-top: 13px;
-      max-width: 700px;
-    }
-
-    .final-cta {
-      background: var(--lime);
-      padding: 75px 0;
-      text-align: center;
-    }
-
-    .final-cta h2 {
-      font-size: clamp(33px, 5vw, 52px);
-      margin-bottom: 15px;
-    }
-
-    .final-cta p {
-      max-width: 550px;
-      margin: 0 auto 25px;
-      font-size: 13px;
-      color: #40522A;
-    }
-
-    .final-cta .btn {
-      background: var(--forest);
-      color: white;
-    }
-
-    footer {
-      background: #111C13;
-      color: white;
-      padding: 55px 0 25px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1fr;
-      gap: 35px;
-      padding-bottom: 40px;
-    }
-
-    .footer-brand {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 15px;
-    }
-
-    .footer-brand span {
-      color: var(--lime);
-    }
-
-    .footer-about {
-      max-width: 280px;
-      color: #AEBBAA;
-      font-size: 11px;
-    }
-
-    .footer-column h4 {
-      font-size: 12px;
-      margin-bottom: 17px;
-      color: var(--lime);
-    }
-
-    .footer-column a {
-      display: block;
-      font-size: 11px;
-      color: #C0C9BD;
-      margin: 11px 0;
-    }
-
-    .footer-column a:hover {
-      color: var(--lime);
-    }
-
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,.1);
-      padding-top: 22px;
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      color: #91A08F;
-      font-size: 10px;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media(max-width: 900px) {
-      .hero-grid,
-      .campaign,
-      .commission-grid,
-      .eligibility-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-visual {
-        min-height: 370px;
-      }
-
-      .opportunity-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .steps-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .campaign-image {
-        min-height: 340px;
-      }
-
-      .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media(max-width: 650px) {
-      .navbar {
-        min-height: 68px;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-cta {
-        display: none;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 68px;
-        left: 0;
-        width: 100%;
-        background: white;
-        padding: 22px 5%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .hero {
-        padding: 65px 0;
-      }
-
-      h1 {
-        font-size: 44px;
-      }
-
-      section {
-        padding: 65px 0;
-      }
-
-      .trust-grid {
-        grid-template-columns: 1fr;
-        gap: 17px;
-      }
-
-      .opportunity-grid,
-      .steps-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .campaign-content {
-        padding: 28px;
-      }
-
-      .campaign-image {
-        min-height: 270px;
-      }
-
-      .hero-visual {
-        min-height: 340px;
-        padding: 20px;
-      }
-
-      .earning-card {
-        padding: 22px;
-      }
-
-      .earning-amount {
-        font-size: 34px;
-      }
-
-      .note-one {
-        right: 5px;
-      }
-
-      .note-two {
-        left: 5px;
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 25px;
-      }
-
-      .footer-grid > div:first-child {
-        grid-column: 1 / -1;
-      }
-
-      .footer-bottom {
-        flex-direction: column;
-      }
-    }
-
-    @media(prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#B8E94B">
+<meta name="description" content="Discover ways to earn with Campus Money. Explore brand ambassador campaigns, content creation, campus opportunities and student projects.">
+<title>Earn with Campus Money | Turn Opportunities Into Earnings</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+  --lime:#B8E94B;
+  --lime-dark:#91C92E;
+  --forest:#17251A;
+  --forest-light:#263B28;
+  --white:#FFFFFF;
+  --soft:#F5F8F0;
+  --soft-green:#EAF3D9;
+  --text:#19231A;
+  --muted:#697469;
+  --border:#E4EBDD;
+  --font:'Inter',sans-serif;
+  --heading:'Plus Jakarta Sans',sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--font);background:var(--white);color:var(--text);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+.container{width:min(1160px,90%);margin:auto}
+
+.eyebrow{
+ display:inline-flex;align-items:center;gap:9px;
+ color:#648D25;font-size:10px;font-weight:900;
+ letter-spacing:2px;text-transform:uppercase
+}
+.eyebrow:before{content:"";width:22px;height:2px;background:var(--lime-dark)}
+.section-title{
+ font-family:var(--heading);font-size:clamp(32px,5vw,53px);
+ line-height:1.12;letter-spacing:-2px;font-weight:800
+}
+.section-subtitle{
+ color:var(--muted);font-size:15px;line-height:1.85;
+ max-width:620px;margin-top:17px
+}
+.lime-text{color:#78A923}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ padding:15px 22px;border-radius:9px;font-size:12px;
+ font-weight:800;border:1px solid transparent;transition:.25s
+}
+.btn-primary{background:var(--lime);color:var(--forest)}
+.btn-primary:hover{background:#C9F47A;transform:translateY(-3px);box-shadow:0 12px 28px #9bcf3b35}
+.btn-dark{background:var(--forest);color:white}
+.btn-dark:hover{background:#2B422C;transform:translateY(-3px)}
+.btn-outline{border-color:#D5DFCD;color:var(--forest);background:white}
+.btn-outline:hover{border-color:var(--lime-dark);background:var(--soft)}
+.btn-white{background:white;color:var(--forest)}
+.btn-white:hover{background:var(--soft);transform:translateY(-3px)}
+
+/* NAVIGATION */
+.navbar{
+ position:fixed;top:0;width:100%;z-index:1000;
+ background:rgba(255,255,255,.94);backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border)
+}
+.nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{
+ width:43px;height:43px;border-radius:50%;background:var(--forest);
+ color:var(--lime);display:grid;place-items:center;
+ font-family:var(--heading);font-size:14px;font-weight:900;
+ border:2px solid var(--lime)
+}
+.brand-text strong{display:block;font-size:15px;font-weight:900;letter-spacing:.3px}
+.brand-text span{display:block;color:#829079;font-size:9px;letter-spacing:1.8px;text-transform:uppercase;margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a:not(.btn){font-size:12px;font-weight:700;color:#536052;transition:.2s}
+.nav-links a:not(.btn):hover,.nav-links a.active{color:#6E9E1E}
+.nav-actions{display:flex;gap:10px}
+.nav-actions .btn{padding:12px 16px}
+.menu-toggle{display:none;border:0;background:none;font-size:22px;color:var(--forest)}
+
+/* HERO */
+.hero{
+ position:relative;overflow:hidden;padding:155px 0 105px;
+ background:
+ radial-gradient(circle at 88% 22%,#DDF4B8 0,transparent 27%),
+ linear-gradient(120deg,#F7FAF2 0%,#FFFFFF 62%,#EFF7E5 100%)
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.hero-content{position:relative;z-index:2}
+.hero-label{
+ display:inline-flex;align-items:center;gap:9px;
+ background:#EAF4D9;border:1px solid #D8E9BD;
+ color:#587D20;padding:10px 14px;border-radius:30px;
+ font-size:10px;font-weight:900;letter-spacing:1.3px;
+ text-transform:uppercase;margin-bottom:25px
+}
+.hero-label i{font-size:8px}
+.hero h1{
+ font-family:var(--heading);font-size:clamp(45px,6.4vw,76px);
+ line-height:1.02;letter-spacing:-4px;font-weight:800
+}
+.hero h1 span{color:#78A923}
+.hero-description{
+ max-width:570px;color:#657164;font-size:15px;
+ line-height:1.9;margin:25px 0 30px
+}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.hero-note{
+ display:flex;align-items:center;gap:10px;
+ color:#75816F;font-size:11px;margin-top:26px
+}
+.hero-note i{color:#7DAE2D}
+.hero-visual{position:relative;min-height:480px}
+.hero-photo{
+ position:absolute;inset:0;border-radius:22px;overflow:hidden;
+ background:
+ linear-gradient(0deg,rgba(19,38,20,.2),transparent 50%),
+ url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85') center/cover;
+ box-shadow:0 25px 65px #20351b20
+}
+.hero-float{
+ position:absolute;background:white;padding:17px 20px;
+ border-radius:13px;box-shadow:0 15px 40px #24351d20;
+ border:1px solid var(--border)
+}
+.hero-float.top{top:28px;left:-28px}
+.hero-float.bottom{right:-22px;bottom:28px}
+.float-icon{
+ width:35px;height:35px;background:#EDF6DF;border-radius:9px;
+ display:grid;place-items:center;color:#6D9E25;margin-bottom:10px
+}
+.hero-float strong{font-size:13px;display:block}
+.hero-float span{font-size:10px;color:var(--muted);display:block;margin-top:5px}
+
+/* VALUE STRIP */
+.value-strip{background:var(--forest);padding:23px 0;color:white}
+.strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.strip-item{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;color:#E5EDE0}
+.strip-item i{color:var(--lime);font-size:18px}
+
+/* INTRO */
+.intro{padding:105px 0}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.intro-copy p{font-size:14px;line-height:1.9;color:var(--muted);margin-top:18px}
+.intro-card{
+ background:var(--soft);border:1px solid var(--border);
+ border-radius:18px;padding:35px
+}
+.intro-card-icon{
+ width:55px;height:55px;border-radius:14px;background:var(--lime);
+ color:var(--forest);display:grid;place-items:center;font-size:22px;margin-bottom:24px
+}
+.intro-card h3{font-family:var(--heading);font-size:23px;line-height:1.3}
+.intro-card p{font-size:13px;color:var(--muted);line-height:1.8;margin-top:12px}
+.intro-card ul{list-style:none;display:grid;gap:13px;margin-top:23px}
+.intro-card li{font-size:12px;font-weight:700;display:flex;align-items:center;gap:10px}
+.intro-card li i{color:#79A92C}
+
+/* OPPORTUNITIES */
+.opportunities{padding:100px 0;background:var(--soft)}
+.section-heading{text-align:center;margin-bottom:48px}
+.section-heading .section-subtitle{margin-left:auto;margin-right:auto}
+.opportunity-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.opportunity-card{
+ background:white;border:1px solid var(--border);border-radius:15px;
+ padding:30px;transition:.3s;position:relative;overflow:hidden
+}
+.opportunity-card:hover{transform:translateY(-6px);border-color:#B8D987;box-shadow:0 18px 40px #263b2810}
+.opportunity-icon{
+ width:52px;height:52px;border-radius:13px;background:#EDF5E2;
+ color:#709F28;display:grid;place-items:center;font-size:20px;margin-bottom:22px
+}
+.opportunity-card h3{font-family:var(--heading);font-size:19px;margin-bottom:11px}
+.opportunity-card p{font-size:12px;line-height:1.85;color:var(--muted)}
+.opportunity-card a{display:inline-flex;align-items:center;gap:8px;margin-top:21px;font-size:11px;font-weight:900;color:#6D9D25}
+.opportunity-card a:hover{gap:13px}
+.opportunity-tag{
+ display:inline-block;background:#F0F5E9;color:#668A2C;
+ border-radius:30px;padding:7px 10px;font-size:9px;
+ font-weight:900;text-transform:uppercase;letter-spacing:.8px;margin-bottom:17px
+}
+
+/* FEATURED CAMPAIGN */
+.featured{padding:105px 0}
+.featured-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}
+.featured-top .section-subtitle{max-width:440px;margin-bottom:4px}
+.campaign-banner{
+ background:var(--forest);border-radius:20px;overflow:hidden;
+ display:grid;grid-template-columns:1fr 1fr;color:white
+}
+.campaign-copy{padding:48px}
+.campaign-label{
+ display:inline-flex;background:#31462B;color:var(--lime);
+ padding:8px 12px;border-radius:30px;font-size:9px;
+ font-weight:900;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:22px
+}
+.campaign-copy h3{
+ font-family:var(--heading);font-size:clamp(30px,4vw,43px);
+ line-height:1.12;letter-spacing:-1.5px
+}
+.campaign-copy h3 span{color:var(--lime)}
+.campaign-copy p{color:#C1CEBC;font-size:13px;line-height:1.9;margin:19px 0 25px}
+.campaign-photo{
+ min-height:390px;
+ background:
+ linear-gradient(90deg,rgba(23,37,26,.15),transparent),
+ url('https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1200&q=85') center/cover
+}
+.watch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:25px}
+.watch-card{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:white}
+.watch-image{height:220px;background:#F2F4EF;display:grid;place-items:center;overflow:hidden}
+.watch-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.watch-card:hover .watch-image img{transform:scale(1.04)}
+.watch-info{padding:20px}
+.watch-info small{font-size:9px;color:#829078;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+.watch-info h4{font-family:var(--heading);font-size:17px;margin:8px 0}
+.watch-price{font-weight:900;font-size:15px;color:#668F24}
+.watch-info p{font-size:11px;color:var(--muted);line-height:1.7;margin:10px 0 17px}
+.watch-info a{font-size:10px;font-weight:900;color:var(--forest);display:inline-flex;gap:8px;align-items:center}
+.watch-info a:hover{color:#76A52A}
+.campaign-disclaimer{
+ margin-top:20px;padding:16px 18px;border-radius:10px;
+ background:#F7F9F4;color:#6D7869;font-size:10px;line-height:1.8;
+ border:1px solid var(--border)
+}
+
+/* HOW IT WORKS */
+.how{padding:100px 0;background:#F6F8F3}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.step-card{background:white;border:1px solid var(--border);border-radius:13px;padding:25px}
+.step-number{font-family:var(--heading);font-size:35px;color:#83B52F;font-weight:900;margin-bottom:20px}
+.step-card h3{font-size:15px;margin-bottom:10px}
+.step-card p{font-size:11px;color:var(--muted);line-height:1.8}
+
+/* EARNINGS */
+.earnings{padding:100px 0}
+.earnings-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.earnings-list{display:grid;gap:14px;margin-top:28px}
+.earning-row{display:flex;gap:13px;padding:17px;border:1px solid var(--border);border-radius:11px}
+.earning-row i{color:#78A72A;margin-top:3px}
+.earning-row strong{display:block;font-size:12px;margin-bottom:5px}
+.earning-row span{display:block;font-size:10px;line-height:1.7;color:var(--muted)}
+.earning-panel{
+ background:var(--soft);border:1px solid var(--border);
+ border-radius:17px;padding:35px
+}
+.earning-panel-icon{
+ width:55px;height:55px;background:var(--lime);color:var(--forest);
+ border-radius:14px;display:grid;place-items:center;font-size:23px;margin-bottom:23px
+}
+.earning-panel h3{font-family:var(--heading);font-size:24px;line-height:1.3}
+.earning-panel p{font-size:12px;color:var(--muted);line-height:1.9;margin-top:13px}
+.earning-panel .small-print{font-size:10px;border-top:1px solid var(--border);padding-top:17px;margin-top:20px}
+
+/* COMMUNITY */
+.community{padding:100px 0;background:var(--forest);color:white}
+.community-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:center}
+.community-photo{
+ min-height:390px;border-radius:17px;
+ background:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1100&q=85') center/cover
+}
+.community .eyebrow{color:var(--lime)}
+.community .section-subtitle{color:#C0CCBB}
+.community-points{display:grid;gap:20px;margin-top:28px}
+.community-point{display:flex;gap:14px}
+.community-point i{color:var(--lime);font-size:17px;margin-top:3px}
+.community-point strong{font-size:13px;display:block;margin-bottom:5px}
+.community-point p{font-size:11px;line-height:1.8;color:#BBC9B6}
+
+/* FAQ */
+.faq{padding:100px 0}
+.faq-list{max-width:820px;margin:40px auto 0;display:grid;gap:12px}
+.faq-item{border:1px solid var(--border);border-radius:11px;background:white;overflow:hidden}
+.faq-question{
+ width:100%;padding:19px 20px;display:flex;justify-content:space-between;
+ align-items:center;gap:15px;background:white;border:0;text-align:left;
+ color:var(--text);font-size:13px;font-weight:800
+}
+.faq-question i{color:#77A52A;transition:.2s}
+.faq-answer{display:none;padding:0 20px 19px;color:var(--muted);font-size:12px;line-height:1.8}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question i{transform:rotate(180deg)}
+
+/* CTA */
+.final-cta{
+ padding:90px 0;text-align:center;
+ background:linear-gradient(120deg,#EAF5D9,#F8FAF5)
+}
+.final-cta h2{
+ font-family:var(--heading);font-size:clamp(35px,5.5vw,59px);
+ line-height:1.1;letter-spacing:-2px;max-width:800px;margin:20px auto
+}
+.final-cta p{font-size:13px;line-height:1.9;color:var(--muted);max-width:560px;margin:0 auto 28px}
+
+/* FOOTER */
+footer{background:#142117;color:white;padding:55px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:50px;padding-bottom:38px}
+.footer-about p{font-size:11px;line-height:1.9;color:#B3C0AE;max-width:310px;margin-top:16px}
+.footer-col h4{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:19px;color:var(--lime)}
+.footer-col a{display:block;font-size:11px;color:#B3C0AE;margin-bottom:13px;transition:.2s}
+.footer-col a:hover{color:var(--lime)}
+.footer-bottom{border-top:1px solid #344334;padding-top:22px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#A6B3A1;font-size:10px}
+.footer-bottom span{color:var(--lime)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* MOBILE */
+@media(max-width:900px){
+ .hero-grid,.intro-grid,.earnings-grid,.community-grid{gap:35px}
+ .steps-grid{grid-template-columns:repeat(2,1fr)}
+ .campaign-copy{padding:35px}
+}
+@media(max-width:700px){
+ .nav-inner{height:68px}
+ .menu-toggle{display:block}
+ .nav-actions{display:none}
+ .nav-links{
+  display:none;position:absolute;top:68px;left:0;width:100%;
+  background:white;border-bottom:1px solid var(--border);
+  padding:24px 5%;flex-direction:column;align-items:stretch;gap:21px
+ }
+ .nav-links.active{display:flex}
+ .nav-links a:not(.btn){font-size:14px}
+ .nav-links .btn{width:100%}
+ .hero{padding:125px 0 75px}
+ .hero-grid,.intro-grid,.earnings-grid,.community-grid{grid-template-columns:1fr}
+ .hero h1{letter-spacing:-2.5px}
+ .hero-description{font-size:13px}
+ .hero-buttons{flex-direction:column}
+ .hero-buttons .btn{width:100%}
+ .hero-visual{min-height:340px;margin:10px 10px 0}
+ .hero-float.top{left:-10px}
+ .hero-float.bottom{right:-10px}
+ .strip-grid{grid-template-columns:1fr 1fr;gap:18px}
+ .strip-item{font-size:10px}
+ .intro,.opportunities,.featured,.how,.earnings,.community,.faq{padding:75px 0}
+ .opportunity-grid{grid-template-columns:1fr}
+ .featured-top{display:block}
+ .campaign-banner{grid-template-columns:1fr}
+ .campaign-copy{padding:30px}
+ .campaign-photo{min-height:260px;grid-row:1}
+ .watch-grid{grid-template-columns:1fr}
+ .watch-image{height:260px}
+ .steps-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .step-card{padding:19px 15px}
+ .community-photo{min-height:300px}
+ .earning-panel{padding:25px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:30px 20px}
+ .footer-about{grid-column:1/-1}
+ .footer-bottom{flex-direction:column}
+}
+@media(max-width:390px){
+ .brand-text strong{font-size:13px}
+ .brand-mark{width:38px;height:38px}
+ .steps-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
 
 <body>
 
-  <div class="top-strip">
-    YOUR CAMPUS. YOUR MONEY. YOUR OPPORTUNITIES.
+<!-- NAVIGATION -->
+<header class="navbar">
+ <div class="container nav-inner">
+  <a href="index.html" class="brand">
+   <div class="brand-mark">CM</div>
+   <div class="brand-text">
+    <strong>CAMPUS MONEY</strong>
+    <span>Opportunities for students</span>
+   </div>
+  </a>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="index.html">Home</a>
+   <a href="earn.html" class="active">Earn</a>
+   <a href="brands.html">Brands</a>
+   <a href="kover.html">KOVÉR Campaign</a>
+   <a href="contact.html">Contact</a>
+   <a href="auth.html?mode=login" class="btn btn-outline">Login</a>
+   <a href="auth.html?mode=signup" class="btn btn-primary">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+  </nav>
+
+  <div class="nav-actions">
+   <a href="auth.html?mode=login" class="btn btn-outline">Login</a>
+   <a href="auth.html?mode=signup" class="btn btn-primary">Get Started <i class="fa-solid fa-arrow-right"></i></a>
   </div>
 
-  <header>
-    <div class="container navbar">
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+   <i class="fa-solid fa-bars"></i>
+  </button>
+ </div>
+</header>
 
-      <a href="index.html" class="brand">
-        <img src="campus-money-logo.jpeg" alt="Campus Money logo">
-        <div>Campus <span>Money</span></div>
-      </a>
+<!-- HERO -->
+<section class="hero">
+ <div class="container hero-grid">
+  <div class="hero-content">
+   <div class="hero-label"><i class="fa-solid fa-circle"></i> YOUR OPPORTUNITY STARTS HERE</div>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="earn.html" class="active">Earn</a>
-        <a href="kover.html">KOVÉR Campaign</a>
-        <a href="brands.html">Brands</a>
-        <a href="contact.html">Contact</a>
-      </nav>
+   <h1>
+    Your skills.<br>
+    Your network.<br>
+    <span>Your earning potential.</span>
+   </h1>
 
-      <a href="#apply" class="nav-cta">Become an Ambassador ↗</a>
+   <p class="hero-description">
+    Campus Money connects students with opportunities to earn through
+    brand referrals, content creation, campus representation and
+    approved student projects. Discover opportunities, contribute value
+    and build your experience.
+   </p>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
-        ☰
-      </button>
+   <div class="hero-buttons">
+    <a href="auth.html?mode=signup" class="btn btn-primary">
+     Explore Earning Opportunities <i class="fa-solid fa-arrow-right"></i>
+    </a>
+    <a href="#opportunities" class="btn btn-outline">
+     See How You Can Earn <i class="fa-solid fa-compass"></i>
+    </a>
+   </div>
 
+   <div class="hero-note">
+    <i class="fa-solid fa-shield-halved"></i>
+    Transparent opportunities. Verified contributions. Clear campaign terms.
+   </div>
+  </div>
+
+  <div class="hero-visual">
+   <div class="hero-photo"></div>
+   <div class="hero-float top">
+    <div class="float-icon"><i class="fa-solid fa-bullhorn"></i></div>
+    <strong>Promote brands</strong>
+    <span>Share opportunities you believe in</span>
+   </div>
+   <div class="hero-float bottom">
+    <div class="float-icon"><i class="fa-solid fa-wallet"></i></div>
+    <strong>Earn from results</strong>
+    <span>Qualifying work and verified referrals</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- VALUE STRIP -->
+<section class="value-strip">
+ <div class="container strip-grid">
+  <div class="strip-item"><i class="fa-solid fa-store"></i> Brand campaigns</div>
+  <div class="strip-item"><i class="fa-solid fa-camera"></i> Content creation</div>
+  <div class="strip-item"><i class="fa-solid fa-graduation-cap"></i> Campus opportunities</div>
+  <div class="strip-item"><i class="fa-solid fa-lightbulb"></i> Student projects</div>
+ </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+ <div class="container intro-grid">
+  <div class="intro-copy reveal">
+   <div class="eyebrow">THE CAMPUS MONEY APPROACH</div>
+   <h2 class="section-title" style="margin-top:18px">
+    Don't just look for opportunities. <span class="lime-text">Create value.</span>
+   </h2>
+   <p>
+    Students have more to offer than a qualification. You have ideas,
+    creativity, influence, knowledge and skills that can create value
+    for businesses and communities.
+   </p>
+   <p>
+    Campus Money is building a platform that connects those abilities
+    with commercial opportunities. Our goal is to make it easier for
+    students to discover opportunities, participate and grow.
+   </p>
+   <p>
+    Whether you enjoy selling, creating, organising, designing or
+    connecting people, there may be a pathway that fits you.
+   </p>
+   <a href="auth.html?mode=signup" class="btn btn-dark" style="margin-top:25px">
+    Create Your Account <i class="fa-solid fa-arrow-right"></i>
+   </a>
+  </div>
+
+  <div class="intro-card reveal">
+   <div class="intro-card-icon"><i class="fa-solid fa-chart-line"></i></div>
+   <h3>Turn participation into progress.</h3>
+   <p>
+    Campus Money is designed to help students move from discovering
+    opportunities to building experience and earning through eligible work.
+   </p>
+   <ul>
+    <li><i class="fa-solid fa-check-circle"></i> Discover opportunities</li>
+    <li><i class="fa-solid fa-check-circle"></i> Develop practical skills</li>
+    <li><i class="fa-solid fa-check-circle"></i> Work with participating brands</li>
+    <li><i class="fa-solid fa-check-circle"></i> Build your experience</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- OPPORTUNITIES -->
+<section class="opportunities" id="opportunities">
+ <div class="container">
+  <div class="section-heading reveal">
+   <div class="eyebrow">CHOOSE YOUR PATH</div>
+   <h2 class="section-title" style="margin-top:18px">
+    Different talents. <span class="lime-text">Different opportunities.</span>
+   </h2>
+   <p class="section-subtitle">
+    Explore the ways you can participate in the Campus Money economy.
+    Opportunities depend on campaign availability, approval and requirements.
+   </p>
+  </div>
+
+  <div class="opportunity-grid">
+
+   <article class="opportunity-card reveal">
+    <div class="opportunity-icon"><i class="fa-solid fa-bullhorn"></i></div>
+    <span class="opportunity-tag">Brand campaigns</span>
+    <h3>Brand Ambassador</h3>
+    <p>
+     Introduce people to participating brands and products through
+     approved referral campaigns. Qualifying completed sales may earn
+     commission according to the campaign terms.
+    </p>
+    <a href="kover.html">Explore the KOVÉR campaign <i class="fa-solid fa-arrow-right"></i></a>
+   </article>
+
+   <article class="opportunity-card reveal">
+    <div class="opportunity-icon"><i class="fa-solid fa-camera-retro"></i></div>
+    <span class="opportunity-tag">Creative opportunities</span>
+    <h3>Content Creator</h3>
+    <p>
+     Create photography, videos, social posts and promotional content
+     for participating brands. Approved briefs may include agreed
+     payments for accepted work.
+    </p>
+    <a href="auth.html?mode=signup">Register your interest <i class="fa-solid fa-arrow-right"></i></a>
+   </article>
+
+   <article class="opportunity-card reveal">
+    <div class="opportunity-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    <span class="opportunity-tag">Campus network</span>
+    <h3>Campus Representative</h3>
+    <p>
+     Help introduce Campus Money to your campus, build relationships,
+     support approved activities and connect students with relevant
+     opportunities.
+    </p>
+    <a href="auth.html?mode=signup">Become a representative <i class="fa-solid fa-arrow-right"></i></a>
+   </article>
+
+   <article class="opportunity-card reveal">
+    <div class="opportunity-icon"><i class="fa-solid fa-pen-ruler"></i></div>
+    <span class="opportunity-tag">Skills and projects</span>
+    <h3>Student Skills & Projects</h3>
+    <p>
+     Put your abilities to work through approved design, research,
+     marketing, technology, writing and other project opportunities.
+    </p>
+    <a href="auth.html?mode=signup">Showcase your skills <i class="fa-solid fa-arrow-right"></i></a>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- FEATURED KOVÉR CAMPAIGN -->
+<section class="featured" id="campaigns">
+ <div class="container">
+  <div class="featured-top reveal">
+   <div>
+    <div class="eyebrow">FEATURED BRAND OPPORTUNITY</div>
+    <h2 class="section-title" style="margin-top:18px">
+     Meet your first <span class="lime-text">brand campaign.</span>
+    </h2>
+   </div>
+   <p class="section-subtitle">
+    Discover KOVÉR, an independent watch brand featured through
+    the Campus Money brand campaign programme.
+   </p>
+  </div>
+
+  <div class="campaign-banner reveal">
+   <div class="campaign-copy">
+    <div class="campaign-label"><i class="fa-solid fa-star"></i> FIRST FEATURED CAMPAIGN</div>
+    <h3>Introduce great design. <span>Create new connections.</span></h3>
+    <p>
+     KOVÉR brings together watches inspired by style, presence and
+     personal expression. Explore the collection and discover how
+     approved student ambassadors can participate in the campaign.
+    </p>
+    <a href="kover.html" class="btn btn-primary">
+     Explore KOVÉR Campaign <i class="fa-solid fa-arrow-right"></i>
+    </a>
+   </div>
+   <div class="campaign-photo"></div>
+  </div>
+
+  <div class="watch-grid">
+   <article class="watch-card reveal">
+    <div class="watch-image">
+     <img src="assets/k001-hero.jpeg" alt="KOVÉR K001 Prestige watch" onerror="this.style.display='none'">
     </div>
-  </header>
-
-  <main>
-
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
-
-        <div class="reveal">
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            THE STUDENT EARNING NETWORK
-          </div>
-
-          <h1>
-            Your influence has <span>earning potential.</span>
-          </h1>
-
-          <p class="hero-copy">
-            Turn your connections, creativity and campus influence into opportunities.
-            Discover brands, join campaigns and earn commissions when your referrals
-            lead to verified purchases.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#apply" class="btn btn-primary">Start Earning Opportunities ↗</a>
-            <a href="#how-it-works" class="btn btn-dark">How It Works</a>
-          </div>
-
-          <p class="hero-note">
-            No guaranteed income. Earnings depend on approved campaigns and qualifying results.
-          </p>
-        </div>
-
-        <div class="hero-visual reveal">
-
-          <div class="floating-note note-one">✦ Student opportunities</div>
-
-          <div class="earning-card">
-            <div class="earning-card-top">
-              <strong>MY CAMPUS MONEY</strong>
-              <div class="earning-icon">↗</div>
-            </div>
-
-            <div class="earning-label">Illustrative commission example</div>
-            <div class="earning-amount">R500.00</div>
-            <span class="earning-status">Example only · Not a real balance</span>
-
-            <div class="earning-bottom">
-              <span>Campaign referral</span>
-              <strong>Verified sale</strong>
-            </div>
-          </div>
-
-          <div class="floating-note note-two">🎓 Learn. Share. Earn.</div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- TRUST STRIP -->
-    <div class="trust-strip">
-      <div class="container trust-grid">
-        <div class="trust-item">
-          <strong>Discover campaigns</strong>
-          <span>Find brands looking for student ambassadors.</span>
-        </div>
-        <div class="trust-item">
-          <strong>Share opportunities</strong>
-          <span>Use your unique approved referral links.</span>
-        </div>
-        <div class="trust-item">
-          <strong>Earn from results</strong>
-          <span>Qualifying purchases can generate commissions.</span>
-        </div>
-      </div>
+    <div class="watch-info">
+     <small>KOVÉR COLLECTION</small>
+     <h4>K001 Prestige</h4>
+     <div class="watch-price">$999 USD</div>
+     <p>A flagship design from the KOVÉR collection.</p>
+     <a href="https://komeykover.shop/product.html?product=k001" target="_blank" rel="noopener">
+      VIEW WATCH <i class="fa-solid fa-arrow-up-right-from-square"></i>
+     </a>
     </div>
-
-    <!-- OPPORTUNITIES -->
-    <section>
-      <div class="container">
-
-        <div class="section-heading center reveal">
-          <div class="eyebrow">EXPLORE YOUR POTENTIAL</div>
-          <h2>More ways to participate. More ways to grow.</h2>
-          <p>
-            Campus Money connects students with practical opportunities
-            to participate in the growing student economy.
-          </p>
-        </div>
-
-        <div class="opportunity-grid">
-
-          <article class="opportunity-card reveal">
-            <div class="card-icon">🤝</div>
-            <h3>Brand Ambassador</h3>
-            <p>
-              Represent selected brands, share their products with your network
-              and earn from qualifying referrals.
-            </p>
-            <a href="#kover" class="text-link">Explore campaigns ↗</a>
-          </article>
-
-          <article class="opportunity-card reveal">
-            <div class="card-icon">📱</div>
-            <h3>Digital Promotion</h3>
-            <p>
-              Use social media, content and your online community to introduce
-              people to products and services.
-            </p>
-            <a href="#how-it-works" class="text-link">Learn how it works ↗</a>
-          </article>
-
-          <article class="opportunity-card reveal">
-            <div class="card-icon">💡</div>
-            <h3>Student Opportunities</h3>
-            <p>
-              Discover future projects, brand collaborations and opportunities
-              to develop your entrepreneurial skills.
-            </p>
-            <a href="contact.html" class="text-link">Connect with us ↗</a>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- KOVER FEATURED CAMPAIGN -->
-    <section class="featured" id="kover">
-      <div class="container">
-
-        <div class="section-heading reveal">
-          <div class="eyebrow">FEATURED BRAND CAMPAIGN</div>
-          <h2>Your first opportunity to represent KOVÉR.</h2>
-          <p>
-            Campus Money is building student-led brand partnerships.
-            Our featured campaign introduces students to KOVÉR,
-            an independent watch brand.
-          </p>
-        </div>
-
-        <div class="campaign reveal">
-
-          <div class="campaign-image">
-            <img
-              src="assets/k001-hero.jpeg"
-              alt="KOVÉR K001 Prestige watch"
-              onerror="this.style.display='none';"
-            >
-            <div class="image-placeholder">
-              <strong>KOVÉR</strong>
-              <p>TIME. CHARACTER. PRESENCE.</p>
-            </div>
-          </div>
-
-          <div class="campaign-content">
-
-            <span class="campaign-tag">FOUNDING STUDENT AMBASSADOR CAMPAIGN</span>
-
-            <h2>Turn introductions into opportunities.</h2>
-
-            <p>
-              Love style, watches and connecting people with interesting brands?
-              Apply to become a KOVÉR Student Ambassador through Campus Money.
-            </p>
-
-            <ul class="campaign-list">
-              <li><span class="check">✓</span> Apply to join the KOVÉR ambassador campaign.</li>
-              <li><span class="check">✓</span> Receive campaign information and approved promotional materials.</li>
-              <li><span class="check">✓</span> Share your unique referral link once approved.</li>
-              <li><span class="check">✓</span> Earn a commission on qualifying, verified purchases under the campaign terms.</li>
-            </ul>
-
-            <a href="#apply" class="btn btn-primary">Apply for KOVÉR Campaign ↗</a>
-
-            <p class="campaign-small">
-              Participation is subject to application approval, campaign availability
-              and published terms. Commission rates and tracking arrangements must
-              be confirmed before referrals begin.
-            </p>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HOW IT WORKS -->
-    <section id="how-it-works">
-      <div class="container">
-
-        <div class="section-heading center reveal">
-          <div class="eyebrow">YOUR EARNING JOURNEY</div>
-          <h2>Four steps from student to ambassador.</h2>
-          <p>
-            A straightforward process designed to help students participate
-            in brand campaigns responsibly.
-          </p>
-        </div>
-
-        <div class="steps-grid">
-
-          <div class="step reveal">
-            <div class="step-number">01</div>
-            <h3>Apply</h3>
-            <p>
-              Complete the student ambassador application and tell us about
-              yourself, your campus and your interests.
-            </p>
-          </div>
-
-          <div class="step reveal">
-            <div class="step-number">02</div>
-            <h3>Get Approved</h3>
-            <p>
-              Our team reviews your application and confirms whether you
-              can participate in the selected campaign.
-            </p>
-          </div>
-
-          <div class="step reveal">
-            <div class="step-number">03</div>
-            <h3>Share</h3>
-            <p>
-              Receive your approved campaign materials and unique referral link.
-              Share them with your network.
-            </p>
-          </div>
-
-          <div class="step reveal">
-            <div class="step-number">04</div>
-            <h3>Earn</h3>
-            <p>
-              Qualifying purchases are verified. Approved commissions are
-              processed according to the campaign payout terms.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- COMMISSIONS -->
-    <section class="commission-section">
-      <div class="container commission-grid">
-
-        <div class="reveal">
-          <div class="eyebrow">UNDERSTAND COMMISSIONS</div>
-          <h2>Your referrals can create real value.</h2>
-          <p>
-            Campaigns may offer a commission for successful referrals.
-            The actual rate, qualifying products, attribution period and payout
-            conditions will be displayed in the relevant campaign terms before
-            you participate.
-          </p>
-        </div>
-
-        <div class="commission-example reveal">
-
-          <h3>Example: How a commission could work</h3>
-          <p>Illustrative calculation using a hypothetical 10% commission.</p>
-
-          <div class="example-row">
-            <span>Example product purchase</span>
-            <strong>R1,000</strong>
-          </div>
-
-          <div class="example-row">
-            <span>Hypothetical commission rate</span>
-            <strong>10%</strong>
-          </div>
-
-          <div class="example-row">
-            <span>Qualifying referral</span>
-            <strong>1 sale</strong>
-          </div>
-
-          <div class="example-total">
-            Example commission
-            <strong>R100</strong>
-          </div>
-
-          <p class="disclaimer">
-            This is a mathematical illustration, not a live offer or confirmed
-            KOVÉR commission rate. Actual commissions depend on approved campaign
-            terms, qualifying sales and any applicable adjustments.
-          </p>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ELIGIBILITY + APPLICATION -->
-    <section class="eligibility" id="apply">
-      <div class="container eligibility-grid">
-
-        <div class="reveal">
-          <div class="eyebrow">JOIN THE NETWORK</div>
-          <h2>Campus opportunity starts with you.</h2>
-          <p>
-            We are looking for motivated students who enjoy connecting with people,
-            creating content and discovering new opportunities.
-          </p>
-
-          <ul class="eligibility-list">
-            <li><span class="check">✓</span> You are a student or eligible young ambassador.</li>
-            <li><span class="check">✓</span> You are comfortable communicating with people.</li>
-            <li><span class="check">✓</span> You can promote products honestly and responsibly.</li>
-            <li><span class="check">✓</span> You are willing to follow campaign guidelines.</li>
-            <li><span class="check">✓</span> You understand that commissions depend on qualifying results.</li>
-          </ul>
-        </div>
-
-        <div class="eligibility-box reveal">
-          <h3>Become a Campus Money Ambassador.</h3>
-          <p>
-            Ready to participate in the student economy?
-            Submit your application to be considered for the KOVÉR
-            Student Ambassador Campaign.
-          </p>
-
-          <!-- Replace this link with your real application form URL -->
-          <a
-            href="https://forms.google.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary"
-          >
-            Submit Ambassador Application ↗
-          </a>
-
-          <p style="margin-top:18px;font-size:10px;">
-            Submitting an application does not guarantee acceptance.
-            Applicants will be contacted with further information if selected.
-          </p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section>
-      <div class="container">
-
-        <div class="section-heading center reveal">
-          <div class="eyebrow">GOOD TO KNOW</div>
-          <h2>Frequently asked questions.</h2>
-          <p>Important information before you join a campaign.</p>
-        </div>
-
-        <div class="faq-list reveal">
-
-          <details>
-            <summary>What is Campus Money?</summary>
-            <p>
-              Campus Money is a student opportunity platform connecting students
-              with brands, earning opportunities, campaigns and the wider student economy.
-            </p>
-          </details>
-
-          <details>
-            <summary>Do I have to pay to become an ambassador?</summary>
-            <p>
-              No campaign participation fee is advertised on this page.
-              If any future programme has a fee or special requirement,
-              it must be clearly disclosed before you apply.
-            </p>
-          </details>
-
-          <details>
-            <summary>How do I earn commissions?</summary>
-            <p>
-              Approved ambassadors may receive unique referral links.
-              When a qualifying purchase is attributed to your link and verified
-              under the campaign rules, a commission may be recorded.
-            </p>
-          </details>
-
-          <details>
-            <summary>When will I receive payment?</summary>
-            <p>
-              Payout timing, minimum payout thresholds, payment methods and
-              verification requirements will be stated in the applicable campaign
-              terms. Only approved and payable commissions qualify for payment.
-            </p>
-          </details>
-
-          <details>
-            <summary>What happens if a customer cancels or returns a purchase?</summary>
-            <p>
-              Cancelled, refunded, fraudulent or otherwise ineligible purchases
-              may not qualify for commission. Any adjustment will follow the
-              relevant campaign terms.
-            </p>
-          </details>
-
-          <details>
-            <summary>Can I promote KOVÉR on social media?</summary>
-            <p>
-              Approved ambassadors may use the campaign's authorized promotional
-              materials and referral links. You must disclose your ambassador
-              or affiliate relationship clearly and must not make misleading claims.
-            </p>
-          </details>
-
-          <details>
-            <summary>Are earnings guaranteed?</summary>
-            <p>
-              No. Campus Money does not guarantee income, sales or commissions.
-              Results depend on customer interest, qualifying purchases and
-              campaign conditions.
-            </p>
-          </details>
-
-          <details>
-            <summary>Can I join more campaigns in the future?</summary>
-            <p>
-              Yes. As the Campus Money network grows, additional brand campaigns
-              and student opportunities may become available. Each campaign may
-              have its own application and eligibility requirements.
-            </p>
-          </details>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- FINAL CTA -->
-    <section class="final-cta">
-      <div class="container reveal">
-        <h2>Don't just be on campus.<br>Be part of its economy.</h2>
-        <p>
-          Discover opportunities, build connections and turn your influence
-          into something meaningful.
-        </p>
-        <a href="#apply" class="btn">Join Campus Money ↗</a>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="container">
-
-      <div class="footer-grid">
-
-        <div>
-          <div class="footer-brand">Campus <span>Money</span></div>
-          <p class="footer-about">
-            Building opportunities for the next generation.
-            Connecting students, brands, ideas and the student economy.
-          </p>
-        </div>
-
-        <div class="footer-column">
-          <h4>Explore</h4>
-          <a href="index.html">Home</a>
-          <a href="earn.html">Earn</a>
-          <a href="brands.html">Brands</a>
-          <a href="kover.html">KOVÉR Campaign</a>
-        </div>
-
-        <div class="footer-column">
-          <h4>Community</h4>
-          <a href="#apply">Become an Ambassador</a>
-          <a href="contact.html">Contact Us</a>
-          <a href="index.html">About Campus Money</a>
-        </div>
-
-        <div class="footer-column">
-          <h4>Information</h4>
-          <a href="terms.html">Terms & Conditions</a>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="contact.html">Support</a>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
-        <span>© <span id="year"></span> Campus Money. All rights reserved.</span>
-        <span>LEARN · DISCOVER · EARN · BUILD · GROW</span>
-      </div>
-
+   </article>
+
+   <article class="watch-card reveal">
+    <div class="watch-image">
+     <img src="assets/a001-hero.jpeg" alt="KOVÉR A001 The Heritage watch" onerror="this.style.display='none'">
     </div>
-  </footer>
+    <div class="watch-info">
+     <small>KOVÉR COLLECTION</small>
+     <h4>A001 The Heritage</h4>
+     <div class="watch-price">$299 USD</div>
+     <p>A classic-inspired piece from the collection.</p>
+     <a href="https://komeykover.shop/product.html?product=a001" target="_blank" rel="noopener">
+      VIEW WATCH <i class="fa-solid fa-arrow-up-right-from-square"></i>
+     </a>
+    </div>
+   </article>
 
-  <script>
-    // Mobile navigation
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
+   <article class="watch-card reveal">
+    <div class="watch-image">
+     <img src="assets/r001-hero.jpeg" alt="KOVÉR R001 Prestige watch" onerror="this.style.display='none'">
+    </div>
+    <div class="watch-info">
+     <small>KOVÉR COLLECTION</small>
+     <h4>R001 Prestige</h4>
+     <div class="watch-price">$599 USD</div>
+     <p>A distinctive design from the KOVÉR collection.</p>
+     <a href="https://komeykover.shop/product.html?product=r001" target="_blank" rel="noopener">
+      VIEW WATCH <i class="fa-solid fa-arrow-up-right-from-square"></i>
+     </a>
+    </div>
+   </article>
+  </div>
 
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', isOpen);
-      menuToggle.textContent = isOpen ? '✕' : '☰';
-    });
+  <div class="campaign-disclaimer">
+   <strong>Campaign information:</strong> Product prices are displayed as listed
+   on the KOVÉR website when this page was prepared and may change. Product
+   availability must be confirmed with KOVÉR. Ambassador participation,
+   commission rates, referral tracking and payout terms are subject to
+   confirmation and the applicable written campaign agreement. No commission
+   rate or guaranteed income is being promised on this page.
+  </div>
+ </div>
+</section>
 
-    // Close mobile menu after selecting a link
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.textContent = '☰';
-      });
-    });
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+ <div class="container">
+  <div class="section-heading reveal">
+   <div class="eyebrow">YOUR JOURNEY</div>
+   <h2 class="section-title" style="margin-top:18px">
+    From opportunity to <span class="lime-text">achievement.</span>
+   </h2>
+   <p class="section-subtitle">
+    A simple process to help you get started and participate responsibly.
+   </p>
+  </div>
 
-    // Reveal animations
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
+  <div class="steps-grid">
+   <div class="step-card reveal">
+    <div class="step-number">01</div>
+    <h3>Create Your Account</h3>
+    <p>Register with Campus Money and introduce yourself, your interests and your skills.</p>
+   </div>
+   <div class="step-card reveal">
+    <div class="step-number">02</div>
+    <h3>Explore Opportunities</h3>
+    <p>Discover available campaigns, creative briefs and other approved opportunities.</p>
+   </div>
+   <div class="step-card reveal">
+    <div class="step-number">03</div>
+    <h3>Apply & Participate</h3>
+    <p>Apply for opportunities, review their terms and complete the agreed activities.</p>
+   </div>
+   <div class="step-card reveal">
+    <div class="step-number">04</div>
+    <h3>Get Verified</h3>
+    <p>Eligible work and referrals are reviewed against the relevant campaign requirements.</p>
+   </div>
+  </div>
+ </div>
+</section>
 
-    document.querySelectorAll('.reveal').forEach(element => {
-      revealObserver.observe(element);
-    });
+<!-- EARNING PRINCIPLES -->
+<section class="earnings" id="rewards">
+ <div class="container earnings-grid">
+  <div class="reveal">
+   <div class="eyebrow">HOW EARNING WORKS</div>
+   <h2 class="section-title" style="margin-top:18px">
+    Real contribution. <span class="lime-text">Clear terms.</span>
+   </h2>
+   <p class="section-subtitle">
+    Campus Money aims to make earning opportunities transparent.
+    Each campaign or project should explain what is required,
+    how results are verified and what payment terms apply.
+   </p>
 
-    // Current year
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+   <div class="earnings-list">
+    <div class="earning-row">
+     <i class="fa-solid fa-circle-check"></i>
+     <div>
+      <strong>Verified referral commissions</strong>
+      <span>Where offered, commissions apply to qualifying completed transactions under the campaign terms.</span>
+     </div>
+    </div>
+    <div class="earning-row">
+     <i class="fa-solid fa-circle-check"></i>
+     <div>
+      <strong>Agreed project payments</strong>
+      <span>Payments may be offered for approved work and accepted deliverables.</span>
+     </div>
+    </div>
+    <div class="earning-row">
+     <i class="fa-solid fa-circle-check"></i>
+     <div>
+      <strong>Transparent verification</strong>
+      <span>Activities and results must meet the relevant campaign or project requirements.</span>
+     </div>
+    </div>
+    <div class="earning-row">
+     <i class="fa-solid fa-circle-check"></i>
+     <div>
+      <strong>Experience and recognition</strong>
+      <span>Build your skills, portfolio, relationships and record of contribution.</span>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="earning-panel reveal">
+   <div class="earning-panel-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+   <h3>Your effort should have a clear value.</h3>
+   <p>
+    Before participating in a paid opportunity, you should know what
+    the task involves, what counts as a successful result, how payment
+    is calculated and when payment is due.
+   </p>
+   <p>
+    Campus Money does not promise a specific income. Earnings depend
+    on available opportunities, eligibility, individual performance,
+    verified results and the terms of each campaign.
+   </p>
+   <p class="small-print">
+    Membership is not a paid investment and rewards are not guaranteed.
+    You do not earn simply by recruiting other members. Never pay someone
+    a fee in exchange for a promise of guaranteed earnings.
+   </p>
+   <a href="contact.html" class="btn btn-dark" style="width:100%;margin-top:22px">
+    Ask About Opportunities <i class="fa-solid fa-arrow-right"></i>
+   </a>
+  </div>
+ </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community">
+ <div class="container community-grid">
+  <div class="community-photo reveal"></div>
+  <div class="reveal">
+   <div class="eyebrow">MORE THAN MAKING MONEY</div>
+   <h2 class="section-title" style="margin-top:18px">
+    Build something that moves you <span style="color:var(--lime)">forward.</span>
+   </h2>
+   <p class="section-subtitle">
+    Campus Money is about creating access to opportunity while helping
+    students develop the confidence and experience to participate in
+    the wider economy.
+   </p>
+
+   <div class="community-points">
+    <div class="community-point">
+     <i class="fa-solid fa-network-wired"></i>
+     <div>
+      <strong>Grow Your Network</strong>
+      <p>Connect with students, brands, businesses and other ambitious people.</p>
+     </div>
+    </div>
+    <div class="community-point">
+     <i class="fa-solid fa-rocket"></i>
+     <div>
+      <strong>Develop Practical Experience</strong>
+      <p>Learn through real projects, creative work and commercial activities.</p>
+     </div>
+    </div>
+    <div class="community-point">
+     <i class="fa-solid fa-trophy"></i>
+     <div>
+      <strong>Build Your Reputation</strong>
+      <p>Showcase your work, grow your portfolio and demonstrate what you can do.</p>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+ <div class="container">
+  <div class="section-heading reveal">
+   <div class="eyebrow">GOOD TO KNOW</div>
+   <h2 class="section-title" style="margin-top:18px">
+    Frequently asked <span class="lime-text">questions.</span>
+   </h2>
+  </div>
+
+  <div class="faq-list">
+   <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">
+     Do I have to pay to join Campus Money?
+     <i class="fa-solid fa-chevron-down"></i>
+    </button>
+    <div class="faq-answer">
+     Creating a Campus Money account is not an investment in an income
+     opportunity. Any optional paid products or services, if introduced,
+     will have their own clearly stated terms. Be cautious of anyone
+     asking you to pay a fee in exchange for guaranteed earnings.
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">
+     How do brand ambassador commissions work?
+     <i class="fa-solid fa-chevron-down"></i>
+    </button>
+    <div class="faq-answer">
+     A participating brand may offer a commission for qualifying
+     purchases referred by an approved ambassador. The commission rate,
+     tracking method, validation rules, refund treatment and payment
+     schedule must be stated in the relevant campaign terms.
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">
+     Is the KOVÉR campaign available now?
+     <i class="fa-solid fa-chevron-down"></i>
+    </button>
+    <div class="faq-answer">
+     KOVÉR is presented as a featured brand campaign. Ambassador
+     applications, referral tracking, commission terms and payout
+     arrangements must be confirmed before anyone should assume
+     that a live paid referral programme is operating.
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">
+     Do I need experience to participate?
+     <i class="fa-solid fa-chevron-down"></i>
+    </button>
+    <div class="faq-answer">
+     Not necessarily. Some opportunities may be suitable for beginners,
+     while others require particular skills, experience or an approved
+     portfolio. Each opportunity should explain its requirements.
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">
+     When do I get paid?
+     <i class="fa-solid fa-chevron-down"></i>
+    </button>
+    <div class="faq-answer">
+     Payment timing depends on the specific campaign or project.
+     Referral commissions may only become payable after a qualifying
+     transaction has been verified and any applicable refund or
+     cancellation period has passed. Project payments follow the
+     agreed deliverable and payment schedule.
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question" aria-expanded="false">
+     Does joining guarantee that I will earn money?
+     <i class="fa-solid fa-chevron-down"></i>
+    </button>
+    <div class="faq-answer">
+     No. Membership does not guarantee work, sales, commissions or income.
+     Earnings depend on opportunity availability, approval, performance
+     and the terms of each individual campaign or project.
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+ <div class="container reveal">
+  <div class="eyebrow">YOUR CAMPUS. YOUR MONEY. YOUR OPPORTUNITIES.</div>
+  <h2>
+   Your next opportunity could start with <span class="lime-text">one decision.</span>
+  </h2>
+  <p>
+   Bring your skills, creativity and ambition. Discover opportunities
+   and become part of a student economy built around participation.
+  </p>
+  <a href="auth.html?mode=signup" class="btn btn-dark">
+   Get Started with Campus Money <i class="fa-solid fa-arrow-right"></i>
+  </a>
+  <p style="font-size:11px;margin-top:18px">
+   Already have an account?
+   <a href="auth.html?mode=login" style="font-weight:900;color:#6F9C28">Log in here</a>
+  </p>
+ </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-about">
+    <a href="index.html" class="brand">
+     <div class="brand-mark">CM</div>
+     <div class="brand-text">
+      <strong>CAMPUS MONEY</strong>
+      <span style="color:#B4C1AC">Opportunities for students</span>
+     </div>
+    </a>
+    <p>
+     Connecting students with brands, skills, projects and opportunities.
+     Your campus. Your money. Your opportunities.
+    </p>
+   </div>
+
+   <div class="footer-col">
+    <h4>Explore</h4>
+    <a href="index.html">Home</a>
+    <a href="earn.html">Earn with Campus Money</a>
+    <a href="brands.html">Partner Brands</a>
+    <a href="kover.html">KOVÉR Campaign</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Information</h4>
+    <a href="contact.html">Contact</a>
+    <a href="legal.html">Terms & Legal</a>
+    <a href="auth.html?mode=login">Member Login</a>
+    <a href="auth.html?mode=signup">Create Account</a>
+   </div>
+  </div>
+
+  <div class="footer-bottom">
+   <div>© <span id="year"></span> Campus Money. All rights reserved.</div>
+   <div>LEARN · DISCOVER · <span>EARN</span> · BUILD · GROW</div>
+  </div>
+ </div>
+</footer>
+
+<script>
+// MOBILE NAVIGATION
+const menuToggle=document.getElementById("menuToggle");
+const navLinks=document.getElementById("navLinks");
+
+menuToggle.addEventListener("click",()=>{
+ const open=navLinks.classList.toggle("active");
+ menuToggle.setAttribute("aria-expanded",String(open));
+ menuToggle.innerHTML=open
+  ? '<i class="fa-solid fa-xmark"></i>'
+  : '<i class="fa-solid fa-bars"></i>';
+});
+
+document.querySelectorAll("#navLinks a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  navLinks.classList.remove("active");
+  menuToggle.setAttribute("aria-expanded","false");
+  menuToggle.innerHTML='<i class="fa-solid fa-bars"></i>';
+ });
+});
+
+// FOOTER YEAR
+document.getElementById("year").textContent=new Date().getFullYear();
+
+// FAQ ACCORDION
+document.querySelectorAll(".faq-question").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const item=button.closest(".faq-item");
+  const isOpen=item.classList.toggle("open");
+  button.setAttribute("aria-expanded",String(isOpen));
+ });
+});
+
+// SCROLL REVEAL
+const revealObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   revealObserver.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(element=>{
+ revealObserver.observe(element);
+});
+</script>
 
 </body>
 </html>
