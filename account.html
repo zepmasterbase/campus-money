@@ -1,0 +1,1240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#B8E94B">
+<meta name="description" content="Your Campus Money Student Partner account. Share opportunities, earn referral commissions and grow with the student economy.">
+<title>Student Partner Dashboard | Campus Money</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --lime:#B8E94B;
+  --forest:#17251A;
+  --forest2:#243A29;
+  --soft:#F5F8F0;
+  --white:#fff;
+  --muted:#7A8677;
+  --border:#E4EBDD;
+  --green:#287443;
+  --orange:#B77A22;
+  --red:#B83232;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  font-family:Inter,sans-serif;
+  background:var(--soft);
+  color:var(--forest);
+}
+
+button,input {font:inherit}
+button,a {cursor:pointer}
+a {text-decoration:none;color:inherit}
+
+.topbar {
+  background:white;
+  border-bottom:1px solid var(--border);
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.brand img {
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+
+.logo-fallback {
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:var(--lime);
+  font-weight:900;
+}
+
+.brand-name {
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-weight:800;
+  font-size:17px;
+}
+
+.brand-name span {color:#759B35}
+
+.nav {
+  display:flex;
+  align-items:center;
+  gap:22px;
+  font-size:11px;
+  font-weight:700;
+  color:#667362;
+}
+
+.nav a:hover {color:var(--forest)}
+
+.logout-btn {
+  border:1px solid var(--border);
+  background:white;
+  color:var(--forest);
+  padding:10px 14px;
+  border-radius:8px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.container {
+  width:min(1120px,92%);
+  margin:0 auto;
+}
+
+.page-header {
+  padding:45px 0 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:20px;
+}
+
+.page-header .eyebrow {
+  color:#76963D;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+.page-header h1 {
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:clamp(28px,4vw,40px);
+  letter-spacing:-1.5px;
+  margin-bottom:9px;
+}
+
+.page-header p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.status-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:#EAF5D7;
+  color:#476A25;
+  border-radius:30px;
+  padding:10px 14px;
+  font-size:10px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.status-pill.pending {
+  background:#FFF3DC;
+  color:#93651E;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-bottom:23px;
+}
+
+.stat-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:21px;
+}
+
+.stat-icon {
+  width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  background:var(--soft);
+  color:#668D31;
+  border-radius:10px;
+  margin-bottom:18px;
+}
+
+.stat-label {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.stat-value {
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.stat-note {
+  color:#9AA494;
+  font-size:9px;
+  margin-top:6px;
+}
+
+.dashboard-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:18px;
+  margin-bottom:20px;
+}
+
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px;
+}
+
+.card-title {
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:16px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+.card-description {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  margin-bottom:20px;
+}
+
+.referral-box {
+  background:var(--forest);
+  color:white;
+  border-radius:12px;
+  padding:23px;
+}
+
+.referral-box .small-label {
+  color:var(--lime);
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  margin-bottom:13px;
+}
+
+.referral-code {
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:2px;
+  word-break:break-word;
+  margin-bottom:12px;
+}
+
+.referral-box p {
+  color:rgba(255,255,255,.67);
+  font-size:10px;
+  line-height:1.7;
+}
+
+.referral-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:20px;
+}
+
+.action-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:0;
+  border-radius:8px;
+  padding:12px 15px;
+  font-size:10px;
+  font-weight:900;
+}
+
+.action-primary {
+  background:var(--lime);
+  color:var(--forest);
+}
+
+.action-secondary {
+  background:rgba(255,255,255,.12);
+  color:white;
+  border:1px solid rgba(255,255,255,.18);
+}
+
+.share-link {
+  display:flex;
+  gap:8px;
+  margin-top:17px;
+}
+
+.share-link input {
+  min-width:0;
+  flex:1;
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.08);
+  color:white;
+  border-radius:7px;
+  padding:11px;
+  font-size:10px;
+}
+
+.share-link button {
+  background:white;
+  color:var(--forest);
+  border:0;
+  border-radius:7px;
+  padding:0 13px;
+  font-size:10px;
+  font-weight:900;
+}
+
+.offer-list {
+  display:grid;
+  gap:15px;
+}
+
+.offer-item {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.offer-icon {
+  flex-shrink:0;
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:9px;
+  background:var(--soft);
+  color:#709437;
+}
+
+.offer-item strong {
+  display:block;
+  font-size:11px;
+  margin-bottom:5px;
+}
+
+.offer-item p {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.6;
+}
+
+.how-section {
+  margin:20px 0;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.step {
+  background:var(--soft);
+  border-radius:10px;
+  padding:16px;
+}
+
+.step-number {
+  color:#789C3A;
+  font-size:10px;
+  font-weight:900;
+  margin-bottom:10px;
+}
+
+.step strong {
+  display:block;
+  font-size:11px;
+  margin-bottom:7px;
+}
+
+.step p {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.6;
+}
+
+.table-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px;
+  margin-bottom:20px;
+}
+
+.table-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:18px;
+}
+
+.table-heading h3 {
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:16px;
+}
+
+.table-wrap {overflow-x:auto}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:560px;
+}
+
+th {
+  text-align:left;
+  color:#899486;
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.7px;
+  padding:13px 12px;
+  border-bottom:1px solid var(--border);
+}
+
+td {
+  padding:15px 12px;
+  border-bottom:1px solid #EEF1E9;
+  font-size:10px;
+  color:#53614F;
+}
+
+td strong {color:var(--forest)}
+
+.empty-row {
+  text-align:center;
+  padding:35px 12px;
+  color:#98A291;
+  line-height:1.7;
+}
+
+.badge {
+  display:inline-block;
+  border-radius:20px;
+  padding:6px 9px;
+  font-size:9px;
+  font-weight:800;
+  text-transform:capitalize;
+}
+
+.badge.pending {background:#FFF3DC;color:#93651E}
+.badge.approved {background:#E8F5E9;color:#277443}
+.badge.paid {background:#E8F5E9;color:#277443}
+.badge.reversed {background:#FCEBE9;color:#A33D34}
+
+.terms-note {
+  background:#EEF4E6;
+  border:1px solid #DCE8CC;
+  padding:18px;
+  border-radius:11px;
+  color:#5D6D50;
+  font-size:10px;
+  line-height:1.8;
+  margin-bottom:35px;
+}
+
+.terms-note strong {color:var(--forest)}
+
+.footer {
+  border-top:1px solid var(--border);
+  background:white;
+  padding:25px 5%;
+  text-align:center;
+  color:#98A291;
+  font-size:10px;
+  line-height:1.8;
+}
+
+.footer a {color:#5E7940;font-weight:800}
+
+/* LOGIN */
+
+.login-screen {
+  display:none;
+  min-height:calc(100vh - 75px);
+  align-items:center;
+  justify-content:center;
+  padding:35px 18px;
+}
+
+.login-card {
+  width:100%;
+  max-width:440px;
+  padding:32px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:0 15px 50px rgba(23,37,26,.06);
+}
+
+.login-card h1 {
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:29px;
+  letter-spacing:-1px;
+  margin-bottom:12px;
+}
+
+.login-card p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  margin-bottom:22px;
+}
+
+.login-card label {
+  display:block;
+  font-size:10px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+.login-card input {
+  width:100%;
+  min-height:49px;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin-bottom:15px;
+  outline:none;
+}
+
+.login-card input:focus {
+  border-color:#A6D34A;
+}
+
+.main-btn {
+  width:100%;
+  min-height:50px;
+  background:var(--lime);
+  color:var(--forest);
+  border:0;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:900;
+}
+
+.message {
+  display:none;
+  padding:12px;
+  border-radius:8px;
+  font-size:10px;
+  line-height:1.7;
+  margin-bottom:15px;
+}
+
+.message.show {display:block}
+.message.success {background:#EAF7EC;color:#21643A}
+.message.error {background:#FFF0EE;color:#9D3028}
+.message.info {background:#F2F8E6;color:#536C30}
+
+.dashboard {display:none}
+
+.loading {
+  text-align:center;
+  padding:50px 15px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:850px) {
+  .stats {grid-template-columns:repeat(2,1fr)}
+  .dashboard-grid {grid-template-columns:1fr}
+}
+
+@media(max-width:600px) {
+  .topbar {padding:13px 4%}
+  .nav {display:none}
+  .page-header {align-items:flex-start;flex-direction:column;padding-top:30px}
+  .stats {gap:9px}
+  .stat-card {padding:15px}
+  .stat-value {font-size:23px}
+  .card,.table-card {padding:18px}
+  .steps {grid-template-columns:1fr}
+  .referral-code {font-size:25px}
+  .share-link {flex-direction:column}
+  .share-link button {padding:12px}
+  .login-card {padding:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="index.html" class="brand">
+    <img src="assets/campus-money-logo.png" alt="Campus Money"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+    <span class="logo-fallback" style="display:none">CM</span>
+    <span class="brand-name">CAMPUS <span>MONEY</span></span>
+  </a>
+
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="earn.html">Earn</a>
+    <a href="brands.html">Brands</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <button class="logout-btn" id="logoutButton" style="display:none">
+    <i class="fa-solid fa-arrow-right-from-bracket"></i> SIGN OUT
+  </button>
+</header>
+
+
+<!-- LOGIN SCREEN -->
+<section class="login-screen" id="loginScreen">
+  <div class="login-card">
+
+    <div style="color:#789B3A;font-size:10px;font-weight:900;letter-spacing:2px;margin-bottom:13px">
+      CAMPUS MONEY STUDENT PARTNERS
+    </div>
+
+    <h1>Your opportunities start here.</h1>
+
+    <p>
+      Enter the email address you want to use for your Student Partner account.
+      We'll send you a secure sign-in link. No password required.
+    </p>
+
+    <div id="loginMessage" class="message" role="status" aria-live="polite"></div>
+
+    <form id="loginForm">
+      <label for="loginEmail">EMAIL ADDRESS</label>
+      <input type="email" id="loginEmail" placeholder="you@example.com" required>
+
+      <button class="main-btn" id="loginButton" type="submit">
+        SEND MY SECURE LOGIN LINK <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </form>
+
+    <p style="margin-top:20px;margin-bottom:0;text-align:center">
+      Not registered yet?
+      <a href="auth.html" style="font-weight:800;color:#577A2E">Join the student network</a>
+    </p>
+
+  </div>
+</section>
+
+
+<!-- LOADING -->
+<div class="loading" id="loadingScreen">
+  <i class="fa-solid fa-spinner fa-spin"></i>
+  <p style="margin-top:12px">Loading your Student Partner account...</p>
+</div>
+
+
+<!-- DASHBOARD -->
+<main class="dashboard" id="dashboard">
+
+  <div class="container">
+
+    <section class="page-header">
+      <div>
+        <div class="eyebrow">Your Campus Money account</div>
+        <h1>Welcome, <span id="studentName">Student Partner</span>.</h1>
+        <p>Your network can create opportunities. Share your code and grow your rewards.</p>
+      </div>
+
+      <div class="status-pill" id="accountStatus">
+        <i class="fa-solid fa-circle-check"></i> Partner account
+      </div>
+    </section>
+
+
+    <!-- STATS -->
+    <section class="stats">
+
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-basket-shopping"></i></div>
+        <div class="stat-label">QUALIFYING SALES</div>
+        <div class="stat-value" id="salesCount">0</div>
+        <div class="stat-note">Verified purchases attributed to you</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+        <div class="stat-label">PENDING COMMISSION</div>
+        <div class="stat-value" id="pendingTotal">$0.00</div>
+        <div class="stat-note">Awaiting order verification</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="stat-label">APPROVED COMMISSION</div>
+        <div class="stat-value" id="approvedTotal">$0.00</div>
+        <div class="stat-note">Confirmed, awaiting payout</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
+        <div class="stat-label">PAID COMMISSION</div>
+        <div class="stat-value" id="paidTotal">$0.00</div>
+        <div class="stat-note">Commission marked as paid</div>
+      </div>
+
+    </section>
+
+
+    <section class="dashboard-grid">
+
+      <!-- REFERRAL CODE -->
+      <div class="card">
+        <h2 class="card-title">Your personal referral code</h2>
+        <p class="card-description">
+          Share this code with friends, family and your campus community.
+          Buyers can use it to receive their KOVÉR campaign discount.
+        </p>
+
+        <div class="referral-box">
+
+          <div class="small-label">YOUR STUDENT PARTNER CODE</div>
+
+          <div class="referral-code" id="referralCode">LOADING</div>
+
+          <p>
+            Give buyers 5% off qualifying KOVÉR purchases.
+            You earn $10 for each approved qualifying order.
+          </p>
+
+          <div class="referral-actions">
+            <button class="action-btn action-primary" id="copyCodeButton">
+              <i class="fa-regular fa-copy"></i> COPY CODE
+            </button>
+
+            <button class="action-btn action-secondary" id="whatsappButton">
+              <i class="fa-brands fa-whatsapp"></i> SHARE ON WHATSAPP
+            </button>
+          </div>
+
+          <div class="share-link">
+            <input id="referralLink" readonly value="Loading your referral link...">
+            <button id="copyLinkButton">COPY LINK</button>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- OFFER DETAILS -->
+      <div class="card">
+        <h2 class="card-title">How the KOVÉR offer works</h2>
+        <p class="card-description">
+          A straightforward referral opportunity for Campus Money Student Partners.
+        </p>
+
+        <div class="offer-list">
+
+          <div class="offer-item">
+            <div class="offer-icon"><i class="fa-solid fa-tag"></i></div>
+            <div>
+              <strong>5% buyer discount</strong>
+              <p>Your referral code gives eligible buyers a 5% discount on qualifying purchases.</p>
+            </div>
+          </div>
+
+          <div class="offer-item">
+            <div class="offer-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+            <div>
+              <strong>$10 student commission</strong>
+              <p>You earn $10 for each qualifying order attributed to your code after verification.</p>
+            </div>
+          </div>
+
+          <div class="offer-item">
+            <div class="offer-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+              <strong>Verified purchases only</strong>
+              <p>Cancelled, refunded, fraudulent or unpaid orders do not qualify for commission.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="card how-section">
+      <h2 class="card-title">Your three-step earning journey</h2>
+      <p class="card-description">You don't need to hold stock or deliver products. Your role is to introduce buyers to KOVÉR.</p>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-number">STEP 01</div>
+          <strong>Share your code</strong>
+          <p>Share your unique referral code and KOVÉR product link with people in your network.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">STEP 02</div>
+          <strong>Buyer completes a purchase</strong>
+          <p>The buyer enters your code during checkout and receives the eligible discount.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">STEP 03</div>
+          <strong>Earn your commission</strong>
+          <p>Once the order is verified and qualifies under campaign terms, your $10 commission is recorded.</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- REFERRAL HISTORY -->
+    <section class="table-card">
+      <div class="table-heading">
+        <div>
+          <h3>Your referral activity</h3>
+          <p style="color:#879184;font-size:10px;margin-top:5px">Track qualifying purchases and commissions.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order reference</th>
+              <th>Date</th>
+              <th>Commission</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="commissionRows">
+            <tr>
+              <td colspan="4" class="empty-row">Your referral activity will appear here once qualifying purchases are recorded.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <!-- IMPORTANT TERMS -->
+    <div class="terms-note">
+      <strong>Important campaign information</strong><br>
+      The $10 commission applies to each qualifying completed order, not each individual product. Orders must be successfully paid, attributed to your referral code and verified by KOVÉR. Cancelled, refunded, fraudulent or otherwise ineligible orders are excluded. Commission approval and payout timing are subject to the campaign terms. No earnings are guaranteed. Do not make misleading product or income claims when promoting KOVÉR.
+    </div>
+
+  </div>
+
+</main>
+
+
+<footer class="footer">
+  © <span id="year"></span> Campus Money. All rights reserved.
+  <br>
+  Your Campus. Your Money. Your Opportunities.
+  <br>
+  <a href="index.html">Home</a> ·
+  <a href="earn.html">Earn</a> ·
+  <a href="contact.html">Contact</a>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+/*
+  CAMPUS MONEY STUDENT PARTNER DASHBOARD
+
+  Authentication:
+  Supabase email magic links.
+
+  Required tables:
+  student_affiliates
+  affiliate_commissions
+
+  Required RPC:
+  ensure_student_affiliate
+
+  Referral programme:
+  $10 per approved qualifying order.
+  5% buyer discount.
+
+  IMPORTANT:
+  KOVÉR checkout must be separately integrated to
+  record and verify referral purchases.
+*/
+
+const db = window.supabaseClient || null;
+
+const KOVER_COLLECTION_URL = "https://komeykover.shop/collection.html";
+
+let currentUser = null;
+let currentReferralCode = null;
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const loginScreen = document.getElementById("loginScreen");
+const dashboard = document.getElementById("dashboard");
+const loadingScreen = document.getElementById("loadingScreen");
+const logoutButton = document.getElementById("logoutButton");
+
+function showLoginMessage(text, type) {
+  const box = document.getElementById("loginMessage");
+  box.textContent = text;
+  box.className = "message show " + type;
+}
+
+function showScreen(screen) {
+  loadingScreen.style.display = "none";
+  loginScreen.style.display = screen === "login" ? "flex" : "none";
+  dashboard.style.display = screen === "dashboard" ? "block" : "none";
+  logoutButton.style.display = screen === "dashboard" ? "block" : "none";
+}
+
+function money(value) {
+  return "$" + Number(value || 0).toFixed(2);
+}
+
+function safeText(value) {
+  return String(value || "");
+}
+
+
+// SEND MAGIC LINK
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  if (!db) {
+    showLoginMessage("Supabase is not connected. Check supabase-config.js.", "error");
+    return;
+  }
+
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const button = document.getElementById("loginButton");
+
+  button.disabled = true;
+  button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> SENDING LINK...';
+
+  try {
+    const { error } = await db.auth.signInWithOtp({
+      email,
+      options: {
+        emailRedirectTo: window.location.origin + window.location.pathname,
+        shouldCreateUser: true
+      }
+    });
+
+    if (error) throw error;
+
+    showLoginMessage(
+      "Your secure sign-in link has been sent if this email can receive a Campus Money sign-in. Check your inbox and spam folder.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error(error);
+    showLoginMessage(error.message || "Unable to send your sign-in link.", "error");
+  } finally {
+    button.disabled = false;
+    button.innerHTML = 'SEND MY SECURE LOGIN LINK <i class="fa-solid fa-arrow-right"></i>';
+  }
+});
+
+
+// GET OR CREATE AFFILIATE PROFILE
+async function loadAffiliate() {
+  const { data, error } = await db.rpc("ensure_student_affiliate");
+
+  if (error) {
+    console.error("Affiliate profile error:", error);
+    throw new Error("We couldn't load your Student Partner profile. Please check the database setup.");
+  }
+
+  const affiliate = Array.isArray(data) ? data[0] : data;
+
+  if (!affiliate || !affiliate.referral_code) {
+    throw new Error("Your referral code could not be created.");
+  }
+
+  return affiliate;
+}
+
+
+// LOAD COMMISSIONS
+async function loadCommissions(userId) {
+  const { data, error } = await db
+    .from("affiliate_commissions")
+    .select("order_reference, commission_usd, status, created_at")
+    .eq("affiliate_user_id", userId)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Commission history error:", error);
+    throw new Error("We couldn't load your commission history.");
+  }
+
+  return data || [];
+}
+
+
+// RENDER COMMISSION DATA
+function renderCommissions(rows) {
+  let pending = 0;
+  let approved = 0;
+  let paid = 0;
+  let sales = 0;
+
+  rows.forEach(row => {
+    const amount = Number(row.commission_usd || 0);
+    const status = String(row.status || "").toLowerCase();
+
+    if (status !== "reversed") sales++;
+
+    if (status === "pending") pending += amount;
+    if (status === "approved") approved += amount;
+    if (status === "paid") paid += amount;
+  });
+
+  document.getElementById("salesCount").textContent = sales;
+  document.getElementById("pendingTotal").textContent = money(pending);
+  document.getElementById("approvedTotal").textContent = money(approved);
+  document.getElementById("paidTotal").textContent = money(paid);
+
+  const tbody = document.getElementById("commissionRows");
+
+  if (!rows.length) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="4" class="empty-row">
+          No qualifying purchases have been recorded yet.<br>
+          Start by sharing your referral code.
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbody.replaceChildren();
+
+  rows.forEach(row => {
+    const tr = document.createElement("tr");
+
+    const order = document.createElement("td");
+    const orderStrong = document.createElement("strong");
+    orderStrong.textContent = row.order_reference || "Order recorded";
+    order.appendChild(orderStrong);
+
+    const date = document.createElement("td");
+    date.textContent = row.created_at
+      ? new Date(row.created_at).toLocaleDateString()
+      : "—";
+
+    const amount = document.createElement("td");
+    amount.textContent = money(row.commission_usd);
+
+    const statusCell = document.createElement("td");
+    const badge = document.createElement("span");
+    const status = String(row.status || "pending").toLowerCase();
+    badge.className = "badge " + status;
+    badge.textContent = status;
+    statusCell.appendChild(badge);
+
+    tr.append(order, date, amount, statusCell);
+    tbody.appendChild(tr);
+  });
+}
+
+
+// CREATE SHARE LINK
+function referralUrl(code) {
+  return KOVER_COLLECTION_URL + "?ref=" + encodeURIComponent(code);
+}
+
+
+// COPY HELPER
+async function copyText(text, button, originalText) {
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = "COPIED!";
+    setTimeout(() => button.textContent = originalText, 1800);
+  } catch (error) {
+    const temporary = document.createElement("textarea");
+    temporary.value = text;
+    document.body.appendChild(temporary);
+    temporary.select();
+    document.execCommand("copy");
+    temporary.remove();
+
+    button.textContent = "COPIED!";
+    setTimeout(() => button.textContent = originalText, 1800);
+  }
+}
+
+
+// SHARE CODE
+document.getElementById("copyCodeButton").addEventListener("click", function() {
+  if (!currentReferralCode) return;
+  copyText(currentReferralCode, this, "COPY CODE");
+});
+
+
+// SHARE LINK
+document.getElementById("copyLinkButton").addEventListener("click", function() {
+  if (!currentReferralCode) return;
+  copyText(referralUrl(currentReferralCode), this, "COPY LINK");
+});
+
+
+// WHATSAPP SHARE
+document.getElementById("whatsappButton").addEventListener("click", function() {
+  if (!currentReferralCode) return;
+
+  const link = referralUrl(currentReferralCode);
+
+  const message =
+    "Discover KOVÉR watches. Use my Campus Money referral code " +
+    currentReferralCode +
+    " at checkout to receive 5% off your qualifying purchase. Explore the collection here: " +
+    link;
+
+  window.open(
+    "https://wa.me/?text=" + encodeURIComponent(message),
+    "_blank",
+    "noopener"
+  );
+});
+
+
+// LOAD DASHBOARD
+async function loadDashboard(user) {
+  currentUser = user;
+
+  try {
+    const affiliate = await loadAffiliate();
+
+    currentReferralCode = affiliate.referral_code;
+
+    const metadata = user.user_metadata || {};
+    const name = metadata.full_name || metadata.name || user.email.split("@")[0];
+
+    document.getElementById("studentName").textContent = name;
+    document.getElementById("referralCode").textContent = currentReferralCode;
+    document.getElementById("referralLink").value = referralUrl(currentReferralCode);
+
+    const status = String(affiliate.status || "active").toLowerCase();
+    const statusElement = document.getElementById("accountStatus");
+
+    if (status !== "active") {
+      statusElement.className = "status-pill pending";
+      statusElement.innerHTML = '<i class="fa-solid fa-clock"></i> ' + status;
+    } else {
+      statusElement.className = "status-pill";
+      statusElement.innerHTML = '<i class="fa-solid fa-circle-check"></i> Active partner';
+    }
+
+    const commissions = await loadCommissions(user.id);
+    renderCommissions(commissions);
+
+    showScreen("dashboard");
+
+  } catch (error) {
+    console.error(error);
+    showScreen("login");
+    showLoginMessage(error.message, "error");
+  }
+}
+
+
+// SIGN OUT
+logoutButton.addEventListener("click", async function() {
+  if (!db) return;
+
+  await db.auth.signOut();
+
+  currentUser = null;
+  currentReferralCode = null;
+
+  showScreen("login");
+});
+
+
+// SESSION INITIALISATION
+async function initialise() {
+  if (!db) {
+    showScreen("login");
+    showLoginMessage(
+      "Supabase is not connected. Please check your supabase-config.js file.",
+      "error"
+    );
+    return;
+  }
+
+  try {
+    const { data, error } = await db.auth.getSession();
+
+    if (error) throw error;
+
+    if (data.session) {
+      await loadDashboard(data.session.user);
+    } else {
+      showScreen("login");
+    }
+
+  } catch (error) {
+    console.error(error);
+    showScreen("login");
+    showLoginMessage("Unable to check your account. Please try again.", "error");
+  }
+}
+
+
+// AUTH CHANGES
+if (db) {
+  db.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_IN" && session?.user) {
+      loadDashboard(session.user);
+    }
+
+    if (event === "SIGNED_OUT") {
+      currentUser = null;
+      currentReferralCode = null;
+      showScreen("login");
+    }
+  });
+}
+
+initialise();
+
+</script>
+
+</body>
+</html>
