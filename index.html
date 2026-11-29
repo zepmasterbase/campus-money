@@ -4,2171 +4,1522 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#064b32">
 
-<title>KOVÉR® | Beyond Time. Rooted in Legacy.</title>
+<title>Campus Money | Your Campus. Your Money. Your Opportunities.</title>
 
-<meta name="description" content="Discover KOVÉR. A new expression of modern luxury, distinctive timepieces and timeless design. Explore the signature K001 collection.">
-
-<meta name="keywords" content="KOVÉR, KOVER, luxury watches, premium watches, skeleton watches, luxury timepieces, KOVÉR K001, designer watches">
-
-<meta property="og:title" content="KOVÉR | Beyond Time. Rooted in Legacy.">
-<meta property="og:description" content="Discover a new expression of modern luxury. Explore KOVÉR timepieces.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="assets/kover-logo.png">
+<meta name="description" content="Campus Money connects students, businesses and brands through earning opportunities, partnerships and entrepreneurship.">
+<meta name="theme-color" content="#B8E94B">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
-/* ===================================
-   KOVÉR LUXURY DESIGN SYSTEM
-=================================== */
-
 :root {
-    --emerald: #064b32;
-    --deep-emerald: #032d20;
-    --forest: #173b2d;
-    --gold: #d5b36a;
-    --gold-light: #ebd49b;
-    --ivory: #f7f4ec;
-    --white: #ffffff;
-    --charcoal: #242424;
-    --muted: #77766f;
-    --border: rgba(6,75,50,.13);
-
-    --serif: 'Italiana', serif;
-    --sans: 'DM Sans', sans-serif;
-    --modern: 'Manrope', sans-serif;
+  --lime: #B8E94B;
+  --lime-dark: #8BAE40;
+  --forest: #17251A;
+  --forest2: #243B28;
+  --white: #FFFFFF;
+  --soft: #F4F7EF;
+  --grey: #687266;
+  --line: #E5EADF;
+  --black: #111811;
+  --font: 'Inter', sans-serif;
+  --heading: 'Plus Jakarta Sans', sans-serif;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
-    font-family: var(--sans);
-    background: var(--ivory);
-    color: var(--charcoal);
-    overflow-x: hidden;
+  font-family: var(--font);
+  color: var(--forest);
+  background: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
 }
 
 a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button {
-    font-family: inherit;
-    cursor: pointer;
+  text-decoration: none;
+  color: inherit;
 }
 
 img {
-    display: block;
-    max-width: 100%;
+  display: block;
+  max-width: 100%;
 }
 
-button, a {
-    -webkit-tap-highlight-color: transparent;
+button {
+  font-family: inherit;
+  cursor: pointer;
 }
 
-/* ===================================
-   ANNOUNCEMENT BAR
-=================================== */
-
-.announcement {
-    background: var(--deep-emerald);
-    color: var(--gold-light);
-    text-align: center;
-    padding: 10px 15px;
-    font-size: 10px;
-    letter-spacing: 2.2px;
-    text-transform: uppercase;
-    font-weight: 600;
+.container {
+  width: min(1180px, 90%);
+  margin: auto;
 }
 
-/* ===================================
-   HEADER
-=================================== */
-
-.header {
-    height: 88px;
-    background: rgba(247,244,236,.96);
-    backdrop-filter: blur(15px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 6%;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    border-bottom: 1px solid var(--border);
-}
-
-.nav-left,
-.nav-right {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-    flex: 1;
-}
-
-.nav-right {
-    justify-content: flex-end;
-}
-
-.nav-link {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    transition: .3s;
-}
-
-.nav-link:hover {
-    color: #a78035;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    min-width: 180px;
-}
-
-.brand img {
-    width: 155px;
-    height: 65px;
-    object-fit: contain;
-    mix-blend-mode: multiply;
-}
-
-.brand-name {
-    font-family: var(--serif);
-    font-size: 35px;
-    letter-spacing: 6px;
-    color: var(--emerald);
-    display: none;
-}
-
-.brand-caption {
-    font-size: 7px;
-    letter-spacing: 3px;
-    color: #987b43;
-    margin-top: -3px;
-}
-
-.header-action {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 10px;
-    letter-spacing: 1px;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-.cart-count {
-    background: var(--emerald);
-    color: white;
-    width: 19px;
-    height: 19px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-}
-
-.mobile-toggle {
-    display: none;
-    background: none;
-    border: 0;
-    font-size: 26px;
-    color: var(--emerald);
-}
-
-/* ===================================
-   HERO
-=================================== */
-
-.hero {
-    min-height: 690px;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    background:
-      linear-gradient(90deg,
-      rgba(3,45,32,.91) 0%,
-      rgba(3,45,32,.75) 38%,
-      rgba(3,45,32,.05) 100%),
-      url('https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=2200&q=90');
-
-    background-size: cover;
-    background-position: center;
-    color: white;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at 75% 50%,
-      rgba(214,179,106,.16),
-      transparent 35%);
-    pointer-events: none;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 700px;
-    padding: 80px 0 80px 10%;
-    animation: heroReveal 1.2s ease both;
-}
-
-@keyframes heroReveal {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.section {
+  padding: 95px 0;
 }
 
 .eyebrow {
-    color: var(--gold-light);
-    font-size: 10px;
-    letter-spacing: 4px;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 30px;
-}
-
-.hero h1 {
-    font-family: var(--serif);
-    font-size: clamp(55px, 8vw, 105px);
-    line-height: .98;
-    font-weight: 400;
-    letter-spacing: -2px;
-    margin-bottom: 28px;
-}
-
-.hero h1 span {
-    color: var(--gold-light);
-    display: block;
-    font-style: italic;
-}
-
-.hero-description {
-    max-width: 390px;
-    color: rgba(255,255,255,.82);
-    line-height: 1.9;
-    font-size: 14px;
-    margin-bottom: 38px;
-}
-
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-
-.btn-gold {
-    background: var(--gold);
-    color: var(--deep-emerald);
-    padding: 17px 29px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.7px;
-    text-transform: uppercase;
-    border: 1px solid var(--gold);
-    transition: .35s;
-}
-
-.btn-gold:hover {
-    background: var(--gold-light);
-    transform: translateY(-3px);
-}
-
-.btn-outline {
-    color: white;
-    border: 1px solid rgba(255,255,255,.6);
-    padding: 17px 29px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.7px;
-    text-transform: uppercase;
-    transition: .35s;
-}
-
-.btn-outline:hover {
-    background: white;
-    color: var(--emerald);
-}
-
-.hero-bottom {
-    position: absolute;
-    bottom: 35px;
-    left: 10%;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    color: var(--gold-light);
-    font-size: 9px;
-    letter-spacing: 3px;
-    z-index: 2;
-}
-
-.hero-bottom::before {
-    content: "";
-    width: 45px;
-    height: 1px;
-    background: var(--gold);
-}
-
-/* ===================================
-   BRAND PROMISE STRIP
-=================================== */
-
-.promise-strip {
-    background: var(--emerald);
-    color: var(--gold-light);
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    text-align: center;
-    padding: 25px 5%;
-}
-
-.promise-item {
-    padding: 5px 15px;
-    border-right: 1px solid rgba(255,255,255,.17);
-}
-
-.promise-item:last-child {
-    border: none;
-}
-
-.promise-item strong {
-    font-family: var(--serif);
-    font-size: 20px;
-    font-weight: 400;
-    display: block;
-    margin-bottom: 5px;
-}
-
-.promise-item span {
-    font-size: 9px;
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,.75);
-}
-
-/* ===================================
-   SECTION GENERAL
-=================================== */
-
-.section {
-    padding: 110px 7%;
+  color: #638B25;
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
 }
 
 .section-heading {
-    text-align: center;
-    max-width: 650px;
-    margin: 0 auto 55px;
-}
-
-.section-label {
-    color: #a27e3f;
-    font-size: 10px;
-    letter-spacing: 3px;
-    font-weight: 800;
-    text-transform: uppercase;
-    margin-bottom: 18px;
+  max-width: 680px;
+  margin-bottom: 45px;
 }
 
 .section-heading h2 {
-    font-family: var(--serif);
-    font-size: clamp(38px,5vw,60px);
-    font-weight: 400;
-    color: var(--emerald);
-    line-height: 1.1;
-    margin-bottom: 18px;
+  font-family: var(--heading);
+  font-size: clamp(34px, 5vw, 53px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  margin: 15px 0;
+  font-weight: 800;
 }
 
 .section-heading p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.9;
+  color: var(--grey);
+  font-size: 14px;
+  max-width: 590px;
 }
 
-/* ===================================
-   COLLECTION
-=================================== */
-
-.collection {
-    background: var(--ivory);
+.highlight {
+  background: linear-gradient(transparent 60%, rgba(184,233,75,.55) 60%);
 }
 
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 25px;
+/* BUTTONS */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 23px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .7px;
+  transition: .25s ease;
+  border: 1px solid transparent;
+  text-transform: uppercase;
 }
 
-.product-card {
-    background: white;
-    position: relative;
-    transition: .4s;
+.btn-primary {
+  background: var(--lime);
+  color: var(--forest);
 }
 
-.product-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 45px rgba(0,0,0,.08);
+.btn-primary:hover {
+  background: #C9F46C;
+  transform: translateY(-3px);
 }
 
-.product-image {
-    height: 400px;
-    overflow: hidden;
-    position: relative;
-    background: #eae6dc;
+.btn-dark {
+  background: var(--forest);
+  color: var(--white);
 }
 
-.product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .7s;
+.btn-dark:hover {
+  background: var(--forest2);
+  transform: translateY(-3px);
 }
 
-.product-card:hover .product-image img {
-    transform: scale(1.06);
+.btn-outline {
+  border-color: #DCE4D5;
+  color: var(--forest);
+  background: white;
 }
 
-.product-tag {
-    position: absolute;
-    top: 18px;
-    left: 18px;
-    background: var(--emerald);
-    color: var(--gold-light);
-    padding: 9px 13px;
-    font-size: 8px;
-    letter-spacing: 1.5px;
-    font-weight: 700;
-    z-index: 2;
+.btn-outline:hover {
+  border-color: var(--lime-dark);
+  background: var(--soft);
 }
 
-.product-info {
-    padding: 24px 22px 27px;
-    text-align: center;
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--line);
 }
 
-.product-category {
-    color: #a27e3f;
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 9px;
+.navbar {
+  min-height: 78px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
 }
 
-.product-info h3 {
-    font-family: var(--serif);
-    color: var(--emerald);
-    font-size: 28px;
-    font-weight: 400;
-    margin-bottom: 8px;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
 }
 
-.product-info p {
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.7;
-    margin-bottom: 18px;
+.brand img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
 }
 
-.product-link {
-    display: inline-block;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--emerald);
-    padding-bottom: 5px;
-    border-bottom: 1px solid var(--gold);
+.brand-name {
+  font-family: var(--heading);
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1.2;
 }
 
-.collection-footer {
-    text-align: center;
-    margin-top: 50px;
+.brand-name span {
+  display: block;
+  color: #789D36;
+  font-size: 8px;
+  letter-spacing: 2.5px;
+  margin-top: 4px;
 }
 
-/* ===================================
-   HERITAGE SECTION
-=================================== */
-
-.heritage {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 610px;
-    background: white;
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
 }
 
-.heritage-image {
-    min-height: 550px;
-    background:
-      url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=85')
-      center/cover;
+.nav-links a {
+  font-size: 11px;
+  font-weight: 600;
+  color: #53604F;
+  transition: .2s;
 }
 
-.heritage-content {
-    padding: 90px 12%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+.nav-links a:hover {
+  color: #789D36;
 }
 
-.heritage-content h2 {
-    font-family: var(--serif);
-    color: var(--emerald);
-    font-size: clamp(40px,5vw,65px);
-    font-weight: 400;
-    line-height: 1.1;
-    margin-bottom: 25px;
+.nav-links .nav-cta {
+  padding: 12px 18px;
+  background: var(--lime);
+  border-radius: 7px;
+  color: var(--forest);
+  font-weight: 800;
 }
 
-.heritage-content p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 2;
-    margin-bottom: 20px;
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: var(--forest);
+  font-size: 28px;
 }
 
-.heritage-symbol {
-    color: var(--gold);
-    font-size: 38px;
-    margin-bottom: 20px;
+/* HERO */
+
+.hero {
+  background:
+    linear-gradient(90deg, rgba(247,250,242,.98) 0%, rgba(247,250,242,.92) 48%, rgba(247,250,242,.12) 100%),
+    url('campus-money-banner.jpeg') center/cover no-repeat;
+  min-height: 670px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
 }
 
-/* ===================================
-   PHILOSOPHY
-=================================== */
-
-.philosophy {
-    padding: 105px 7%;
-    background: var(--deep-emerald);
-    color: white;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
+.hero::after {
+  content: "";
+  width: 340px;
+  height: 340px;
+  background: rgba(184,233,75,.35);
+  filter: blur(100px);
+  border-radius: 50%;
+  position: absolute;
+  right: -80px;
+  bottom: -100px;
 }
 
-.philosophy::before,
-.philosophy::after {
-    content: "";
-    position: absolute;
-    width: 350px;
-    height: 350px;
-    border: 1px solid rgba(213,179,106,.15);
-    border-radius: 50%;
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding: 90px 0;
 }
 
-.philosophy::before {
-    left: -180px;
-    top: -160px;
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #E2EAD8;
+  border-radius: 50px;
+  padding: 9px 15px;
+  color: #577B24;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 27px;
 }
 
-.philosophy::after {
-    right: -180px;
-    bottom: -160px;
+.hero h1 {
+  font-family: var(--heading);
+  font-size: clamp(47px, 7vw, 78px);
+  line-height: 1.08;
+  letter-spacing: -4px;
+  font-weight: 900;
+  margin-bottom: 25px;
 }
 
-.philosophy .section-label {
-    color: var(--gold-light);
+.hero h1 span {
+  color: #78A82B;
 }
 
-.philosophy h2 {
-    font-family: var(--serif);
-    font-size: clamp(42px,6vw,75px);
-    font-weight: 400;
-    max-width: 850px;
-    margin: 0 auto 25px;
-    line-height: 1.12;
+.hero-description {
+  color: #5F6B59;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 560px;
+  margin-bottom: 30px;
 }
 
-.philosophy p {
-    max-width: 570px;
-    margin: auto;
-    font-size: 13px;
-    line-height: 2;
-    color: rgba(255,255,255,.72);
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
 }
 
-.philosophy .gold-word {
-    color: var(--gold-light);
-    font-style: italic;
+.hero-note {
+  margin-top: 40px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #75816F;
 }
 
-/* ===================================
-   CRAFTSMANSHIP
-=================================== */
+/* QUICK VALUES */
 
-.craft {
-    background: #eeeae0;
+.value-strip {
+  padding: 25px 0;
+  background: var(--forest);
+  color: white;
 }
 
-.craft-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 22px;
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  text-align: center;
 }
 
-.craft-card {
-    background: white;
+.value-item {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
 }
 
-.craft-card img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
+.value-item span {
+  color: var(--lime);
+  margin-right: 8px;
 }
 
-.craft-info {
-    padding: 25px;
+/* INTRO */
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
 }
 
-.craft-info h3 {
-    font-family: var(--serif);
-    font-size: 25px;
-    color: var(--emerald);
-    font-weight: 400;
-    margin-bottom: 10px;
+.intro-image {
+  min-height: 470px;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    linear-gradient(0deg,rgba(23,37,26,.5),transparent 50%),
+    url('campus-money-banner.jpeg') center/cover no-repeat;
 }
 
-.craft-info p {
-    font-size: 12px;
-    line-height: 1.8;
-    color: var(--muted);
+.intro-image::after {
+  content: "THE NEXT GENERATION";
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 800;
 }
 
-/* ===================================
-   LIFESTYLE CAMPAIGN
-=================================== */
-
-.lifestyle {
-    min-height: 570px;
-    position: relative;
-    background:
-      linear-gradient(90deg,
-      rgba(3,45,32,.84),
-      rgba(3,45,32,.10)),
-      url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2000&q=85')
-      center 35%/cover;
-    display: flex;
-    align-items: center;
-    color: white;
+.intro-copy h2 {
+  font-family: var(--heading);
+  font-size: clamp(34px,4.5vw,51px);
+  letter-spacing: -2px;
+  line-height: 1.17;
+  margin: 15px 0 22px;
 }
 
-.lifestyle-content {
-    padding: 90px 10%;
-    max-width: 700px;
+.intro-copy p {
+  font-size: 14px;
+  color: var(--grey);
+  margin-bottom: 18px;
 }
 
-.lifestyle-content h2 {
-    font-family: var(--serif);
-    font-size: clamp(48px,7vw,82px);
-    font-weight: 400;
-    line-height: 1.05;
-    margin-bottom: 22px;
+.intro-copy .btn {
+  margin-top: 12px;
 }
 
-.lifestyle-content p {
-    max-width: 400px;
-    font-size: 13px;
-    line-height: 1.9;
-    color: rgba(255,255,255,.82);
-    margin-bottom: 30px;
+/* OPPORTUNITIES */
+
+.opportunities {
+  background: var(--soft);
 }
 
-/* ===================================
-   COLLECTOR SECTION
-=================================== */
-
-.collector {
-    background: white;
-    padding: 105px 7%;
+.opportunity-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
 }
 
-.collector-layout {
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    gap: 65px;
-    align-items: center;
+.opportunity-card {
+  background: white;
+  padding: 33px 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  min-height: 285px;
+  transition: .3s;
 }
 
-.collector-image {
-    height: 500px;
-    overflow: hidden;
+.opportunity-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 16px 40px rgba(30,50,20,.08);
+  border-color: var(--lime);
 }
 
-.collector-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.card-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: var(--lime);
+  color: var(--forest);
+  border-radius: 13px;
+  font-size: 24px;
+  margin-bottom: 25px;
 }
 
-.collector-content h2 {
-    font-family: var(--serif);
-    font-size: clamp(42px,5vw,65px);
-    font-weight: 400;
-    color: var(--emerald);
-    line-height: 1.1;
-    margin-bottom: 22px;
+.opportunity-card h3 {
+  font-family: var(--heading);
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 12px;
 }
 
-.collector-content p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 2;
-    margin-bottom: 25px;
+.opportunity-card p {
+  font-size: 13px;
+  color: var(--grey);
+  margin-bottom: 22px;
 }
 
-/* ===================================
-   TRUST SECTION
-=================================== */
-
-.trust {
-    background: var(--ivory);
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    padding: 55px 6%;
-    gap: 25px;
+.text-link {
+  font-size: 10px;
+  font-weight: 900;
+  color: #648E27;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
-.trust-item {
-    text-align: center;
+/* FEATURED BRAND */
+
+.kover-section {
+  background: white;
 }
 
-.trust-icon {
-    color: #b18a48;
-    font-size: 30px;
-    margin-bottom: 15px;
+.kover-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
 }
 
-.trust-item h3 {
-    color: var(--emerald);
-    font-family: var(--serif);
-    font-size: 21px;
-    font-weight: 400;
-    margin-bottom: 8px;
+.kover-image {
+  min-height: 530px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background: #101010 url('assets/k001-hero.jpeg') center/cover no-repeat;
 }
 
-.trust-item p {
-    font-size: 10px;
-    line-height: 1.7;
-    color: var(--muted);
+.kover-label {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  background: var(--lime);
+  color: var(--forest);
+  padding: 11px 16px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
 }
 
-/* ===================================
-   NEWSLETTER
-=================================== */
-
-.newsletter {
-    background: var(--emerald);
-    padding: 85px 20px;
-    text-align: center;
-    color: white;
+.kover-copy h2 {
+  font-family: var(--heading);
+  font-size: clamp(43px,5vw,64px);
+  line-height: 1.1;
+  letter-spacing: -3px;
+  margin: 15px 0 22px;
 }
 
-.newsletter .section-label {
-    color: var(--gold-light);
+.kover-copy h2 span {
+  color: #7EA934;
 }
 
-.newsletter h2 {
-    font-family: var(--serif);
-    font-size: clamp(38px,5vw,58px);
-    font-weight: 400;
-    margin-bottom: 15px;
+.kover-copy p {
+  color: var(--grey);
+  font-size: 14px;
+  margin-bottom: 18px;
 }
 
-.newsletter p {
-    font-size: 12px;
-    color: rgba(255,255,255,.75);
-    line-height: 1.8;
-    margin-bottom: 28px;
+.kover-points {
+  list-style: none;
+  margin: 25px 0 30px;
 }
 
-.newsletter-form {
-    display: flex;
-    max-width: 490px;
-    margin: auto;
-    border-bottom: 1px solid var(--gold);
+.kover-points li {
+  font-size: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: #52604D;
 }
 
-.newsletter-form input {
-    flex: 1;
-    min-width: 0;
-    padding: 17px 10px;
-    background: transparent;
-    border: 0;
-    outline: 0;
-    color: white;
-    font-family: var(--sans);
-    font-size: 12px;
+.kover-points li span {
+  color: #7EA934;
+  font-weight: 900;
+  margin-right: 10px;
 }
 
-.newsletter-form input::placeholder {
-    color: rgba(255,255,255,.65);
+/* AFFILIATE */
+
+.affiliate {
+  background: var(--soft);
 }
 
-.newsletter-form button {
-    border: 0;
-    background: var(--gold);
-    color: var(--deep-emerald);
-    padding: 0 23px;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
+.affiliate-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
 }
 
-/* ===================================
-   FOOTER
-=================================== */
+.affiliate-copy h2 {
+  font-family: var(--heading);
+  font-size: clamp(37px,5vw,58px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  margin: 15px 0 22px;
+}
 
-.footer {
-    background: #02271c;
-    color: white;
-    padding: 75px 7% 25px;
+.affiliate-copy p {
+  color: var(--grey);
+  font-size: 14px;
+  margin-bottom: 19px;
+}
+
+.affiliate-steps {
+  display: grid;
+  gap: 14px;
+}
+
+.step {
+  display: flex;
+  gap: 17px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 12px;
+}
+
+.step-number {
+  min-width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--lime);
+  font-weight: 900;
+  color: var(--forest);
+}
+
+.step h4 {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.step p {
+  color: var(--grey);
+  font-size: 11px;
+}
+
+/* ECOSYSTEM */
+
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.ecosystem-card {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 30px;
+  transition: .3s;
+}
+
+.ecosystem-card:hover {
+  background: var(--soft);
+  transform: translateY(-5px);
+}
+
+.ecosystem-number {
+  font-size: 30px;
+  font-family: var(--heading);
+  font-weight: 900;
+  color: #8BAE40;
+}
+
+.ecosystem-card h3 {
+  font-family: var(--heading);
+  font-size: 20px;
+  margin: 13px 0;
+}
+
+.ecosystem-card p {
+  font-size: 13px;
+  color: var(--grey);
+}
+
+/* VISION */
+
+.vision {
+  background: var(--forest);
+  color: white;
+  padding: 105px 0;
+  text-align: center;
+}
+
+.vision h2 {
+  font-family: var(--heading);
+  font-size: clamp(36px,6vw,65px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  max-width: 880px;
+  margin: 20px auto;
+}
+
+.vision h2 span {
+  color: var(--lime);
+}
+
+.vision p {
+  color: #CFD8CB;
+  max-width: 650px;
+  margin: 0 auto 30px;
+  font-size: 14px;
+}
+
+/* FINAL CTA */
+
+.final-cta {
+  background: var(--lime);
+  padding: 75px 0;
+  text-align: center;
+}
+
+.final-cta h2 {
+  font-family: var(--heading);
+  font-size: clamp(32px,5vw,52px);
+  letter-spacing: -2px;
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.final-cta p {
+  color: #3D5228;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #17251A;
+  color: white;
+  padding: 65px 0 25px;
 }
 
 .footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 50px;
-    padding-bottom: 55px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 35px;
+  padding-bottom: 45px;
 }
 
-.footer-brand {
-    font-family: var(--serif);
-    color: var(--gold-light);
-    font-size: 39px;
-    letter-spacing: 5px;
-    margin-bottom: 15px;
+.footer-brand p {
+  color: #B8C3B5;
+  font-size: 12px;
+  max-width: 280px;
+  margin-top: 18px;
 }
 
-.footer-about {
-    font-size: 11px;
-    color: rgba(255,255,255,.62);
-    line-height: 2;
-    max-width: 280px;
+.footer-brand .brand-name {
+  color: white;
 }
 
-.footer-column h4 {
-    color: var(--gold-light);
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 24px;
+.footer-col h4 {
+  color: var(--lime);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
 }
 
-.footer-column a {
-    display: block;
-    font-size: 11px;
-    color: rgba(255,255,255,.65);
-    margin-bottom: 15px;
-    transition: .3s;
+.footer-col a {
+  display: block;
+  color: #C5CEC2;
+  font-size: 12px;
+  margin-bottom: 13px;
 }
 
-.footer-column a:hover {
-    color: var(--gold-light);
-}
-
-.social-links {
-    display: flex;
-    gap: 15px;
-    margin-top: 20px;
-}
-
-.social-links a {
-    color: var(--gold-light);
-    font-size: 11px;
-    font-weight: 700;
+.footer-col a:hover {
+  color: var(--lime);
 }
 
 .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,.13);
-    padding-top: 24px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-    font-size: 9px;
-    color: rgba(255,255,255,.48);
-    letter-spacing: 1px;
+  border-top: 1px solid rgba(255,255,255,.13);
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #AAB5A6;
+  font-size: 10px;
 }
 
-/* ===================================
-   MOBILE NAVIGATION
-=================================== */
-
-.mobile-menu {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    background: var(--deep-emerald);
-    z-index: 2000;
-    padding: 35px 30px;
-    flex-direction: column;
-}
-
-.mobile-menu.active {
-    display: flex;
-}
-
-.mobile-menu-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 65px;
-}
-
-.mobile-menu-top span {
-    font-family: var(--serif);
-    font-size: 30px;
-    color: var(--gold-light);
-    letter-spacing: 4px;
-}
-
-.mobile-close {
-    background: none;
-    color: white;
-    border: 0;
-    font-size: 30px;
-}
-
-.mobile-menu > a {
-    color: white;
-    font-family: var(--serif);
-    font-size: 30px;
-    padding: 19px 0;
-    border-bottom: 1px solid rgba(255,255,255,.13);
-}
-
-.mobile-menu .mobile-caption {
-    margin-top: auto;
-    color: var(--gold-light);
-    font-size: 9px;
-    letter-spacing: 3px;
-}
-
-/* ===================================
-   NOTIFICATION
-=================================== */
-
-.toast {
-    position: fixed;
-    bottom: 25px;
-    left: 50%;
-    transform: translate(-50%,120px);
-    background: var(--deep-emerald);
-    color: white;
-    padding: 16px 25px;
-    font-size: 12px;
-    z-index: 3000;
-    box-shadow: 0 10px 30px rgba(0,0,0,.2);
-    transition: .4s;
-    text-align: center;
-}
-
-.toast.show {
-    transform: translate(-50%,0);
-}
-
-/* ===================================
-   SCROLL ANIMATION
-=================================== */
+/* ANIMATION */
 
 .reveal {
-    opacity: 0;
-    transform: translateY(25px);
-    transition: opacity .8s ease, transform .8s ease;
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .75s ease;
 }
 
 .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* ===================================
-   RESPONSIVE DESIGN
-=================================== */
+/* MOBILE */
 
-@media(max-width:1000px) {
+@media(max-width:900px) {
+  .nav-links {
+    gap: 15px;
+  }
 
-    .header {
-        padding: 0 4%;
-    }
+  .intro-grid,
+  .kover-grid,
+  .affiliate-grid {
+    gap: 35px;
+  }
 
-    .nav-left,
-    .nav-right {
-        gap: 16px;
-    }
-
-    .nav-link {
-        font-size: 8px;
-    }
-
-    .product-image {
-        height: 320px;
-    }
-
-    .collector-layout {
-        gap: 35px;
-    }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
-@media(max-width:760px) {
+@media(max-width:700px) {
 
-    .announcement {
-        font-size: 8px;
-        letter-spacing: 1.2px;
-    }
+  .navbar {
+    min-height: 70px;
+  }
 
-    .header {
-        height: 72px;
-        padding: 0 20px;
-    }
+  .menu-toggle {
+    display: block;
+  }
 
-    .nav-left,
-    .nav-right .desktop-action {
-        display: none;
-    }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 20px 5%;
+    background: white;
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
 
-    .nav-right {
-        flex: 1;
-    }
+  .nav-links.active {
+    display: flex;
+  }
 
-    .brand {
-        min-width: auto;
-        flex: 1;
-    }
+  .nav-links a {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+  }
 
-    .brand img {
-        width: 120px;
-        height: 53px;
-    }
+  .nav-links .nav-cta {
+    margin-top: 12px;
+    text-align: center;
+    padding: 14px;
+  }
 
-    .brand-caption {
-        display: none;
-    }
+  .hero {
+    min-height: 680px;
+    background:
+      linear-gradient(90deg,rgba(247,250,242,.96),rgba(247,250,242,.75)),
+      url('campus-money-banner.jpeg') center/cover;
+  }
 
-    .mobile-toggle {
-        display: block;
-        width: 40px;
-        text-align: left;
-    }
+  .hero-content {
+    padding: 80px 0;
+  }
 
-    .header-action {
-        font-size: 9px;
-    }
+  .hero h1 {
+    font-size: 51px;
+    letter-spacing: -3px;
+  }
 
-    .hero {
-        min-height: 690px;
-        background-position: 62% center;
-    }
+  .hero-description {
+    font-size: 14px;
+  }
 
-    .hero::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: rgba(3,45,32,.22);
-    }
+  .section {
+    padding: 72px 0;
+  }
 
-    .hero-content {
-        padding: 65px 8%;
-        z-index: 2;
-    }
+  .value-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
 
-    .hero h1 {
-        font-size: 65px;
-    }
+  .intro-grid,
+  .kover-grid,
+  .affiliate-grid {
+    grid-template-columns: 1fr;
+  }
 
-    .hero-description {
-        font-size: 12px;
-    }
+  .intro-image {
+    min-height: 350px;
+    order: 2;
+  }
 
-    .hero-bottom {
-        left: 8%;
-        font-size: 8px;
-    }
+  .opportunity-grid,
+  .ecosystem-grid {
+    grid-template-columns: 1fr;
+  }
 
-    .promise-strip {
-        padding: 20px 10px;
-    }
+  .kover-image {
+    min-height: 390px;
+    order: 2;
+  }
 
-    .promise-item {
-        padding: 5px 7px;
-    }
+  .kover-copy {
+    order: 1;
+  }
 
-    .promise-item strong {
-        font-size: 15px;
-    }
+  .vision {
+    padding: 75px 0;
+  }
 
-    .promise-item span {
-        font-size: 7px;
-        letter-spacing: 1px;
-    }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 18px;
+  }
 
-    .section {
-        padding: 75px 6%;
-    }
+  .footer-brand {
+    grid-column: 1/-1;
+  }
 
-    .product-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .product-image {
-        height: 390px;
-    }
-
-    .heritage {
-        grid-template-columns: 1fr;
-    }
-
-    .heritage-image {
-        min-height: 350px;
-    }
-
-    .heritage-content {
-        padding: 65px 8%;
-    }
-
-    .philosophy {
-        padding: 80px 8%;
-    }
-
-    .craft-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .craft-card img {
-        height: 260px;
-    }
-
-    .lifestyle {
-        min-height: 530px;
-        background-position: 60% center;
-    }
-
-    .lifestyle-content {
-        padding: 65px 8%;
-    }
-
-    .collector-layout {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    .collector-image {
-        height: 360px;
-    }
-
-    .trust {
-        grid-template-columns: repeat(2,1fr);
-        padding: 45px 6%;
-        row-gap: 40px;
-    }
-
-    .footer-grid {
-        grid-template-columns: repeat(2,1fr);
-        gap: 35px 25px;
-    }
-
-    .footer-brand-column {
-        grid-column: 1/-1;
-    }
-
-    .footer {
-        padding: 60px 7% 25px;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        text-align: center;
-    }
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
-@media(max-width:380px) {
+@media(max-width:390px) {
+  .hero h1 {
+    font-size: 43px;
+  }
 
-    .hero h1 {
-        font-size: 53px;
-    }
+  .hero-buttons .btn {
+    width: 100%;
+  }
 
-    .btn-gold,
-    .btn-outline {
-        padding: 15px 18px;
-        font-size: 8px;
-    }
-
-    .product-image {
-        height: 320px;
-    }
-
-    .trust {
-        padding-left: 4%;
-        padding-right: 4%;
-    }
+  .brand-name {
+    font-size: 14px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-    }
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- ===================================
-     ANNOUNCEMENT
-=================================== -->
+<!-- NAVIGATION -->
 
-<div class="announcement">
-    THE WORLD OF KOVÉR · BEYOND TIME. ROOTED IN LEGACY.
-</div>
-
-<!-- ===================================
-     HEADER
-=================================== -->
-
-<header class="header">
-
-    <button class="mobile-toggle"
-            onclick="openMenu()"
-            aria-label="Open navigation">
-        ☰
-    </button>
-
-    <nav class="nav-left">
-        <a class="nav-link" href="collection.html">Collections</a>
-        <a class="nav-link" href="#heritage">Our Story</a>
-        <a class="nav-link" href="#craftsmanship">Craftsmanship</a>
-    </nav>
+<header>
+  <div class="container navbar">
 
     <a href="index.html" class="brand">
-
-        <img
-            src="assets/kover-logo.png"
-            alt="KOVÉR Luxury"
-            onerror="this.style.display='none';document.getElementById('brandFallback').style.display='block';"
-        >
-
-        <span class="brand-name" id="brandFallback">
-            KOVÉR
-        </span>
-
-        <span class="brand-caption">
-            BEYOND TIME
-        </span>
-
+      <img src="campus-money-logo.jpeg" alt="Campus Money logo">
+      <div class="brand-name">
+        CAMPUS MONEY
+        <span>THE STUDENT ECONOMY</span>
+      </div>
     </a>
 
-    <nav class="nav-right">
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation" aria-expanded="false">☰</button>
 
-        <a href="tracking.html" class="nav-link desktop-action">
-            Track Order
-        </a>
-
-        <a href="contact.html" class="nav-link desktop-action">
-            Contact
-        </a>
-
-        <a href="checkout.html" class="header-action">
-            BAG
-            <span class="cart-count" id="cartCount">0</span>
-        </a>
-
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="#earn">Opportunities</a>
+      <a href="kover.html">KOVÉR</a>
+      <a href="#ecosystem">Our Ecosystem</a>
+      <a href="contact.html">Contact</a>
+      <a href="earn.html" class="nav-cta">Start Earning ↗</a>
     </nav>
 
+  </div>
 </header>
 
-<!-- ===================================
-     MOBILE MENU
-=================================== -->
 
-<div class="mobile-menu" id="mobileMenu">
-
-    <div class="mobile-menu-top">
-
-        <span>KOVÉR</span>
-
-        <button class="mobile-close"
-                onclick="closeMenu()"
-                aria-label="Close navigation">
-            ×
-        </button>
-
-    </div>
-
-    <a href="index.html" onclick="closeMenu()">Home</a>
-    <a href="collection.html" onclick="closeMenu()">Collections</a>
-    <a href="#heritage" onclick="closeMenu()">Our Story</a>
-    <a href="#craftsmanship" onclick="closeMenu()">Craftsmanship</a>
-    <a href="tracking.html" onclick="closeMenu()">Track Order</a>
-    <a href="contact.html" onclick="closeMenu()">Contact</a>
-    <a href="checkout.html" onclick="closeMenu()">Shopping Bag</a>
-
-    <div class="mobile-caption">
-        BEYOND TIME. ROOTED IN LEGACY.
-    </div>
-
-</div>
-
-<!-- ===================================
-     HERO
-=================================== -->
+<!-- HERO -->
 
 <section class="hero">
+  <div class="container">
+    <div class="hero-content reveal">
 
-    <div class="hero-content">
+      <div class="hero-tag">
+        ✦ WELCOME TO THE STUDENT ECONOMY
+      </div>
 
-        <div class="eyebrow">
-            THE WORLD OF KOVÉR
-        </div>
+      <h1>
+        Your Campus.<br>
+        Your Money.<br>
+        <span>Your Opportunities.</span>
+      </h1>
 
-        <h1>
-            Beyond Time.
-            <span>Rooted in Legacy.</span>
-        </h1>
+      <p class="hero-description">
+        The next generation deserves more opportunities.
+        Discover brands, connect with businesses, explore
+        ways to earn and turn your network into something valuable.
+      </p>
 
-        <p class="hero-description">
-            A new expression of modern luxury.
-            Discover distinctive timepieces designed
-            for those who value identity, ambition
-            and timeless style.
-        </p>
+      <div class="hero-buttons">
+        <a href="earn.html" class="btn btn-primary">
+          Explore Earning Opportunities →
+        </a>
 
-        <div class="hero-buttons">
+        <a href="#ecosystem" class="btn btn-outline">
+          Discover Campus Money
+        </a>
+      </div>
 
-            <a href="collection.html" class="btn-gold">
-                Discover Collection
-            </a>
-
-            <a href="#heritage" class="btn-outline">
-                Explore KOVÉR
-            </a>
-
-        </div>
+      <div class="hero-note">
+        LEARN · DISCOVER · EARN · BUILD · GROW
+      </div>
 
     </div>
-
-    <div class="hero-bottom">
-        THE ART OF TIME
-    </div>
-
+  </div>
 </section>
 
-<!-- ===================================
-     PROMISE STRIP
-=================================== -->
 
-<section class="promise-strip">
+<!-- VALUE STRIP -->
 
-    <div class="promise-item">
-        <strong>Distinctive</strong>
-        <span>Design Identity</span>
+<section class="value-strip">
+  <div class="container value-grid">
+
+    <div class="value-item">
+      <span>✦</span> OPPORTUNITIES
     </div>
 
-    <div class="promise-item">
-        <strong>Modern</strong>
-        <span>Watchmaking</span>
+    <div class="value-item">
+      <span>✦</span> BRAND PARTNERSHIPS
     </div>
 
-    <div class="promise-item">
-        <strong>Timeless</strong>
-        <span>Expression</span>
+    <div class="value-item">
+      <span>✦</span> STUDENT ENTREPRENEURSHIP
     </div>
 
+  </div>
 </section>
 
-<!-- ===================================
-     SIGNATURE COLLECTION
-=================================== -->
 
-<section class="section collection" id="collection">
+<!-- INTRODUCTION -->
+
+<section class="section">
+  <div class="container intro-grid">
+
+    <div class="intro-copy reveal">
+
+      <div class="eyebrow">MORE THAN A PLATFORM</div>
+
+      <h2>
+        The student economy starts with <span class="highlight">opportunity.</span>
+      </h2>
+
+      <p>
+        Campus Money is building a connected economy
+        where students can discover opportunities,
+        develop their skills, connect with businesses
+        and participate in a growing network of brands
+        and entrepreneurs.
+      </p>
+
+      <p>
+        We believe students should be more than consumers.
+        They can become creators, ambassadors, entrepreneurs
+        and active contributors to the economy.
+      </p>
+
+      <a href="#ecosystem" class="btn btn-dark">
+        Discover Our Vision →
+      </a>
+
+    </div>
+
+    <div class="intro-image reveal"></div>
+
+  </div>
+</section>
+
+
+<!-- OPPORTUNITIES -->
+
+<section class="section opportunities" id="earn">
+
+  <div class="container">
 
     <div class="section-heading reveal">
 
-        <div class="section-label">
-            THE KOVÉR COLLECTION
-        </div>
+      <div class="eyebrow">YOUR NEXT OPPORTUNITY STARTS HERE</div>
 
-        <h2>
-            Designed to Be Remembered.
-        </h2>
+      <h2>
+        More ways to <span class="highlight">make things happen.</span>
+      </h2>
+
+      <p>
+        Explore opportunities that connect students
+        with brands, businesses and the wider
+        entrepreneurial ecosystem.
+      </p>
+
+    </div>
+
+    <div class="opportunity-grid">
+
+      <div class="opportunity-card reveal">
+
+        <div class="card-icon">↗</div>
+
+        <h3>Earn</h3>
 
         <p>
-            Discover the signature designs that
-            define the KOVÉR identity.
+          Discover approved brand referral programmes
+          and opportunities to earn commissions
+          through student partnerships.
         </p>
 
-    </div>
-
-    <div class="product-grid">
-
-        <!-- PRODUCT 1 -->
-
-        <article class="product-card reveal">
-
-            <a href="product.html?id=k001">
-
-                <div class="product-image">
-
-                    <span class="product-tag">
-                        SIGNATURE
-                    </span>
-
-                    <img
-                        src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=85"
-                        alt="Luxury KOVÉR signature watch"
-                        loading="lazy"
-                    >
-
-                </div>
-
-                <div class="product-info">
-
-                    <div class="product-category">
-                        SIGNATURE SERIES
-                    </div>
-
-                    <h3>K001</h3>
-
-                    <p>
-                        A distinctive expression of
-                        contemporary watch design.
-                    </p>
-
-                    <span class="product-link">
-                        Discover K001 →
-                    </span>
-
-                </div>
-
-            </a>
-
-        </article>
-
-        <!-- PRODUCT 2 -->
-
-        <article class="product-card reveal">
-
-            <a href="collection.html">
-
-                <div class="product-image">
-
-                    <span class="product-tag">
-                        COLLECTION
-                    </span>
-
-                    <img
-                        src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85"
-                        alt="Luxury watch collection"
-                        loading="lazy"
-                    >
-
-                </div>
-
-                <div class="product-info">
-
-                    <div class="product-category">
-                        FUTURE SERIES
-                    </div>
-
-                    <h3>Future</h3>
-
-                    <p>
-                        Contemporary design with
-                        a forward-looking identity.
-                    </p>
-
-                    <span class="product-link">
-                        Explore Collection →
-                    </span>
-
-                </div>
-
-            </a>
-
-        </article>
-
-        <!-- PRODUCT 3 -->
-
-        <article class="product-card reveal">
-
-            <a href="collection.html">
-
-                <div class="product-image">
-
-                    <span class="product-tag">
-                        EXCLUSIVE
-                    </span>
-
-                    <img
-                        src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=900&q=85"
-                        alt="Premium luxury timepiece"
-                        loading="lazy"
-                    >
-
-                </div>
-
-                <div class="product-info">
-
-                    <div class="product-category">
-                        EXCLUSIVE SERIES
-                    </div>
-
-                    <h3>Exclusive</h3>
-
-                    <p>
-                        Distinctive timepieces for
-                        individual expression.
-                    </p>
-
-                    <span class="product-link">
-                        Discover More →
-                    </span>
-
-                </div>
-
-            </a>
-
-        </article>
-
-    </div>
-
-    <div class="collection-footer reveal">
-
-        <a href="collection.html" class="btn-gold">
-            View All Collections
+        <a href="earn.html" class="text-link">
+          Explore Earning →
         </a>
 
-    </div>
+      </div>
 
-</section>
+      <div class="opportunity-card reveal">
 
-<!-- ===================================
-     HERITAGE
-=================================== -->
+        <div class="card-icon">◇</div>
 
-<section class="heritage" id="heritage">
-
-    <div class="heritage-image"></div>
-
-    <div class="heritage-content reveal">
-
-        <div class="heritage-symbol">
-            ✦
-        </div>
-
-        <div class="section-label">
-            THE KOVÉR IDENTITY
-        </div>
-
-        <h2>
-            Rooted in Legacy.
-            Inspired by Tomorrow.
-        </h2>
+        <h3>Discover</h3>
 
         <p>
-            Every great legacy begins with roots.
-            Every meaningful journey begins with a
-            vision.
+          Explore brands, products, special opportunities
+          and businesses participating in the student economy.
         </p>
 
-        <p>
-            The KOVÉR emblem represents strength,
-            growth and the enduring power of identity.
-            The tree stands as a symbol of heritage,
-            while its branches reach towards the future.
-        </p>
-
-        <p>
-            We believe luxury should express more
-            than appearance. It should represent
-            individuality, ambition and purpose.
-        </p>
-
-        <a href="about.html" class="product-link">
-            Discover Our Story →
+        <a href="brands.html" class="text-link">
+          Explore Brands →
         </a>
 
+      </div>
+
+      <div class="opportunity-card reveal">
+
+        <div class="card-icon">✦</div>
+
+        <h3>Build</h3>
+
+        <p>
+          Develop your skills, explore entrepreneurship
+          and connect with people who are building
+          something meaningful.
+        </p>
+
+        <a href="#ecosystem" class="text-link">
+          Explore Our Ecosystem →
+        </a>
+
+      </div>
+
     </div>
 
+  </div>
 </section>
 
-<!-- ===================================
-     PHILOSOPHY
-=================================== -->
 
-<section class="philosophy">
+<!-- KOVER FEATURE -->
 
-    <div class="section-label">
-        THE KOVÉR PHILOSOPHY
+<section class="section kover-section" id="kover">
+
+  <div class="container kover-grid">
+
+    <div class="kover-image reveal">
+
+      <div class="kover-label">
+        KOVÉR · TIMELESS EXPRESSION
+      </div>
+
     </div>
 
-    <h2>
-        Time Moves Forward.
-        <span class="gold-word">Legacy Lives On.</span>
-    </h2>
+    <div class="kover-copy reveal">
 
-    <p>
-        Inspired by the strength of our roots and
-        the possibilities of tomorrow, KOVÉR
-        represents a different perspective on
-        contemporary luxury.
-    </p>
+      <div class="eyebrow">OUR FIRST FEATURED BRAND</div>
 
+      <h2>
+        Introducing <span>KOVÉR.</span>
+      </h2>
+
+      <p>
+        A contemporary watch brand bringing together
+        design, identity and timeless expression.
+      </p>
+
+      <p>
+        Through the Campus Money student affiliate initiative,
+        approved ambassadors can promote KOVÉR products
+        and earn commissions on qualifying purchases
+        according to the campaign terms.
+      </p>
+
+      <ul class="kover-points">
+        <li><span>✓</span> Discover the KOVÉR watch collection</li>
+        <li><span>✓</span> Access approved promotional content</li>
+        <li><span>✓</span> Receive a personal referral link after approval</li>
+        <li><span>✓</span> Earn on verified qualifying purchases</li>
+      </ul>
+
+      <a href="kover.html" class="btn btn-primary">
+        Explore KOVÉR →
+      </a>
+
+    </div>
+
+  </div>
 </section>
 
-<!-- ===================================
-     CRAFTSMANSHIP
-=================================== -->
 
-<section class="section craft" id="craftsmanship">
+<!-- STUDENT AMBASSADOR PROGRAMME -->
+
+<section class="section affiliate">
+
+  <div class="container affiliate-grid">
+
+    <div class="affiliate-copy reveal">
+
+      <div class="eyebrow">THE CAMPUS MONEY NETWORK</div>
+
+      <h2>
+        Turn your network into an <span class="highlight">opportunity.</span>
+      </h2>
+
+      <p>
+        Are you connected to a community, have a social
+        following or enjoy introducing people to great brands?
+      </p>
+
+      <p>
+        The Campus Money Student Ambassador Programme
+        connects approved students with participating brands
+        through referral campaigns and promotional opportunities.
+      </p>
+
+      <a href="contact.html?interest=student-ambassador"
+        class="btn btn-primary">
+        Become an Ambassador →
+      </a>
+
+      <p style="font-size:10px;margin-top:15px;">
+        Applications are subject to approval, campaign
+        availability and programme terms.
+      </p>
+
+    </div>
+
+    <div class="affiliate-steps reveal">
+
+      <div class="step">
+        <div class="step-number">01</div>
+        <div>
+          <h4>Join the Network</h4>
+          <p>Apply to participate in the student ambassador programme.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">02</div>
+        <div>
+          <h4>Get Your Referral Link</h4>
+          <p>Approved ambassadors receive unique campaign referral links.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">03</div>
+        <div>
+          <h4>Share Opportunities</h4>
+          <p>Introduce products and brands to your network using approved content.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">04</div>
+        <div>
+          <h4>Earn Commissions</h4>
+          <p>Verified qualifying purchases can generate commissions under campaign rules.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ECOSYSTEM -->
+
+<section class="section" id="ecosystem">
+
+  <div class="container">
 
     <div class="section-heading reveal">
 
-        <div class="section-label">
-            THE DETAILS MATTER
-        </div>
+      <div class="eyebrow">ONE CONNECTED VISION</div>
 
-        <h2>
-            The Art Behind Time.
-        </h2>
+      <h2>
+        Building the <span class="highlight">student economy.</span>
+      </h2>
+
+      <p>
+        Our vision goes beyond one brand.
+        We are creating an ecosystem where students,
+        entrepreneurs and businesses can connect
+        and create meaningful opportunities.
+      </p>
+
+    </div>
+
+    <div class="ecosystem-grid">
+
+      <div class="ecosystem-card reveal">
+
+        <div class="ecosystem-number">01</div>
+
+        <h3>Students</h3>
 
         <p>
-            Every detail contributes to the experience.
-            Discover the elements that define a timepiece.
+          Give students access to brand partnerships,
+          earning opportunities, networks and
+          entrepreneurial experiences.
         </p>
 
-    </div>
+      </div>
 
-    <div class="craft-grid">
+      <div class="ecosystem-card reveal">
 
-        <article class="craft-card reveal">
+        <div class="ecosystem-number">02</div>
 
-            <img
-                src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=900&q=85"
-                alt="Luxury watch detail"
-                loading="lazy"
-            >
+        <h3>Businesses & Brands</h3>
 
-            <div class="craft-info">
+        <p>
+          Help brands and businesses discover
+          student communities through campaigns,
+          partnerships and opportunities.
+        </p>
 
-                <h3>Design</h3>
+      </div>
 
-                <p>
-                    Distinctive proportions and
-                    considered detailing create
-                    an unmistakable visual identity.
-                </p>
+      <div class="ecosystem-card reveal">
 
-            </div>
+        <div class="ecosystem-number">03</div>
 
-        </article>
+        <h3>Entrepreneurs</h3>
 
-        <article class="craft-card reveal">
+        <p>
+          Encourage young entrepreneurs to develop
+          skills, explore ideas and build
+          businesses that create value.
+        </p>
 
-            <img
-                src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=900&q=85"
-                alt="Watch movement detail"
-                loading="lazy"
-            >
-
-            <div class="craft-info">
-
-                <h3>Engineering</h3>
-
-                <p>
-                    Discover the mechanisms and
-                    technical details that bring
-                    each timepiece to life.
-                </p>
-
-            </div>
-
-        </article>
-
-        <article class="craft-card reveal">
-
-            <img
-                src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?auto=format&fit=crop&w=900&q=85"
-                alt="Premium watch finishing"
-                loading="lazy"
-            >
-
-            <div class="craft-info">
-
-                <h3>Finishing</h3>
-
-                <p>
-                    The finishing touches create
-                    the character and presence
-                    of a distinctive watch.
-                </p>
-
-            </div>
-
-        </article>
+      </div>
 
     </div>
 
+  </div>
 </section>
 
-<!-- ===================================
-     LIFESTYLE CAMPAIGN
-=================================== -->
 
-<section class="lifestyle">
+<!-- VISION -->
 
-    <div class="lifestyle-content reveal">
+<section class="vision" id="vision">
 
-        <div class="eyebrow">
-            AN EXPRESSION OF YOU
-        </div>
+  <div class="container reveal">
 
-        <h2>
-            Wear Your
-            Own Legacy.
-        </h2>
-
-        <p>
-            Luxury is not simply what you wear.
-            It is the identity you carry,
-            the journey you represent and
-            the future you create.
-        </p>
-
-        <a href="collection.html" class="btn-gold">
-            Explore KOVÉR
-        </a>
-
-    </div>
-
-</section>
-
-<!-- ===================================
-     COLLECTOR EXPERIENCE
-=================================== -->
-
-<section class="collector">
-
-    <div class="collector-layout">
-
-        <div class="collector-image reveal">
-
-            <img
-                src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=85"
-                alt="Luxury accessories and presentation"
-                loading="lazy"
-            >
-
-        </div>
-
-        <div class="collector-content reveal">
-
-            <div class="section-label">
-                THE COLLECTOR EXPERIENCE
-            </div>
-
-            <h2>
-                More Than a Timepiece.
-                A Personal Statement.
-            </h2>
-
-            <p>
-                A KOVÉR timepiece should be an experience
-                from the moment it is discovered to
-                the moment it becomes part of your story.
-            </p>
-
-            <p>
-                Explore our signature collection and
-                discover a design language built around
-                individuality and modern luxury.
-            </p>
-
-            <a href="collection.html" class="btn-gold">
-                Discover the Collection
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ===================================
-     CUSTOMER ASSURANCE
-=================================== -->
-
-<section class="trust">
-
-    <div class="trust-item reveal">
-
-        <div class="trust-icon">✧</div>
-
-        <h3>Authenticity</h3>
-
-        <p>
-            Discover genuine KOVÉR
-            timepieces.
-        </p>
-
-    </div>
-
-    <div class="trust-item reveal">
-
-        <div class="trust-icon">◇</div>
-
-        <h3>Secure Shopping</h3>
-
-        <p>
-            A secure and straightforward
-            shopping experience.
-        </p>
-
-    </div>
-
-    <div class="trust-item reveal">
-
-        <div class="trust-icon">⌖</div>
-
-        <h3>Order Tracking</h3>
-
-        <p>
-            Follow your purchase
-            through our tracking service.
-        </p>
-
-    </div>
-
-    <div class="trust-item reveal">
-
-        <div class="trust-icon">♧</div>
-
-        <h3>Customer Care</h3>
-
-        <p>
-            Assistance throughout
-            your KOVÉR experience.
-        </p>
-
-    </div>
-
-</section>
-
-<!-- ===================================
-     NEWSLETTER
-=================================== -->
-
-<section class="newsletter">
-
-    <div class="section-label">
-        THE WORLD OF KOVÉR
+    <div class="eyebrow" style="color:var(--lime);">
+      OUR BIGGER PURPOSE
     </div>
 
     <h2>
-        A Legacy Worth Discovering.
+      We are not just building for students.
+      We are building <span>with them.</span>
     </h2>
 
     <p>
-        Be among the first to discover
-        new collections, exclusive releases
-        and the world of KOVÉR.
+      A future where every campus becomes a centre
+      of opportunity, where businesses discover
+      new possibilities and where students have
+      more ways to participate in the economy.
     </p>
 
-    <form class="newsletter-form" id="newsletterForm">
+    <a href="contact.html" class="btn btn-primary">
+      Partner With Campus Money →
+    </a>
 
-        <input
-            type="email"
-            id="newsletterEmail"
-            placeholder="Enter your email address"
-            required
-            aria-label="Email address"
-        >
-
-        <button type="submit">
-            JOIN US →
-        </button>
-
-    </form>
+  </div>
 
 </section>
 
-<!-- ===================================
-     FOOTER
-=================================== -->
 
-<footer class="footer">
+<!-- FINAL CTA -->
+
+<section class="final-cta">
+
+  <div class="container reveal">
+
+    <h2>
+      Your Campus. Your Money. Your Opportunities.
+    </h2>
+
+    <p>
+      The student economy is growing.
+      Find your place in it.
+    </p>
+
+    <a href="earn.html" class="btn btn-dark">
+      Discover Your First Opportunity →
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="container">
 
     <div class="footer-grid">
 
-        <div class="footer-brand-column">
+      <div class="footer-brand">
 
-            <div class="footer-brand">
-                KOVÉR
-            </div>
+        <a href="index.html" class="brand">
 
-            <p class="footer-about">
-                Beyond Time. Rooted in Legacy.
+          <img src="campus-money-logo.jpeg"
+            alt="Campus Money logo">
 
-                A new expression of modern luxury.
-                Discover distinctive timepieces
-                and the world of KOVÉR.
-            </p>
+          <div class="brand-name">
+            CAMPUS MONEY
+            <span>THE STUDENT ECONOMY</span>
+          </div>
 
-            <div class="social-links">
+        </a>
 
-                <!-- Replace # with your official social URLs -->
+        <p>
+          Connecting students, businesses and brands
+          through opportunities that help build
+          a stronger student economy.
+        </p>
 
-                <a href="#" aria-label="Instagram">INSTAGRAM</a>
-                <a href="#" aria-label="TikTok">TIKTOK</a>
-                <a href="#" aria-label="Facebook">FACEBOOK</a>
+      </div>
 
-            </div>
 
-        </div>
+      <div class="footer-col">
 
-        <div class="footer-column">
+        <h4>Explore</h4>
 
-            <h4>Discover</h4>
+        <a href="index.html">Home</a>
+        <a href="#vision">Our Vision</a>
+        <a href="#ecosystem">Our Ecosystem</a>
+        <a href="contact.html">Contact</a>
 
-            <a href="collection.html">Collections</a>
-            <a href="product.html?id=k001">K001</a>
-            <a href="#heritage">Our Story</a>
-            <a href="#craftsmanship">Craftsmanship</a>
+      </div>
 
-        </div>
 
-        <div class="footer-column">
+      <div class="footer-col">
 
-            <h4>Customer Care</h4>
+        <h4>Opportunities</h4>
 
-            <a href="contact.html">Contact Us</a>
-            <a href="tracking.html">Track Order</a>
-            <a href="shipping.html">Shipping Information</a>
-            <a href="returns.html">Returns & Exchanges</a>
-            <a href="warranty.html">Warranty</a>
+        <a href="earn.html">Student Opportunities</a>
+        <a href="kover.html">KOVÉR</a>
+        <a href="brands.html">Brands</a>
+        <a href="contact.html?interest=student-ambassador">
+          Student Ambassador
+        </a>
 
-        </div>
+      </div>
 
-        <div class="footer-column">
 
-            <h4>Information</h4>
+      <div class="footer-col">
 
-            <a href="about.html">About KOVÉR</a>
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="terms.html">Terms & Conditions</a>
-            <a href="faq.html">Frequently Asked Questions</a>
+        <h4>Our Network</h4>
 
-        </div>
+        <a href="https://zepswipe.com"
+          target="_blank" rel="noopener">
+          Zep Swipe
+        </a>
+
+        <a href="kover.html">KOVÉR Collection</a>
+        <a href="contact.html">Partner With Us</a>
+        <a href="legal.html">Terms & Conditions</a>
+
+      </div>
 
     </div>
+
 
     <div class="footer-bottom">
 
-        <span>
-            © <span id="year"></span> KOVÉR®. ALL RIGHTS RESERVED.
-        </span>
+      <span>
+        © <span id="year"></span> Campus Money.
+        All rights reserved.
+      </span>
 
-        <span>
-            BEYOND TIME. ROOTED IN LEGACY.
-        </span>
+      <span>
+        LEARN · DISCOVER · EARN · BUILD · GROW
+      </span>
 
     </div>
 
+  </div>
+
 </footer>
 
-<!-- ===================================
-     NOTIFICATION
-=================================== -->
-
-<div class="toast" id="toast"></div>
-
-<!-- ===================================
-     JAVASCRIPT
-=================================== -->
 
 <script>
 
-/* ===================================
-   MOBILE MENU
-=================================== */
+// MOBILE NAVIGATION
 
-function openMenu() {
-    document.getElementById('mobileMenu')
-        .classList.add('active');
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
 
-    document.body.style.overflow = 'hidden';
-}
+menuToggle.addEventListener('click', () => {
 
-function closeMenu() {
-    document.getElementById('mobileMenu')
-        .classList.remove('active');
+  const open = navLinks.classList.toggle('active');
 
-    document.body.style.overflow = '';
-}
+  menuToggle.setAttribute('aria-expanded', open);
 
-/* ===================================
-   CART COUNTER
-   Shared localStorage key
-=================================== */
-
-function updateCartCount() {
-
-    let count = 0;
-
-    try {
-
-        const cart = JSON.parse(
-            localStorage.getItem('kover_cart') || '[]'
-        );
-
-        count = Array.isArray(cart)
-            ? cart.reduce((total, item) => {
-                return total + (Number(item.quantity) || 1);
-            }, 0)
-            : 0;
-
-    } catch(error) {
-        count = 0;
-    }
-
-    document.getElementById('cartCount')
-        .textContent = count;
-}
-
-updateCartCount();
-
-/* ===================================
-   TOAST NOTIFICATION
-=================================== */
-
-let toastTimer;
-
-function showToast(message) {
-
-    const toast = document.getElementById('toast');
-
-    toast.textContent = message;
-    toast.classList.add('show');
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-    }, 3500);
-}
-
-/* ===================================
-   NEWSLETTER
-   Demo until connected to backend
-=================================== */
-
-document.getElementById('newsletterForm')
-.addEventListener('submit', function(event) {
-
-    event.preventDefault();
-
-    const email = document.getElementById('newsletterEmail')
-        .value.trim();
-
-    if (!email) {
-        showToast('Please enter your email address.');
-        return;
-    }
-
-    showToast('Thank you for your interest in KOVÉR.');
-
-    this.reset();
+  menuToggle.textContent = open ? '×' : '☰';
 
 });
 
-/* ===================================
-   SCROLL REVEAL
-=================================== */
+document.querySelectorAll('.nav-links a').forEach(link => {
 
-const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
+  link.addEventListener('click', () => {
 
-        entries.forEach(entry => {
+    navLinks.classList.remove('active');
 
-            if (entry.isIntersecting) {
+    menuToggle.setAttribute('aria-expanded', 'false');
 
-                entry.target.classList.add('visible');
+    menuToggle.textContent = '☰';
 
-                observer.unobserve(entry.target);
-            }
+  });
 
-        });
+});
 
-    },
-    {
-        threshold: 0.12
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+
+// SCROLL ANIMATIONS
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add('visible');
+
+      observer.unobserve(entry.target);
+
     }
-);
+
+  });
+
+}, {
+  threshold: 0.12
+});
 
 document.querySelectorAll('.reveal').forEach(element => {
-    revealObserver.observe(element);
-});
 
-/* ===================================
-   FOOTER YEAR
-=================================== */
-
-document.getElementById('year')
-.textContent = new Date().getFullYear();
-
-/* ===================================
-   STORAGE UPDATE
-=================================== */
-
-window.addEventListener('storage', function(event) {
-
-    if (event.key === 'kover_cart') {
-        updateCartCount();
-    }
+  observer.observe(element);
 
 });
 
