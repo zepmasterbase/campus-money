@@ -1,0 +1,966 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#B8E94B">
+<meta name="description" content="Join the Campus Money Global Student Network. Register your interest and help shape the future of the global student economy.">
+<title>Join the Global Student Network | Campus Money</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --lime:#B8E94B;
+  --forest:#17251A;
+  --soft:#F5F8F0;
+  --white:#fff;
+  --muted:#71806F;
+  --border:#E3EBDD;
+  --green:#397443;
+  --red:#B83232;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:var(--soft);
+  color:var(--forest);
+  font-family:Inter,sans-serif;
+  min-height:100vh;
+}
+
+a {color:inherit;text-decoration:none}
+button,input,select,textarea {font:inherit}
+
+.page {
+  min-height:100vh;
+  display:grid;
+  grid-template-columns: .9fr 1.1fr;
+}
+
+/* BRAND PANEL */
+
+.brand-panel {
+  background:var(--forest);
+  color:white;
+  padding:45px 8%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+  overflow:hidden;
+}
+
+.brand-panel:before {
+  content:"";
+  position:absolute;
+  width:520px;
+  height:520px;
+  border:1px solid rgba(184,233,75,.2);
+  border-radius:50%;
+  right:-230px;
+  top:20%;
+}
+
+.brand-panel:after {
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  background:rgba(184,233,75,.08);
+  border-radius:50%;
+  bottom:-180px;
+  left:-150px;
+}
+
+.brand,.brand-copy,.brand-footer {
+  position:relative;
+  z-index:1;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand img {
+  width:48px;
+  height:48px;
+  object-fit:contain;
+}
+
+.logo-fallback {
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  background:var(--lime);
+  color:var(--forest);
+  border-radius:13px;
+  font-weight:900;
+  font-family:"Plus Jakarta Sans",sans-serif;
+}
+
+.brand-name {
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:19px;
+  font-weight:800;
+}
+
+.brand-name span {color:var(--lime)}
+
+.brand-copy {max-width:550px;margin:80px 0}
+
+.eyebrow {
+  color:var(--lime);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:10px;
+  font-weight:800;
+  margin-bottom:24px;
+}
+
+.brand-copy h1 {
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:clamp(42px,5vw,66px);
+  letter-spacing:-3px;
+  line-height:1.08;
+  margin-bottom:25px;
+}
+
+.brand-copy h1 span {color:var(--lime)}
+
+.brand-copy p {
+  color:rgba(255,255,255,.72);
+  font-size:14px;
+  line-height:1.9;
+  max-width:440px;
+}
+
+.journey {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:35px;
+}
+
+.journey span {
+  padding:10px 13px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:30px;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.journey span:first-child {
+  background:var(--lime);
+  color:var(--forest);
+  border-color:var(--lime);
+}
+
+.brand-footer {
+  color:rgba(255,255,255,.55);
+  font-size:11px;
+  line-height:1.8;
+}
+
+.brand-footer strong {
+  display:block;
+  color:white;
+  font-size:13px;
+}
+
+/* FORM PANEL */
+
+.form-panel {
+  background:white;
+  padding:35px 7%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.form-container {
+  width:100%;
+  max-width:540px;
+  margin:auto;
+}
+
+.mobile-brand {display:none}
+
+.back-link {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:35px;
+}
+
+.back-link:hover {color:var(--forest)}
+
+.form-heading {margin-bottom:25px}
+
+.form-heading .label {
+  color:#77943E;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+.form-heading h2 {
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:clamp(28px,3vw,36px);
+  letter-spacing:-1.5px;
+  line-height:1.2;
+  margin-bottom:12px;
+}
+
+.form-heading p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.form-note {
+  background:var(--soft);
+  border:1px solid var(--border);
+  padding:14px 15px;
+  border-radius:11px;
+  display:flex;
+  gap:12px;
+  margin-bottom:23px;
+}
+
+.form-note i {
+  color:#759B35;
+  margin-top:2px;
+}
+
+.form-note p {
+  color:#64715F;
+  font-size:10px;
+  line-height:1.7;
+}
+
+.form-note strong {color:var(--forest)}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.field {margin-bottom:16px}
+.field.full {grid-column:1/-1}
+
+.field label {
+  display:block;
+  font-size:10px;
+  font-weight:800;
+  margin-bottom:8px;
+  color:var(--forest);
+}
+
+.required {color:#719C2D}
+
+.field input,
+.field select,
+.field textarea {
+  display:block;
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:14px;
+  min-height:48px;
+  outline:none;
+  color:var(--forest);
+  background:#FCFDFB;
+  font-size:11px;
+  transition:.2s;
+}
+
+.field textarea {
+  resize:vertical;
+  min-height:85px;
+  line-height:1.6;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color:#A6D34A;
+  background:white;
+  box-shadow:0 0 0 3px rgba(184,233,75,.17);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {color:#A2ADA0}
+
+.field-hint {
+  display:block;
+  color:#879184;
+  font-size:9px;
+  margin-top:6px;
+  line-height:1.5;
+}
+
+.section-label {
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  margin:8px 0 12px;
+  color:#53644D;
+  text-transform:uppercase;
+}
+
+.interest-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-bottom:19px;
+}
+
+.interest-option {
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  cursor:pointer;
+  background:#FCFDFB;
+  min-height:47px;
+}
+
+.interest-option:hover {
+  border-color:#A6D34A;
+}
+
+.interest-option input {
+  margin-top:2px;
+  accent-color:var(--forest);
+}
+
+.interest-option span {
+  color:#52614F;
+  font-size:10px;
+  line-height:1.5;
+  font-weight:600;
+}
+
+.consent {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin:18px 0;
+  color:#748071;
+  font-size:10px;
+  line-height:1.7;
+}
+
+.consent input {
+  margin-top:3px;
+  accent-color:var(--forest);
+}
+
+.consent a {
+  color:var(--forest);
+  font-weight:800;
+  text-decoration:underline;
+}
+
+.submit-btn {
+  width:100%;
+  min-height:53px;
+  border:0;
+  border-radius:9px;
+  background:var(--lime);
+  color:var(--forest);
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.5px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  transition:.2s;
+}
+
+.submit-btn:hover {
+  background:#A8DB3C;
+  transform:translateY(-1px);
+}
+
+.submit-btn:disabled {
+  opacity:.65;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.message {
+  display:none;
+  padding:13px 15px;
+  border-radius:9px;
+  margin-bottom:17px;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.message.show {display:block}
+.message.success {background:#EAF7EC;color:#21643A;border:1px solid #CDE8D2}
+.message.error {background:#FFF0EE;color:#9D3028;border:1px solid #F3D1CC}
+.message.info {background:#F2F8E6;color:#536C30;border:1px solid #DFECC3}
+
+.success-panel {
+  display:none;
+  text-align:center;
+  padding:35px 15px;
+}
+
+.success-icon {
+  width:70px;
+  height:70px;
+  display:grid;
+  place-items:center;
+  background:var(--lime);
+  border-radius:50%;
+  margin:0 auto 23px;
+  font-size:27px;
+}
+
+.success-panel h3 {
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:27px;
+  letter-spacing:-1px;
+  margin-bottom:12px;
+}
+
+.success-panel p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+  margin-bottom:25px;
+}
+
+.success-panel a {
+  display:inline-flex;
+  padding:14px 22px;
+  background:var(--forest);
+  color:white;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.footer {
+  text-align:center;
+  color:#9AA494;
+  font-size:9px;
+  line-height:1.8;
+  margin-top:25px;
+}
+
+.footer a {color:#5F7547;font-weight:700}
+
+@media(max-width:900px) {
+  .page {grid-template-columns:1fr}
+  .brand-panel {display:none}
+  .form-panel {padding:30px 22px;min-height:100vh}
+  .mobile-brand {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:30px;
+  }
+  .mobile-brand img {width:42px;height:42px;object-fit:contain}
+  .mobile-brand strong {
+    font-family:"Plus Jakarta Sans",sans-serif;
+    font-size:17px;
+  }
+  .mobile-brand strong span {color:#759B35}
+  .form-container {max-width:550px}
+}
+
+@media(max-width:520px) {
+  .form-panel {padding:23px 17px}
+  .form-grid {grid-template-columns:1fr}
+  .field.full {grid-column:auto}
+  .interest-grid {grid-template-columns:1fr 1fr}
+  .form-heading h2 {font-size:29px}
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+  <!-- LEFT BRAND PANEL -->
+  <section class="brand-panel">
+
+    <a href="index.html" class="brand">
+      <img src="assets/campus-money-logo.png" alt="Campus Money logo"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <span class="logo-fallback" style="display:none">CM</span>
+      <span class="brand-name">CAMPUS <span>MONEY</span></span>
+    </a>
+
+    <div class="brand-copy">
+      <div class="eyebrow">A global student movement</div>
+
+      <h1>
+        The future of the student economy starts <span>with you.</span>
+      </h1>
+
+      <p>
+        We're connecting students and college communities around the world
+        to discover opportunities, develop skills, connect with brands and
+        participate in a new student economy.
+      </p>
+
+      <div class="journey">
+        <span>LEARN</span>
+        <span>DISCOVER</span>
+        <span>EARN</span>
+        <span>BUILD</span>
+        <span>GROW</span>
+      </div>
+    </div>
+
+    <div class="brand-footer">
+      <strong>Your Campus. Your Money. Your Opportunities.</strong>
+      Help us discover where the global student economy should launch next.
+    </div>
+
+  </section>
+
+
+  <!-- FORM PANEL -->
+  <section class="form-panel">
+
+    <div class="form-container">
+
+      <a href="index.html" class="mobile-brand">
+        <img src="assets/campus-money-logo.png" alt="Campus Money logo"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <span class="logo-fallback" style="display:none">CM</span>
+        <strong>CAMPUS <span>MONEY</span></strong>
+      </a>
+
+      <a href="index.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> Back to homepage
+      </a>
+
+      <div id="formContent">
+
+        <div class="form-heading">
+          <div class="label">Global student network</div>
+          <h2>Tell us where you're studying.</h2>
+          <p>
+            Register your interest and help us understand where students
+            want Campus Money to launch. It takes about a minute.
+          </p>
+        </div>
+
+        <div class="form-note">
+          <i class="fa-solid fa-globe"></i>
+          <p>
+            <strong>We're thinking globally.</strong>
+            Whether you're at a university, college, TVET institution or
+            other learning community, we want to hear from you.
+          </p>
+        </div>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+
+        <form id="interestForm">
+
+          <div class="form-grid">
+
+            <div class="field">
+              <label for="firstName">FIRST NAME <span class="required">*</span></label>
+              <input id="firstName" name="first_name" type="text"
+                placeholder="Your first name" maxlength="80" required>
+            </div>
+
+            <div class="field">
+              <label for="lastName">LAST NAME</label>
+              <input id="lastName" name="last_name" type="text"
+                placeholder="Your last name" maxlength="80">
+            </div>
+
+            <div class="field full">
+              <label for="email">EMAIL ADDRESS <span class="required">*</span></label>
+              <input id="email" name="email" type="email"
+                placeholder="you@example.com" maxlength="254" required>
+              <span class="field-hint">Use an email address you check regularly.</span>
+            </div>
+
+            <div class="field">
+              <label for="country">COUNTRY <span class="required">*</span></label>
+              <select id="country" name="country" required>
+                <option value="">Select your country</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="city">CITY / TOWN</label>
+              <input id="city" name="city" type="text"
+                placeholder="Your city or town" maxlength="100">
+            </div>
+
+            <div class="field">
+              <label for="studentType">I AM A <span class="required">*</span></label>
+              <select id="studentType" name="student_type" required>
+                <option value="">Choose one</option>
+                <option value="University student">University student</option>
+                <option value="College student">College student</option>
+                <option value="TVET / Technical student">TVET / Technical student</option>
+                <option value="Vocational student">Vocational student</option>
+                <option value="Other student">Other student</option>
+                <option value="Recent graduate">Recent graduate</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="studyLevel">STUDY LEVEL</label>
+              <select id="studyLevel" name="study_level">
+                <option value="">Choose level</option>
+                <option value="Certificate">Certificate</option>
+                <option value="Diploma">Diploma</option>
+                <option value="Undergraduate">Undergraduate</option>
+                <option value="Postgraduate">Postgraduate</option>
+                <option value="Masters">Masters</option>
+                <option value="Doctorate">Doctorate</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="institution">COLLEGE / UNIVERSITY / INSTITUTION</label>
+              <input id="institution" name="institution" type="text"
+                placeholder="Name of your institution" maxlength="180">
+              <span class="field-hint">If you are not currently enrolled, you can leave this blank.</span>
+            </div>
+
+          </div>
+
+          <div class="section-label">What interests you about Campus Money?</div>
+
+          <div class="interest-grid">
+
+            <label class="interest-option">
+              <input type="checkbox" name="interests" value="Student earning opportunities">
+              <span>Student earning opportunities</span>
+            </label>
+
+            <label class="interest-option">
+              <input type="checkbox" name="interests" value="Brand ambassador campaigns">
+              <span>Brand ambassador campaigns</span>
+            </label>
+
+            <label class="interest-option">
+              <input type="checkbox" name="interests" value="Content creation">
+              <span>Content creation</span>
+            </label>
+
+            <label class="interest-option">
+              <input type="checkbox" name="interests" value="Freelance and student skills">
+              <span>Freelance and student skills</span>
+            </label>
+
+            <label class="interest-option">
+              <input type="checkbox" name="interests" value="Campus business opportunities">
+              <span>Campus business opportunities</span>
+            </label>
+
+            <label class="interest-option">
+              <input type="checkbox" name="interests" value="Starting a business">
+              <span>Starting a business</span>
+            </label>
+
+            <label class="interest-option">
+              <input type="checkbox" name="interests" value="Student deals and rewards">
+              <span>Student deals and rewards</span>
+            </label>
+
+            <label class="interest-option">
+              <input type="checkbox" name="interests" value="Campus community">
+              <span>Campus community</span>
+            </label>
+
+          </div>
+
+          <div class="field">
+            <label for="hearAbout">HOW DID YOU HEAR ABOUT US?</label>
+            <select id="hearAbout" name="hear_about">
+              <option value="">Select an option</option>
+              <option value="Social media">Social media</option>
+              <option value="Friend or student">Friend or student</option>
+              <option value="Campus representative">Campus representative</option>
+              <option value="Search engine">Search engine</option>
+              <option value="Event or activation">Event or activation</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="comments">ANYTHING ELSE YOU WOULD LIKE US TO KNOW?</label>
+            <textarea id="comments" name="comments" maxlength="1000"
+              placeholder="Tell us what opportunities you would like to see in your country..."></textarea>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" id="consent" required>
+            <span>
+              I agree that Campus Money may use the information I provide
+              to understand student interest, assess potential launch
+              countries and contact me with relevant updates. I have read
+              the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.
+              <span class="required">*</span>
+            </span>
+          </label>
+
+          <button type="submit" class="submit-btn" id="submitButton">
+            JOIN THE GLOBAL STUDENT NETWORK
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+        </form>
+
+      </div>
+
+
+      <!-- SUCCESS SCREEN -->
+      <div class="success-panel" id="successPanel">
+        <div class="success-icon">
+          <i class="fa-solid fa-check"></i>
+        </div>
+
+        <h3>You're on the list!</h3>
+
+        <p>
+          Thank you for registering your interest in Campus Money.
+          Your response helps us understand where students want us to
+          launch next. We'll be in touch as the network grows.
+        </p>
+
+        <a href="index.html">Explore Campus Money</a>
+      </div>
+
+
+      <div class="footer">
+        © <span id="year"></span> Campus Money. All rights reserved.
+        <br>
+        Your Campus. Your Money. Your Opportunities.
+        <br>
+        <a href="contact.html">Contact us</a>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+/*
+  CAMPUS MONEY GLOBAL STUDENT INTEREST FORM
+
+  This is NOT an account registration system.
+  No password is collected.
+  No login is required.
+
+  It saves student interest submissions to:
+  campus_interest_leads
+
+  Your supabase-config.js must expose:
+  window.supabaseClient
+*/
+
+const campusDb = window.supabaseClient || null;
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+
+// GLOBAL COUNTRY LIST
+const countries = [
+  "Afghanistan","Albania","Algeria","Andorra","Angola",
+  "Antigua and Barbuda","Argentina","Armenia","Australia","Austria",
+  "Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados",
+  "Belarus","Belgium","Belize","Benin","Bhutan","Bolivia",
+  "Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria",
+  "Burkina Faso","Burundi","Cabo Verde","Cambodia","Cameroon",
+  "Canada","Central African Republic","Chad","Chile","China",
+  "Colombia","Comoros","Congo","Costa Rica","Croatia","Cuba",
+  "Cyprus","Czechia","Democratic Republic of the Congo","Denmark",
+  "Djibouti","Dominica","Dominican Republic","Ecuador","Egypt",
+  "El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini",
+  "Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia",
+  "Germany","Ghana","Greece","Grenada","Guatemala","Guinea",
+  "Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland",
+  "India","Indonesia","Iran","Iraq","Ireland","Israel","Italy",
+  "Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati",
+  "Kosovo","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon",
+  "Lesotho","Liberia","Libya","Liechtenstein","Lithuania",
+  "Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali",
+  "Malta","Marshall Islands","Mauritania","Mauritius","Mexico",
+  "Micronesia","Moldova","Monaco","Mongolia","Montenegro",
+  "Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal",
+  "Netherlands","New Zealand","Nicaragua","Niger","Nigeria",
+  "North Korea","North Macedonia","Norway","Oman","Pakistan",
+  "Palau","Palestine","Panama","Papua New Guinea","Paraguay",
+  "Peru","Philippines","Poland","Portugal","Qatar","Romania",
+  "Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia",
+  "Saint Vincent and the Grenadines","Samoa","San Marino",
+  "Sao Tome and Principe","Saudi Arabia","Senegal","Serbia",
+  "Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia",
+  "Solomon Islands","Somalia","South Africa","South Korea",
+  "South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden",
+  "Switzerland","Syria","Taiwan","Tajikistan","Tanzania",
+  "Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago",
+  "Tunisia","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine",
+  "United Arab Emirates","United Kingdom","United States",
+  "Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela",
+  "Vietnam","Yemen","Zambia","Zimbabwe"
+];
+
+const countrySelect = document.getElementById("country");
+
+countries.forEach(country => {
+  const option = document.createElement("option");
+  option.value = country;
+  option.textContent = country;
+  countrySelect.appendChild(option);
+});
+
+
+// FEEDBACK
+function showMessage(message, type) {
+  const box = document.getElementById("message");
+  box.textContent = message;
+  box.className = "message show " + type;
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+
+// SUBMIT LEAD
+document.getElementById("interestForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const button = document.getElementById("submitButton");
+
+  if (!campusDb) {
+    showMessage(
+      "The registration system is not connected yet. Please check your Supabase configuration.",
+      "error"
+    );
+    return;
+  }
+
+  const firstName = document.getElementById("firstName").value.trim();
+  const lastName = document.getElementById("lastName").value.trim();
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const country = document.getElementById("country").value;
+  const city = document.getElementById("city").value.trim();
+  const studentType = document.getElementById("studentType").value;
+  const studyLevel = document.getElementById("studyLevel").value;
+  const institution = document.getElementById("institution").value.trim();
+  const hearAbout = document.getElementById("hearAbout").value;
+  const comments = document.getElementById("comments").value.trim();
+
+  const interests = Array.from(
+    document.querySelectorAll('input[name="interests"]:checked')
+  ).map(input => input.value);
+
+  if (!firstName || !email || !country || !studentType) {
+    showMessage("Please complete all required fields.", "error");
+    return;
+  }
+
+  if (!document.getElementById("consent").checked) {
+    showMessage("Please provide consent before submitting your details.", "error");
+    return;
+  }
+
+  const lead = {
+    first_name: firstName,
+    last_name: lastName || null,
+    email: email,
+    country: country,
+    city: city || null,
+    student_type: studentType,
+    study_level: studyLevel || null,
+    institution: institution || null,
+    interests: interests,
+    hear_about: hearAbout || null,
+    comments: comments || null
+  };
+
+  button.disabled = true;
+  button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> SUBMITTING...';
+
+  try {
+    const { error } = await campusDb
+      .from("campus_interest_leads")
+      .insert([lead]);
+
+    if (error) {
+      if (
+        error.code === "23505" ||
+        error.message.toLowerCase().includes("duplicate")
+      ) {
+        showMessage(
+          "This email address has already registered its interest. Thank you for your support!",
+          "info"
+        );
+      } else {
+        console.error("Campus Money lead submission error:", error);
+        showMessage(
+          "We couldn't save your registration. Please try again. If the problem continues, contact us.",
+          "error"
+        );
+      }
+
+      button.disabled = false;
+      button.innerHTML = 'JOIN THE GLOBAL STUDENT NETWORK <i class="fa-solid fa-arrow-right"></i>';
+      return;
+    }
+
+    document.getElementById("formContent").style.display = "none";
+    document.getElementById("successPanel").style.display = "block";
+
+    window.scrollTo({top:0,behavior:"smooth"});
+
+  } catch (error) {
+    console.error("Unexpected submission error:", error);
+
+    showMessage(
+      "Something went wrong while submitting your details. Please try again.",
+      "error"
+    );
+
+    button.disabled = false;
+    button.innerHTML = 'JOIN THE GLOBAL STUDENT NETWORK <i class="fa-solid fa-arrow-right"></i>';
+  }
+});
+</script>
+
+</body>
+</html>
