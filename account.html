@@ -4,1236 +4,1622 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#B8E94B">
-<meta name="description" content="Your Campus Money Student Partner account. Share opportunities, earn referral commissions and grow with the student economy.">
-<title>Student Partner Dashboard | Campus Money</title>
+<meta name="theme-color" content="#07110b">
+<meta name="description" content="Your personal Campus Money dashboard. Discover opportunities, track referrals and manage your student account.">
+<title>My Account | Campus Money</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
 :root {
-  --lime:#B8E94B;
-  --forest:#17251A;
-  --forest2:#243A29;
-  --soft:#F5F8F0;
-  --white:#fff;
-  --muted:#7A8677;
-  --border:#E4EBDD;
-  --green:#287443;
-  --orange:#B77A22;
-  --red:#B83232;
+  --bg:#07110b;
+  --panel:#101b13;
+  --panel2:#14251a;
+  --lime:#b8e94b;
+  --text:#f5f8f2;
+  --muted:#91a092;
+  --border:rgba(255,255,255,.09);
+  --green:#6ee7a0;
+  --yellow:#f4d36a;
+  --red:#ff8585;
 }
 
-* {box-sizing:border-box;margin:0;padding:0}
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+  overflow-x:clip;
+}
 
 body {
-  font-family:Inter,sans-serif;
-  background:var(--soft);
-  color:var(--forest);
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 85% 0%,rgba(184,233,75,.08),transparent 28%),
+    var(--bg);
+  color:var(--text);
+  font-family:"DM Sans",sans-serif;
+  overflow-x:clip;
 }
 
-button,input {font:inherit}
-button,a {cursor:pointer}
-a {text-decoration:none;color:inherit}
+button,input,textarea {
+  font:inherit;
+}
+
+button,a {
+  -webkit-tap-highlight-color:transparent;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button {
+  cursor:pointer;
+}
+
+img {
+  max-width:100%;
+  display:block;
+}
+
+[hidden] {
+  display:none !important;
+}
+
+.app {
+  width:100%;
+  max-width:1500px;
+  margin:auto;
+  padding:0 28px;
+}
 
 .topbar {
-  background:white;
-  border-bottom:1px solid var(--border);
-  padding:15px 5%;
+  min-height:82px;
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:20px;
-  position:sticky;
-  top:0;
-  z-index:10;
+  border-bottom:1px solid var(--border);
 }
 
 .brand {
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:11px;
+  min-width:0;
 }
 
 .brand img {
-  width:42px;
-  height:42px;
+  width:43px;
+  height:43px;
   object-fit:contain;
-}
-
-.logo-fallback {
-  width:42px;
-  height:42px;
-  display:grid;
-  place-items:center;
   border-radius:12px;
-  background:var(--lime);
-  font-weight:900;
 }
 
 .brand-name {
   font-family:"Plus Jakarta Sans",sans-serif;
   font-weight:800;
-  font-size:17px;
+  font-size:19px;
+  letter-spacing:-.7px;
 }
 
-.brand-name span {color:#759B35}
+.brand-name span {
+  color:var(--lime);
+}
 
-.nav {
+.top-actions {
   display:flex;
   align-items:center;
-  gap:22px;
-  font-size:11px;
-  font-weight:700;
-  color:#667362;
+  gap:15px;
 }
 
-.nav a:hover {color:var(--forest)}
+.home-link {
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+}
+
+.home-link:hover {
+  color:var(--lime);
+}
 
 .logout-btn {
   border:1px solid var(--border);
-  background:white;
-  color:var(--forest);
-  padding:10px 14px;
-  border-radius:8px;
-  font-size:10px;
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  padding:10px 15px;
+  border-radius:11px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.logout-btn:hover {
+  border-color:var(--lime);
+  color:var(--lime);
+}
+
+.dashboard {
+  display:grid;
+  grid-template-columns:235px minmax(0,1fr);
+  gap:28px;
+  padding:30px 0 60px;
+}
+
+.sidebar {
+  align-self:start;
+  position:sticky;
+  top:20px;
+  background:rgba(16,27,19,.9);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:20px 13px;
+}
+
+.side-label {
+  padding:4px 12px 14px;
+  color:#718273;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-size:9px;
   font-weight:800;
 }
 
-.container {
-  width:min(1120px,92%);
-  margin:0 auto;
+.nav-link {
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-radius:12px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:4px;
+  transition:.2s;
 }
 
-.page-header {
-  padding:45px 0 28px;
+.nav-link svg {
+  width:17px;
+  height:17px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color:var(--lime);
+  background:rgba(184,233,75,.09);
+}
+
+.side-bottom {
+  margin-top:24px;
+  padding:16px 12px 4px;
+  border-top:1px solid var(--border);
+}
+
+.side-bottom p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+}
+
+.side-bottom strong {
+  color:var(--lime);
+}
+
+.main {
+  min-width:0;
+}
+
+.welcome {
   display:flex;
   justify-content:space-between;
-  align-items:flex-end;
-  gap:20px;
+  align-items:flex-start;
+  gap:18px;
+  margin:4px 0 25px;
 }
 
-.page-header .eyebrow {
-  color:#76963D;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:2px;
+.eyebrow {
+  color:var(--lime);
   text-transform:uppercase;
-  margin-bottom:12px;
-}
-
-.page-header h1 {
-  font-family:"Plus Jakarta Sans",sans-serif;
-  font-size:clamp(28px,4vw,40px);
-  letter-spacing:-1.5px;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
   margin-bottom:9px;
 }
 
-.page-header p {
+h1,h2,h3 {
+  font-family:"Plus Jakarta Sans",sans-serif;
+}
+
+h1 {
+  font-size:clamp(25px,4vw,35px);
+  line-height:1.2;
+  letter-spacing:-1.3px;
+}
+
+.welcome p {
   color:var(--muted);
-  font-size:12px;
+  margin-top:9px;
+  font-size:13px;
   line-height:1.7;
 }
 
 .status-pill {
-  display:inline-flex;
+  flex-shrink:0;
+  display:flex;
   align-items:center;
   gap:7px;
-  background:#EAF5D7;
-  color:#476A25;
+  background:rgba(110,231,160,.09);
+  border:1px solid rgba(110,231,160,.2);
+  color:var(--green);
   border-radius:30px;
-  padding:10px 14px;
+  padding:9px 13px;
   font-size:10px;
   font-weight:800;
-  white-space:nowrap;
 }
 
-.status-pill.pending {
-  background:#FFF3DC;
-  color:#93651E;
+.status-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:currentColor;
 }
 
-.stats {
+.hero-card {
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 90% 10%,rgba(184,233,75,.18),transparent 35%),
+    linear-gradient(120deg,#17291b,#101b13);
+  border:1px solid rgba(184,233,75,.2);
+  border-radius:23px;
+  padding:27px;
+  margin-bottom:19px;
+}
+
+.hero-card::after {
+  content:"";
+  position:absolute;
+  width:200px;
+  height:200px;
+  border:1px solid rgba(184,233,75,.12);
+  border-radius:50%;
+  right:-75px;
+  bottom:-125px;
+  box-shadow:0 0 0 25px rgba(184,233,75,.025),0 0 0 50px rgba(184,233,75,.02);
+  pointer-events:none;
+}
+
+.hero-top {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  position:relative;
+  z-index:1;
+}
+
+.hero-top span {
+  color:#bdcdb9;
+  font-size:12px;
+  font-weight:600;
+}
+
+.hero-icon {
+  width:37px;
+  height:37px;
+  border-radius:12px;
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
-  margin-bottom:23px;
+  place-items:center;
+  background:rgba(184,233,75,.12);
+  color:var(--lime);
+}
+
+.hero-icon svg {
+  width:18px;
+}
+
+.total-amount {
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:clamp(35px,6vw,49px);
+  font-weight:800;
+  letter-spacing:-2px;
+  margin:19px 0 8px;
+  position:relative;
+  z-index:1;
+}
+
+.hero-note {
+  color:#9cac9b;
+  font-size:11px;
+  position:relative;
+  z-index:1;
+}
+
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+  margin-bottom:29px;
 }
 
 .stat-card {
-  background:white;
+  min-width:0;
+  background:var(--panel);
   border:1px solid var(--border);
-  border-radius:13px;
-  padding:21px;
+  border-radius:17px;
+  padding:18px;
 }
 
 .stat-icon {
-  width:37px;
-  height:37px;
+  width:33px;
+  height:33px;
+  border-radius:10px;
   display:grid;
   place-items:center;
-  background:var(--soft);
-  color:#668D31;
-  border-radius:10px;
-  margin-bottom:18px;
+  background:rgba(184,233,75,.09);
+  color:var(--lime);
+  margin-bottom:17px;
+}
+
+.stat-icon svg {
+  width:16px;
+}
+
+.stat-value {
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:clamp(19px,2.3vw,25px);
+  font-weight:800;
+  letter-spacing:-.7px;
+  overflow-wrap:anywhere;
 }
 
 .stat-label {
   color:var(--muted);
   font-size:10px;
-  font-weight:700;
-  margin-bottom:8px;
-}
-
-.stat-value {
-  font-family:"Plus Jakarta Sans",sans-serif;
-  font-size:27px;
-  font-weight:800;
-  letter-spacing:-1px;
-}
-
-.stat-note {
-  color:#9AA494;
-  font-size:9px;
   margin-top:6px;
+  line-height:1.5;
 }
 
-.dashboard-grid {
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:18px;
-  margin-bottom:20px;
+.section {
+  margin-top:30px;
+  scroll-margin-top:25px;
 }
 
-.card {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:24px;
+.section-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:14px;
 }
 
-.card-title {
-  font-family:"Plus Jakarta Sans",sans-serif;
-  font-size:16px;
-  font-weight:800;
-  margin-bottom:8px;
+.section-heading h2 {
+  font-size:17px;
+  letter-spacing:-.4px;
 }
 
-.card-description {
+.section-heading p {
   color:var(--muted);
   font-size:11px;
-  line-height:1.7;
-  margin-bottom:20px;
+  margin-top:5px;
 }
 
-.referral-box {
-  background:var(--forest);
-  color:white;
-  border-radius:12px;
-  padding:23px;
-}
-
-.referral-box .small-label {
+.text-link {
   color:var(--lime);
-  font-size:9px;
-  font-weight:900;
-  letter-spacing:1.5px;
-  margin-bottom:13px;
-}
-
-.referral-code {
-  font-family:"Plus Jakarta Sans",sans-serif;
-  font-size:30px;
+  font-size:11px;
   font-weight:800;
-  letter-spacing:2px;
-  word-break:break-word;
-  margin-bottom:12px;
 }
 
-.referral-box p {
-  color:rgba(255,255,255,.67);
-  font-size:10px;
-  line-height:1.7;
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:21px;
+  min-width:0;
 }
 
-.referral-actions {
+.opportunity-list,
+.activity-list {
+  display:grid;
+  gap:12px;
+}
+
+.opportunity-item {
   display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-top:20px;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:15px;
+  background:rgba(255,255,255,.025);
+  border:1px solid var(--border);
+  border-radius:14px;
 }
 
-.action-btn {
+.opportunity-info {
+  min-width:0;
+}
+
+.opportunity-info h3 {
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.opportunity-info p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  margin-top:5px;
+}
+
+.opportunity-action {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.small-btn {
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:8px;
-  border:0;
-  border-radius:8px;
-  padding:12px 15px;
-  font-size:10px;
-  font-weight:900;
-}
-
-.action-primary {
+  gap:7px;
   background:var(--lime);
-  color:var(--forest);
+  color:#10180b;
+  border:none;
+  border-radius:10px;
+  padding:10px 13px;
+  font-size:10px;
+  font-weight:800;
+  white-space:nowrap;
 }
 
-.action-secondary {
-  background:rgba(255,255,255,.12);
-  color:white;
-  border:1px solid rgba(255,255,255,.18);
+.small-btn:hover {
+  background:#d0f779;
 }
 
-.share-link {
+.small-btn svg {
+  width:13px;
+  height:13px;
+}
+
+.outline-btn {
+  background:transparent;
+  color:var(--lime);
+  border:1px solid rgba(184,233,75,.35);
+}
+
+.outline-btn:hover {
+  background:rgba(184,233,75,.08);
+}
+
+.referral-card {
+  background:linear-gradient(120deg,#17291b,#101b13);
+  border:1px solid rgba(184,233,75,.2);
+  border-radius:20px;
+  padding:22px;
+}
+
+.referral-card h3 {
+  font-size:15px;
+}
+
+.referral-card>p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  margin:8px 0 17px;
+}
+
+.code-row {
   display:flex;
-  gap:8px;
-  margin-top:17px;
+  gap:10px;
+  align-items:stretch;
 }
 
-.share-link input {
+.code-box {
   min-width:0;
   flex:1;
-  border:1px solid rgba(255,255,255,.2);
-  background:rgba(255,255,255,.08);
-  color:white;
-  border-radius:7px;
-  padding:11px;
-  font-size:10px;
+  border:1px dashed rgba(184,233,75,.35);
+  background:rgba(0,0,0,.18);
+  border-radius:11px;
+  padding:12px;
+  color:var(--lime);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:1px;
+  overflow-wrap:anywhere;
 }
 
-.share-link button {
-  background:white;
-  color:var(--forest);
-  border:0;
-  border-radius:7px;
-  padding:0 13px;
-  font-size:10px;
-  font-weight:900;
-}
-
-.offer-list {
-  display:grid;
-  gap:15px;
-}
-
-.offer-item {
-  display:flex;
-  align-items:flex-start;
-  gap:12px;
-}
-
-.offer-icon {
-  flex-shrink:0;
-  width:34px;
-  height:34px;
-  display:grid;
-  place-items:center;
-  border-radius:9px;
-  background:var(--soft);
-  color:#709437;
-}
-
-.offer-item strong {
-  display:block;
-  font-size:11px;
-  margin-bottom:5px;
-}
-
-.offer-item p {
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.6;
-}
-
-.how-section {
-  margin:20px 0;
-}
-
-.steps {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-
-.step {
-  background:var(--soft);
-  border-radius:10px;
-  padding:16px;
-}
-
-.step-number {
-  color:#789C3A;
-  font-size:10px;
-  font-weight:900;
-  margin-bottom:10px;
-}
-
-.step strong {
-  display:block;
-  font-size:11px;
-  margin-bottom:7px;
-}
-
-.step p {
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.6;
-}
-
-.table-card {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:24px;
-  margin-bottom:20px;
-}
-
-.table-heading {
+.activity-item {
   display:flex;
   justify-content:space-between;
-  align-items:center;
   gap:15px;
-  margin-bottom:18px;
-}
-
-.table-heading h3 {
-  font-family:"Plus Jakarta Sans",sans-serif;
-  font-size:16px;
-}
-
-.table-wrap {overflow-x:auto}
-
-table {
-  width:100%;
-  border-collapse:collapse;
-  min-width:560px;
-}
-
-th {
-  text-align:left;
-  color:#899486;
-  font-size:9px;
-  text-transform:uppercase;
-  letter-spacing:.7px;
-  padding:13px 12px;
+  align-items:center;
+  padding:13px 0;
   border-bottom:1px solid var(--border);
 }
 
-td {
-  padding:15px 12px;
-  border-bottom:1px solid #EEF1E9;
+.activity-item:last-child {
+  border-bottom:0;
+}
+
+.activity-main {
+  min-width:0;
+}
+
+.activity-main strong {
+  display:block;
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+
+.activity-main span {
+  display:block;
+  color:var(--muted);
   font-size:10px;
-  color:#53614F;
+  margin-top:5px;
 }
 
-td strong {color:var(--forest)}
-
-.empty-row {
-  text-align:center;
-  padding:35px 12px;
-  color:#98A291;
-  line-height:1.7;
+.amount {
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
 }
 
-.badge {
-  display:inline-block;
-  border-radius:20px;
-  padding:6px 9px;
+.positive {
+  color:var(--green);
+}
+
+.pending {
+  color:var(--yellow);
+}
+
+.negative {
+  color:var(--red);
+}
+
+.badge-status {
+  display:inline-flex;
+  align-items:center;
+  border-radius:30px;
+  padding:5px 9px;
   font-size:9px;
   font-weight:800;
   text-transform:capitalize;
-}
-
-.badge.pending {background:#FFF3DC;color:#93651E}
-.badge.approved {background:#E8F5E9;color:#277443}
-.badge.paid {background:#E8F5E9;color:#277443}
-.badge.reversed {background:#FCEBE9;color:#A33D34}
-
-.terms-note {
-  background:#EEF4E6;
-  border:1px solid #DCE8CC;
-  padding:18px;
-  border-radius:11px;
-  color:#5D6D50;
-  font-size:10px;
-  line-height:1.8;
-  margin-bottom:35px;
-}
-
-.terms-note strong {color:var(--forest)}
-
-.footer {
-  border-top:1px solid var(--border);
-  background:white;
-  padding:25px 5%;
-  text-align:center;
-  color:#98A291;
-  font-size:10px;
-  line-height:1.8;
-}
-
-.footer a {color:#5E7940;font-weight:800}
-
-/* LOGIN */
-
-.login-screen {
-  display:none;
-  min-height:calc(100vh - 75px);
-  align-items:center;
-  justify-content:center;
-  padding:35px 18px;
-}
-
-.login-card {
-  width:100%;
-  max-width:440px;
-  padding:32px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:16px;
-  box-shadow:0 15px 50px rgba(23,37,26,.06);
-}
-
-.login-card h1 {
-  font-family:"Plus Jakarta Sans",sans-serif;
-  font-size:29px;
-  letter-spacing:-1px;
-  margin-bottom:12px;
-}
-
-.login-card p {
+  background:rgba(255,255,255,.07);
   color:var(--muted);
-  font-size:11px;
-  line-height:1.8;
-  margin-bottom:22px;
+  margin-top:6px;
 }
 
-.login-card label {
+.badge-status.approved,
+.badge-status.verified,
+.badge-status.paid {
+  color:var(--green);
+  background:rgba(110,231,160,.1);
+}
+
+.badge-status.pending,
+.badge-status.submitted {
+  color:var(--yellow);
+  background:rgba(244,211,106,.1);
+}
+
+.badge-status.rejected,
+.badge-status.cancelled {
+  color:var(--red);
+  background:rgba(255,133,133,.1);
+}
+
+.profile-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.field {
+  min-width:0;
+}
+
+.field.full {
+  grid-column:1/-1;
+}
+
+.field label {
   display:block;
-  font-size:10px;
-  font-weight:800;
-  margin-bottom:8px;
-}
-
-.login-card input {
-  width:100%;
-  min-height:49px;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  margin-bottom:15px;
-  outline:none;
-}
-
-.login-card input:focus {
-  border-color:#A6D34A;
-}
-
-.main-btn {
-  width:100%;
-  min-height:50px;
-  background:var(--lime);
-  color:var(--forest);
-  border:0;
-  border-radius:8px;
-  font-size:11px;
-  font-weight:900;
-}
-
-.message {
-  display:none;
-  padding:12px;
-  border-radius:8px;
-  font-size:10px;
-  line-height:1.7;
-  margin-bottom:15px;
-}
-
-.message.show {display:block}
-.message.success {background:#EAF7EC;color:#21643A}
-.message.error {background:#FFF0EE;color:#9D3028}
-.message.info {background:#F2F8E6;color:#536C30}
-
-.dashboard {display:none}
-
-.loading {
-  text-align:center;
-  padding:50px 15px;
   color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+  margin-bottom:7px;
+}
+
+.field input,
+.field textarea {
+  width:100%;
+  max-width:100%;
+  background:#0a140d;
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--text);
+  padding:12px;
+  outline:none;
   font-size:12px;
 }
 
-@media(max-width:850px) {
-  .stats {grid-template-columns:repeat(2,1fr)}
-  .dashboard-grid {grid-template-columns:1fr}
+.field input:focus,
+.field textarea:focus {
+  border-color:var(--lime);
 }
 
-@media(max-width:600px) {
-  .topbar {padding:13px 4%}
-  .nav {display:none}
-  .page-header {align-items:flex-start;flex-direction:column;padding-top:30px}
-  .stats {gap:9px}
-  .stat-card {padding:15px}
-  .stat-value {font-size:23px}
-  .card,.table-card {padding:18px}
-  .steps {grid-template-columns:1fr}
-  .referral-code {font-size:25px}
-  .share-link {flex-direction:column}
-  .share-link button {padding:12px}
-  .login-card {padding:24px}
+.field input:disabled {
+  color:#839184;
+  cursor:not-allowed;
+}
+
+.field textarea {
+  resize:vertical;
+  min-height:75px;
+}
+
+.profile-actions {
+  margin-top:15px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.message {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.message.error {
+  color:var(--red);
+}
+
+.message.success {
+  color:var(--green);
+}
+
+.empty-state {
+  text-align:center;
+  padding:27px 15px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+}
+
+.empty-state svg {
+  width:27px;
+  height:27px;
+  color:var(--lime);
+  margin:0 auto 11px;
+}
+
+.empty-state strong {
+  display:block;
+  color:var(--text);
+  font-size:13px;
+  margin-bottom:4px;
+}
+
+.notice {
+  padding:13px 15px;
+  border-radius:12px;
+  background:rgba(184,233,75,.07);
+  border:1px solid rgba(184,233,75,.16);
+  color:#b8c9b5;
+  font-size:10px;
+  line-height:1.7;
+  margin-top:14px;
+}
+
+.footer {
+  border-top:1px solid var(--border);
+  padding:22px 0 28px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.footer a {
+  color:var(--lime);
+}
+
+.loading-screen {
+  min-height:70vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.spinner {
+  width:27px;
+  height:27px;
+  border:3px solid rgba(184,233,75,.2);
+  border-top-color:var(--lime);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+  margin:0 auto 13px;
+}
+
+@keyframes spin {
+  to { transform:rotate(360deg); }
+}
+
+.mobile-nav {
+  display:none;
+}
+
+@media(max-width:1050px) {
+  .stats-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:760px) {
+  .app {
+    padding:0 16px;
+  }
+
+  .topbar {
+    min-height:70px;
+  }
+
+  .dashboard {
+    grid-template-columns:minmax(0,1fr);
+    padding-top:22px;
+  }
+
+  .sidebar {
+    display:none;
+  }
+
+  .mobile-nav {
+    display:flex;
+    gap:7px;
+    overflow-x:auto;
+    max-width:100%;
+    padding:0 0 8px;
+    margin-bottom:20px;
+    scrollbar-width:none;
+  }
+
+  .mobile-nav::-webkit-scrollbar {
+    display:none;
+  }
+
+  .mobile-nav a {
+    flex:0 0 auto;
+    border:1px solid var(--border);
+    color:var(--muted);
+    padding:9px 12px;
+    border-radius:30px;
+    font-size:10px;
+    font-weight:700;
+  }
+
+  .mobile-nav a:hover {
+    color:var(--lime);
+    border-color:var(--lime);
+  }
+
+  .welcome {
+    flex-direction:column;
+  }
+
+  .status-pill {
+    align-self:flex-start;
+  }
+
+  .hero-card {
+    padding:22px;
+  }
+
+  .panel {
+    padding:16px;
+  }
+}
+
+@media(max-width:480px) {
+  .brand img {
+    width:37px;
+    height:37px;
+  }
+
+  .brand-name {
+    font-size:16px;
+  }
+
+  .home-link {
+    display:none;
+  }
+
+  .logout-btn {
+    padding:9px 11px;
+    font-size:10px;
+  }
+
+  .stats-grid {
+    gap:9px;
+  }
+
+  .stat-card {
+    padding:14px;
+  }
+
+  .stat-icon {
+    margin-bottom:12px;
+  }
+
+  .opportunity-item {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .opportunity-action {
+    width:100%;
+    justify-content:flex-start;
+  }
+
+  .code-row {
+    flex-direction:column;
+  }
+
+  .code-row button {
+    width:100%;
+  }
+
+  .profile-grid {
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  .field.full {
+    grid-column:auto;
+  }
+
+  .footer {
+    flex-direction:column;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<div class="app">
+
 <header class="topbar">
   <a href="index.html" class="brand">
-    <img src="assets/campus-money-logo.png" alt="Campus Money"
-      onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-    <span class="logo-fallback" style="display:none">CM</span>
-    <span class="brand-name">CAMPUS <span>MONEY</span></span>
+    <img src="assets/logo.jpeg" alt="Campus Money logo">
+    <div class="brand-name">CAMPUS <span>MONEY</span></div>
   </a>
 
-  <nav class="nav">
-    <a href="index.html">Home</a>
-    <a href="earn.html">Earn</a>
-    <a href="brands.html">Brands</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-
-  <button class="logout-btn" id="logoutButton" style="display:none">
-    <i class="fa-solid fa-arrow-right-from-bracket"></i> SIGN OUT
-  </button>
+  <div class="top-actions">
+    <a href="index.html" class="home-link">Visit website</a>
+    <button class="logout-btn" id="logoutBtn" type="button">Log out</button>
+  </div>
 </header>
 
-
-<!-- LOGIN SCREEN -->
-<section class="login-screen" id="loginScreen">
-  <div class="login-card">
-
-    <div style="color:#789B3A;font-size:10px;font-weight:900;letter-spacing:2px;margin-bottom:13px">
-      CAMPUS MONEY STUDENT PARTNERS
-    </div>
-
-    <h1>Your opportunities start here.</h1>
-
-    <p>
-      Enter the email address you want to use for your Student Partner account.
-      We'll send you a secure sign-in link. No password required.
-    </p>
-
-    <div id="loginMessage" class="message" role="status" aria-live="polite"></div>
-
-    <form id="loginForm">
-      <label for="loginEmail">EMAIL ADDRESS</label>
-      <input type="email" id="loginEmail" placeholder="you@example.com" required>
-
-      <button class="main-btn" id="loginButton" type="submit">
-        SEND MY SECURE LOGIN LINK <i class="fa-solid fa-arrow-right"></i>
-      </button>
-    </form>
-
-    <p style="margin-top:20px;margin-bottom:0;text-align:center">
-      Not registered yet?
-      <a href="auth.html" style="font-weight:800;color:#577A2E">Join the student network</a>
-    </p>
-
+<div id="loadingScreen" class="loading-screen">
+  <div>
+    <div class="spinner"></div>
+    Loading your account...
   </div>
-</section>
-
-
-<!-- LOADING -->
-<div class="loading" id="loadingScreen">
-  <i class="fa-solid fa-spinner fa-spin"></i>
-  <p style="margin-top:12px">Loading your Student Partner account...</p>
 </div>
 
+<div id="dashboard" class="dashboard" hidden>
 
-<!-- DASHBOARD -->
-<main class="dashboard" id="dashboard">
+  <aside class="sidebar">
+    <div class="side-label">My workspace</div>
 
-  <div class="container">
+    <a href="#overview" class="nav-link active">
+      <i data-lucide="layout-dashboard"></i> Overview
+    </a>
 
-    <section class="page-header">
+    <a href="#opportunities" class="nav-link">
+      <i data-lucide="compass"></i> Opportunities
+    </a>
+
+    <a href="#referrals" class="nav-link">
+      <i data-lucide="share-2"></i> My Referrals
+    </a>
+
+    <a href="#earnings" class="nav-link">
+      <i data-lucide="wallet"></i> My Earnings
+    </a>
+
+    <a href="#profile" class="nav-link">
+      <i data-lucide="user-round"></i> My Profile
+    </a>
+
+    <div class="side-bottom">
+      <p>Discover opportunities. Build your network. <strong>Grow together.</strong></p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <nav class="mobile-nav">
+      <a href="#overview">Overview</a>
+      <a href="#opportunities">Opportunities</a>
+      <a href="#referrals">Referrals</a>
+      <a href="#earnings">Earnings</a>
+      <a href="#profile">Profile</a>
+    </nav>
+
+    <section class="welcome" id="overview">
       <div>
-        <div class="eyebrow">Your Campus Money account</div>
-        <h1>Welcome, <span id="studentName">Student Partner</span>.</h1>
-        <p>Your network can create opportunities. Share your code and grow your rewards.</p>
+        <div class="eyebrow">Your student dashboard</div>
+        <h1>Welcome back, <span id="firstName">Student</span> 👋</h1>
+        <p>Your network has value. Discover opportunities and make your next move.</p>
       </div>
 
-      <div class="status-pill" id="accountStatus">
-        <i class="fa-solid fa-circle-check"></i> Partner account
-      </div>
-    </section>
-
-
-    <!-- STATS -->
-    <section class="stats">
-
-      <div class="stat-card">
-        <div class="stat-icon"><i class="fa-solid fa-basket-shopping"></i></div>
-        <div class="stat-label">QUALIFYING SALES</div>
-        <div class="stat-value" id="salesCount">0</div>
-        <div class="stat-note">Verified purchases attributed to you</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
-        <div class="stat-label">PENDING COMMISSION</div>
-        <div class="stat-value" id="pendingTotal">$0.00</div>
-        <div class="stat-note">Awaiting order verification</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
-        <div class="stat-label">APPROVED COMMISSION</div>
-        <div class="stat-value" id="approvedTotal">$0.00</div>
-        <div class="stat-note">Confirmed, awaiting payout</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
-        <div class="stat-label">PAID COMMISSION</div>
-        <div class="stat-value" id="paidTotal">$0.00</div>
-        <div class="stat-note">Commission marked as paid</div>
-      </div>
-
-    </section>
-
-
-    <section class="dashboard-grid">
-
-      <!-- REFERRAL CODE -->
-      <div class="card">
-        <h2 class="card-title">Your personal referral code</h2>
-        <p class="card-description">
-          Share this code with friends, family and your campus community.
-          Buyers can use it to receive their KOVÉR campaign discount.
-        </p>
-
-        <div class="referral-box">
-
-          <div class="small-label">YOUR STUDENT PARTNER CODE</div>
-
-          <div class="referral-code" id="referralCode">LOADING</div>
-
-          <p>
-            Give buyers 5% off qualifying KOVÉR purchases.
-            You earn $10 for each approved qualifying order.
-          </p>
-
-          <div class="referral-actions">
-            <button class="action-btn action-primary" id="copyCodeButton">
-              <i class="fa-regular fa-copy"></i> COPY CODE
-            </button>
-
-            <button class="action-btn action-secondary" id="whatsappButton">
-              <i class="fa-brands fa-whatsapp"></i> SHARE ON WHATSAPP
-            </button>
-          </div>
-
-          <div class="share-link">
-            <input id="referralLink" readonly value="Loading your referral link...">
-            <button id="copyLinkButton">COPY LINK</button>
-          </div>
-
-        </div>
-      </div>
-
-
-      <!-- OFFER DETAILS -->
-      <div class="card">
-        <h2 class="card-title">How the KOVÉR offer works</h2>
-        <p class="card-description">
-          A straightforward referral opportunity for Campus Money Student Partners.
-        </p>
-
-        <div class="offer-list">
-
-          <div class="offer-item">
-            <div class="offer-icon"><i class="fa-solid fa-tag"></i></div>
-            <div>
-              <strong>5% buyer discount</strong>
-              <p>Your referral code gives eligible buyers a 5% discount on qualifying purchases.</p>
-            </div>
-          </div>
-
-          <div class="offer-item">
-            <div class="offer-icon"><i class="fa-solid fa-dollar-sign"></i></div>
-            <div>
-              <strong>$10 student commission</strong>
-              <p>You earn $10 for each qualifying order attributed to your code after verification.</p>
-            </div>
-          </div>
-
-          <div class="offer-item">
-            <div class="offer-icon"><i class="fa-solid fa-shield-halved"></i></div>
-            <div>
-              <strong>Verified purchases only</strong>
-              <p>Cancelled, refunded, fraudulent or unpaid orders do not qualify for commission.</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-    </section>
-
-
-    <!-- HOW IT WORKS -->
-    <section class="card how-section">
-      <h2 class="card-title">Your three-step earning journey</h2>
-      <p class="card-description">You don't need to hold stock or deliver products. Your role is to introduce buyers to KOVÉR.</p>
-
-      <div class="steps">
-
-        <div class="step">
-          <div class="step-number">STEP 01</div>
-          <strong>Share your code</strong>
-          <p>Share your unique referral code and KOVÉR product link with people in your network.</p>
-        </div>
-
-        <div class="step">
-          <div class="step-number">STEP 02</div>
-          <strong>Buyer completes a purchase</strong>
-          <p>The buyer enters your code during checkout and receives the eligible discount.</p>
-        </div>
-
-        <div class="step">
-          <div class="step-number">STEP 03</div>
-          <strong>Earn your commission</strong>
-          <p>Once the order is verified and qualifies under campaign terms, your $10 commission is recorded.</p>
-        </div>
-
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Account active
       </div>
     </section>
 
+    <section class="hero-card">
+      <div class="hero-top">
+        <span>Total confirmed commissions</span>
+        <div class="hero-icon"><i data-lucide="wallet"></i></div>
+      </div>
 
-    <!-- REFERRAL HISTORY -->
-    <section class="table-card">
-      <div class="table-heading">
+      <div class="total-amount" id="totalEarnings">—</div>
+      <div class="hero-note">Approved and paid commissions recorded in your account.</div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><i data-lucide="clock-3"></i></div>
+        <div class="stat-value" id="pendingAmount">—</div>
+        <div class="stat-label">Pending commissions</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon"><i data-lucide="badge-check"></i></div>
+        <div class="stat-value" id="availableAmount">—</div>
+        <div class="stat-label">Approved, not yet paid</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon"><i data-lucide="mouse-pointer-click"></i></div>
+        <div class="stat-value" id="referralCount">—</div>
+        <div class="stat-label">Recorded referrals</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon"><i data-lucide="check-circle-2"></i></div>
+        <div class="stat-value" id="verifiedCount">—</div>
+        <div class="stat-label">Verified referrals</div>
+      </div>
+    </section>
+
+    <section class="section" id="opportunities">
+      <div class="section-heading">
         <div>
-          <h3>Your referral activity</h3>
-          <p style="color:#879184;font-size:10px;margin-top:5px">Track qualifying purchases and commissions.</p>
+          <h2>My opportunities</h2>
+          <p>Campaigns you have applied for or joined.</p>
         </div>
+        <a href="opportunity.html" class="text-link">Explore all →</a>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Order reference</th>
-              <th>Date</th>
-              <th>Commission</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-
-          <tbody id="commissionRows">
-            <tr>
-              <td colspan="4" class="empty-row">Your referral activity will appear here once qualifying purchases are recorded.</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="panel">
+        <div class="opportunity-list" id="myOpportunities">
+          <div class="empty-state">Loading opportunities...</div>
+        </div>
       </div>
     </section>
 
+    <section class="section" id="referrals">
+      <div class="section-heading">
+        <div>
+          <h2>My referral centre</h2>
+          <p>Your personal referral code and sharing tools.</p>
+        </div>
+      </div>
 
-    <!-- IMPORTANT TERMS -->
-    <div class="terms-note">
-      <strong>Important campaign information</strong><br>
-      The $10 commission applies to each qualifying completed order, not each individual product. Orders must be successfully paid, attributed to your referral code and verified by KOVÉR. Cancelled, refunded, fraudulent or otherwise ineligible orders are excluded. Commission approval and payout timing are subject to the campaign terms. No earnings are guaranteed. Do not make misleading product or income claims when promoting KOVÉR.
+      <div class="referral-card">
+        <h3>Your personal referral code</h3>
+        <p>
+          Once your opportunity application is approved, your unique referral
+          code will appear here.
+        </p>
+
+        <div class="code-row">
+          <div class="code-box" id="referralCode">No referral code available</div>
+          <button class="small-btn" id="copyCodeBtn" type="button" disabled>
+            <i data-lucide="copy"></i> Copy code
+          </button>
+        </div>
+
+        <div class="notice">
+          Referral rewards depend on each opportunity's terms.
+          A referral is not a confirmed commission until verified.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="earnings">
+      <div class="section-heading">
+        <div>
+          <h2>My earnings</h2>
+          <p>Your recorded commission history.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="activity-list" id="commissionList">
+          <div class="empty-state">Loading commission history...</div>
+        </div>
+
+        <div class="notice">
+          Pending means a commission has not yet been approved.
+          Approved means it has been confirmed but not marked as paid.
+          Paid means the payout has been recorded as completed.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="profile">
+      <div class="section-heading">
+        <div>
+          <h2>My student profile</h2>
+          <p>Keep your account information up to date.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <form id="profileForm">
+          <div class="profile-grid">
+
+            <div class="field">
+              <label for="first_name">First name</label>
+              <input id="first_name" type="text" required>
+            </div>
+
+            <div class="field">
+              <label for="last_name">Last name</label>
+              <input id="last_name" type="text">
+            </div>
+
+            <div class="field full">
+              <label for="email">Email address</label>
+              <input id="email" type="email" disabled>
+            </div>
+
+            <div class="field">
+              <label for="country">Country</label>
+              <input id="country" type="text">
+            </div>
+
+            <div class="field">
+              <label for="city">City</label>
+              <input id="city" type="text">
+            </div>
+
+            <div class="field">
+              <label for="student_type">Student type</label>
+              <input id="student_type" type="text" placeholder="e.g. University student">
+            </div>
+
+            <div class="field">
+              <label for="study_level">Study level</label>
+              <input id="study_level" type="text" placeholder="e.g. Undergraduate">
+            </div>
+
+            <div class="field full">
+              <label for="institution">School / institution</label>
+              <input id="institution" type="text">
+            </div>
+
+            <div class="field full">
+              <label for="interests">Your interests</label>
+              <textarea id="interests" placeholder="Tell us about your interests and skills..."></textarea>
+            </div>
+
+          </div>
+
+          <div class="profile-actions">
+            <button class="small-btn" type="submit" id="saveProfileBtn">
+              Save profile
+            </button>
+            <span class="message" id="profileMessage"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="notice">
+      Campus Money displays recorded account activity. Participation in opportunities
+      may require approval. Earnings are not guaranteed and depend on verified
+      qualifying activity and applicable partner terms.
     </div>
 
-  </div>
-
-</main>
-
+  </main>
+</div>
 
 <footer class="footer">
-  © <span id="year"></span> Campus Money. All rights reserved.
-  <br>
-  Your Campus. Your Money. Your Opportunities.
-  <br>
-  <a href="index.html">Home</a> ·
-  <a href="earn.html">Earn</a> ·
-  <a href="contact.html">Contact</a>
+  <span>© <span id="year"></span> Campus Money. Your network has value.</span>
+  <span>
+    <a href="opportunity.html">Opportunities</a> ·
+    <a href="contact.html">Contact</a> ·
+    <a href="https://x.com/campusmoneyhq?s=11" target="_blank" rel="noopener">X</a>
+  </span>
 </footer>
 
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
+</div>
 
 <script>
 /*
-  CAMPUS MONEY STUDENT PARTNER DASHBOARD
-
-  Authentication:
-  Supabase email magic links.
-
-  Required tables:
-  student_affiliates
-  affiliate_commissions
-
-  Required RPC:
-  ensure_student_affiliate
-
-  Referral programme:
-  $10 per approved qualifying order.
-  5% buyer discount.
-
-  IMPORTANT:
-  KOVÉR checkout must be separately integrated to
-  record and verify referral purchases.
+  Add your Supabase project URL and public anon/publishable key below.
+  These are connection settings, not information displayed to students.
+  Never put your service_role key in this file.
 */
 
-const db = window.supabaseClient || null;
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
 
-const KOVER_COLLECTION_URL = "https://komeykover.shop/collection.html";
-
+let db = null;
 let currentUser = null;
-let currentReferralCode = null;
+let currentProfile = null;
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const $ = id => document.getElementById(id);
 
-const loginScreen = document.getElementById("loginScreen");
-const dashboard = document.getElementById("dashboard");
-const loadingScreen = document.getElementById("loadingScreen");
-const logoutButton = document.getElementById("logoutButton");
-
-function showLoginMessage(text, type) {
-  const box = document.getElementById("loginMessage");
-  box.textContent = text;
-  box.className = "message show " + type;
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
 }
 
-function showScreen(screen) {
-  loadingScreen.style.display = "none";
-  loginScreen.style.display = screen === "login" ? "flex" : "none";
-  dashboard.style.display = screen === "dashboard" ? "block" : "none";
-  logoutButton.style.display = screen === "dashboard" ? "block" : "none";
-}
-
-function money(value) {
-  return "$" + Number(value || 0).toFixed(2);
-}
-
-function safeText(value) {
-  return String(value || "");
-}
-
-
-// SEND MAGIC LINK
-document.getElementById("loginForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  if (!db) {
-    showLoginMessage("Supabase is not connected. Check supabase-config.js.", "error");
-    return;
-  }
-
-  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-  const button = document.getElementById("loginButton");
-
-  button.disabled = true;
-  button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> SENDING LINK...';
-
+function money(amount, currency = "USD") {
   try {
-    const { error } = await db.auth.signInWithOtp({
-      email,
-      options: {
-        emailRedirectTo: window.location.origin + window.location.pathname,
-        shouldCreateUser: true
-      }
-    });
-
-    if (error) throw error;
-
-    showLoginMessage(
-      "Your secure sign-in link has been sent if this email can receive a Campus Money sign-in. Check your inbox and spam folder.",
-      "success"
-    );
-
-  } catch (error) {
-    console.error(error);
-    showLoginMessage(error.message || "Unable to send your sign-in link.", "error");
-  } finally {
-    button.disabled = false;
-    button.innerHTML = 'SEND MY SECURE LOGIN LINK <i class="fa-solid fa-arrow-right"></i>';
+    return new Intl.NumberFormat("en-US", {
+      style:"currency",
+      currency:currency || "USD"
+    }).format(Number(amount || 0));
+  } catch {
+    return Number(amount || 0).toFixed(2);
   }
-});
-
-
-// GET OR CREATE AFFILIATE PROFILE
-async function loadAffiliate() {
-  const { data, error } = await db.rpc("ensure_student_affiliate");
-
-  if (error) {
-    console.error("Affiliate profile error:", error);
-    throw new Error("We couldn't load your Student Partner profile. Please check the database setup.");
-  }
-
-  const affiliate = Array.isArray(data) ? data[0] : data;
-
-  if (!affiliate || !affiliate.referral_code) {
-    throw new Error("Your referral code could not be created.");
-  }
-
-  return affiliate;
 }
 
+function formatDate(value) {
+  if (!value) return "Date unavailable";
 
-// LOAD COMMISSIONS
-async function loadCommissions(userId) {
-  const { data, error } = await db
-    .from("affiliate_commissions")
-    .select("order_reference, commission_usd, status, created_at")
-    .eq("affiliate_user_id", userId)
-    .order("created_at", { ascending: false });
+  const date = new Date(value);
 
-  if (error) {
-    console.error("Commission history error:", error);
-    throw new Error("We couldn't load your commission history.");
-  }
+  if (Number.isNaN(date.getTime())) return "Date unavailable";
 
-  return data || [];
-}
-
-
-// RENDER COMMISSION DATA
-function renderCommissions(rows) {
-  let pending = 0;
-  let approved = 0;
-  let paid = 0;
-  let sales = 0;
-
-  rows.forEach(row => {
-    const amount = Number(row.commission_usd || 0);
-    const status = String(row.status || "").toLowerCase();
-
-    if (status !== "reversed") sales++;
-
-    if (status === "pending") pending += amount;
-    if (status === "approved") approved += amount;
-    if (status === "paid") paid += amount;
+  return date.toLocaleDateString(undefined, {
+    day:"numeric",
+    month:"short",
+    year:"numeric"
   });
+}
 
-  document.getElementById("salesCount").textContent = sales;
-  document.getElementById("pendingTotal").textContent = money(pending);
-  document.getElementById("approvedTotal").textContent = money(approved);
-  document.getElementById("paidTotal").textContent = money(paid);
+function safeStatus(status) {
+  const allowed = [
+    "pending","approved","paid","verified",
+    "submitted","rejected","cancelled"
+  ];
 
-  const tbody = document.getElementById("commissionRows");
+  const normalized = String(status || "pending").toLowerCase();
 
-  if (!rows.length) {
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="4" class="empty-row">
-          No qualifying purchases have been recorded yet.<br>
-          Start by sharing your referral code.
-        </td>
-      </tr>
+  return allowed.includes(normalized) ? normalized : "";
+}
+
+function showLoading(message = "Loading your account...") {
+  $("loadingScreen").hidden = false;
+  $("loadingScreen").innerHTML = `
+    <div>
+      <div class="spinner"></div>
+      ${escapeHTML(message)}
+    </div>
+  `;
+  $("dashboard").hidden = true;
+}
+
+function showError(message) {
+  $("loadingScreen").hidden = false;
+  $("loadingScreen").innerHTML = `
+    <div style="max-width:400px;padding:25px;">
+      <div style="color:#b8e94b;font-size:18px;font-weight:800;margin-bottom:12px;">
+        Campus Money
+      </div>
+      <p style="line-height:1.8;">${escapeHTML(message)}</p>
+      <a href="index.html" style="display:inline-block;margin-top:18px;color:#b8e94b;font-weight:800;">
+        Return to homepage
+      </a>
+    </div>
+  `;
+  $("dashboard").hidden = true;
+}
+
+function showDashboard() {
+  $("loadingScreen").hidden = true;
+  $("dashboard").hidden = false;
+
+  if (window.lucide) {
+    lucide.createIcons();
+  }
+}
+
+function redirectToLogin() {
+  const next = encodeURIComponent("account.html");
+  window.location.replace("auth.html?next=" + next);
+}
+
+function renderProfile(profile, user) {
+  currentProfile = profile || {};
+
+  const metadata = user.user_metadata || {};
+
+  const firstName =
+    profile?.first_name ||
+    metadata.first_name ||
+    metadata.full_name?.split(" ")[0] ||
+    user.email?.split("@")[0] ||
+    "Student";
+
+  $("firstName").textContent = firstName;
+
+  $("first_name").value = profile?.first_name || metadata.first_name || "";
+  $("last_name").value = profile?.last_name || metadata.last_name || "";
+  $("email").value = user.email || "";
+  $("country").value = profile?.country || metadata.country || "";
+  $("city").value = profile?.city || metadata.city || "";
+  $("student_type").value = profile?.student_type || metadata.student_type || "";
+  $("study_level").value = profile?.study_level || metadata.study_level || "";
+  $("institution").value = profile?.institution || metadata.institution || "";
+
+  const interests = profile?.interests;
+
+  $("interests").value = Array.isArray(interests)
+    ? interests.join(", ")
+    : (interests || "");
+}
+
+function renderOpportunities(ambassadors, opportunities) {
+  const container = $("myOpportunities");
+
+  if (!ambassadors.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <i data-lucide="compass"></i>
+        <strong>Your next opportunity starts here.</strong>
+        You have not applied for an opportunity yet.
+        <br><br>
+        <a href="opportunity.html" class="small-btn">Explore opportunities</a>
+      </div>
     `;
     return;
   }
 
-  tbody.replaceChildren();
-
-  rows.forEach(row => {
-    const tr = document.createElement("tr");
-
-    const order = document.createElement("td");
-    const orderStrong = document.createElement("strong");
-    orderStrong.textContent = row.order_reference || "Order recorded";
-    order.appendChild(orderStrong);
-
-    const date = document.createElement("td");
-    date.textContent = row.created_at
-      ? new Date(row.created_at).toLocaleDateString()
-      : "—";
-
-    const amount = document.createElement("td");
-    amount.textContent = money(row.commission_usd);
-
-    const statusCell = document.createElement("td");
-    const badge = document.createElement("span");
-    const status = String(row.status || "pending").toLowerCase();
-    badge.className = "badge " + status;
-    badge.textContent = status;
-    statusCell.appendChild(badge);
-
-    tr.append(order, date, amount, statusCell);
-    tbody.appendChild(tr);
-  });
-}
-
-
-// CREATE SHARE LINK
-function referralUrl(code) {
-  return KOVER_COLLECTION_URL + "?ref=" + encodeURIComponent(code);
-}
-
-
-// COPY HELPER
-async function copyText(text, button, originalText) {
-  try {
-    await navigator.clipboard.writeText(text);
-    button.textContent = "COPIED!";
-    setTimeout(() => button.textContent = originalText, 1800);
-  } catch (error) {
-    const temporary = document.createElement("textarea");
-    temporary.value = text;
-    document.body.appendChild(temporary);
-    temporary.select();
-    document.execCommand("copy");
-    temporary.remove();
-
-    button.textContent = "COPIED!";
-    setTimeout(() => button.textContent = originalText, 1800);
-  }
-}
-
-
-// SHARE CODE
-document.getElementById("copyCodeButton").addEventListener("click", function() {
-  if (!currentReferralCode) return;
-  copyText(currentReferralCode, this, "COPY CODE");
-});
-
-
-// SHARE LINK
-document.getElementById("copyLinkButton").addEventListener("click", function() {
-  if (!currentReferralCode) return;
-  copyText(referralUrl(currentReferralCode), this, "COPY LINK");
-});
-
-
-// WHATSAPP SHARE
-document.getElementById("whatsappButton").addEventListener("click", function() {
-  if (!currentReferralCode) return;
-
-  const link = referralUrl(currentReferralCode);
-
-  const message =
-    "Discover KOVÉR watches. Use my Campus Money referral code " +
-    currentReferralCode +
-    " at checkout to receive 5% off your qualifying purchase. Explore the collection here: " +
-    link;
-
-  window.open(
-    "https://wa.me/?text=" + encodeURIComponent(message),
-    "_blank",
-    "noopener"
+  const opportunityMap = new Map(
+    opportunities.map(item => [item.id, item])
   );
-});
 
+  container.innerHTML = ambassadors.map(application => {
+    const opportunity = opportunityMap.get(application.opportunity_id);
+    const title = opportunity?.title || "Campus Money opportunity";
+    const partner = opportunity?.partner_name || "Partner opportunity";
+    const status = application.status || "pending";
+    const approved = status === "approved";
+    const hasCode = approved && application.referral_code;
 
-// LOAD DASHBOARD
-async function loadDashboard(user) {
-  currentUser = user;
+    const action = hasCode
+      ? `<a href="#referrals" class="small-btn">View referral code</a>`
+      : status === "pending"
+        ? `<span class="badge-status pending">Application under review</span>`
+        : `<a href="opportunity.html" class="small-btn outline-btn">View opportunities</a>`;
 
-  try {
-    const affiliate = await loadAffiliate();
+    return `
+      <div class="opportunity-item">
+        <div class="opportunity-info">
+          <h3>${escapeHTML(title)}</h3>
+          <p>${escapeHTML(partner)} · Applied ${formatDate(application.created_at)}</p>
+          <span class="badge-status ${safeStatus(status)}">${escapeHTML(status.replaceAll("_"," "))}</span>
+        </div>
+        <div class="opportunity-action">${action}</div>
+      </div>
+    `;
+  }).join("");
+}
 
-    currentReferralCode = affiliate.referral_code;
+function renderReferralCode(ambassadors) {
+  const approved = ambassadors.find(item =>
+    item.status === "approved" && item.referral_code
+  );
 
-    const metadata = user.user_metadata || {};
-    const name = metadata.full_name || metadata.name || user.email.split("@")[0];
+  const code = approved?.referral_code || "";
 
-    document.getElementById("studentName").textContent = name;
-    document.getElementById("referralCode").textContent = currentReferralCode;
-    document.getElementById("referralLink").value = referralUrl(currentReferralCode);
+  $("referralCode").textContent = code || "No referral code available";
+  $("copyCodeBtn").disabled = !code;
+  $("copyCodeBtn").style.opacity = code ? "1" : ".5";
 
-    const status = String(affiliate.status || "active").toLowerCase();
-    const statusElement = document.getElementById("accountStatus");
-
-    if (status !== "active") {
-      statusElement.className = "status-pill pending";
-      statusElement.innerHTML = '<i class="fa-solid fa-clock"></i> ' + status;
-    } else {
-      statusElement.className = "status-pill";
-      statusElement.innerHTML = '<i class="fa-solid fa-circle-check"></i> Active partner';
-    }
-
-    const commissions = await loadCommissions(user.id);
-    renderCommissions(commissions);
-
-    showScreen("dashboard");
-
-  } catch (error) {
-    console.error(error);
-    showScreen("login");
-    showLoginMessage(error.message, "error");
+  if (code) {
+    $("copyCodeBtn").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        $("copyCodeBtn").textContent = "Copied!";
+        setTimeout(() => {
+          $("copyCodeBtn").innerHTML = '<i data-lucide="copy"></i> Copy code';
+          if (window.lucide) lucide.createIcons();
+        }, 1800);
+      } catch {
+        alert("Please copy your referral code manually.");
+      }
+    };
   }
 }
 
+function renderStats(referrals, commissions) {
+  const confirmed = commissions
+    .filter(item => ["approved","paid"].includes(item.status))
+    .reduce((sum,item) => sum + Number(item.amount || 0),0);
 
-// SIGN OUT
-logoutButton.addEventListener("click", async function() {
-  if (!db) return;
+  const pending = commissions
+    .filter(item => item.status === "pending")
+    .reduce((sum,item) => sum + Number(item.amount || 0),0);
 
-  await db.auth.signOut();
+  const approvedNotPaid = commissions
+    .filter(item => item.status === "approved")
+    .reduce((sum,item) => sum + Number(item.amount || 0),0);
 
-  currentUser = null;
-  currentReferralCode = null;
+  const verified = referrals.filter(item =>
+    item.status === "verified"
+  ).length;
 
-  showScreen("login");
-});
+  $("totalEarnings").textContent = money(confirmed);
+  $("pendingAmount").textContent = money(pending);
+  $("availableAmount").textContent = money(approvedNotPaid);
+  $("referralCount").textContent = referrals.length;
+  $("verifiedCount").textContent = verified;
+}
 
+function renderCommissions(commissions) {
+  const container = $("commissionList");
 
-// SESSION INITIALISATION
-async function initialise() {
-  if (!db) {
-    showScreen("login");
-    showLoginMessage(
-      "Supabase is not connected. Please check your supabase-config.js file.",
-      "error"
-    );
+  if (!commissions.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <i data-lucide="wallet"></i>
+        <strong>No commissions recorded yet.</strong>
+        Your commission history will appear here when qualifying referrals are recorded.
+      </div>
+    `;
     return;
   }
 
+  container.innerHTML = commissions.map(item => {
+    const status = item.status || "pending";
+
+    const amountClass =
+      status === "paid" || status === "approved"
+        ? "positive"
+        : status === "rejected"
+          ? "negative"
+          : "pending";
+
+    return `
+      <div class="activity-item">
+        <div class="activity-main">
+          <strong>Referral commission</strong>
+          <span>${formatDate(item.created_at)} · ${escapeHTML(item.currency || "USD")}</span>
+          <span class="badge-status ${safeStatus(status)}">${escapeHTML(status)}</span>
+        </div>
+        <div class="amount ${amountClass}">
+          ${money(item.amount,item.currency || "USD")}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+async function saveProfile(event) {
+  event.preventDefault();
+
+  const button = $("saveProfileBtn");
+  const message = $("profileMessage");
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+  message.textContent = "";
+
+  const updatedProfile = {
+    id:currentUser.id,
+    first_name:$("first_name").value.trim(),
+    last_name:$("last_name").value.trim(),
+    country:$("country").value.trim(),
+    city:$("city").value.trim(),
+    student_type:$("student_type").value.trim(),
+    study_level:$("study_level").value.trim(),
+    institution:$("institution").value.trim(),
+    interests:$("interests").value
+      .split(",")
+      .map(item => item.trim())
+      .filter(Boolean),
+    updated_at:new Date().toISOString()
+  };
+
   try {
-    const { data, error } = await db.auth.getSession();
+    const { error } = await db
+      .from("campus_profiles")
+      .upsert(updatedProfile,{onConflict:"id"});
 
     if (error) throw error;
 
-    if (data.session) {
-      await loadDashboard(data.session.user);
-    } else {
-      showScreen("login");
-    }
+    currentProfile = {
+      ...currentProfile,
+      ...updatedProfile
+    };
+
+    $("firstName").textContent =
+      updatedProfile.first_name || "Student";
+
+    message.textContent = "Your profile has been saved.";
+    message.className = "message success";
 
   } catch (error) {
-    console.error(error);
-    showScreen("login");
-    showLoginMessage("Unable to check your account. Please try again.", "error");
+    console.error("Profile update failed:",error);
+    message.textContent = "Unable to save your profile. Please try again.";
+    message.className = "message error";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Save profile";
   }
 }
 
+async function loadDashboard() {
+  showLoading();
 
-// AUTH CHANGES
-if (db) {
-  db.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_IN" && session?.user) {
-      loadDashboard(session.user);
+  const { data:authData,error:authError } = await db.auth.getUser();
+
+  if (authError || !authData?.user) {
+    redirectToLogin();
+    return;
+  }
+
+  currentUser = authData.user;
+
+  const [
+    profileResult,
+    ambassadorResult,
+    opportunityResult
+  ] = await Promise.all([
+    db
+      .from("campus_profiles")
+      .select("*")
+      .eq("id",currentUser.id)
+      .maybeSingle(),
+
+    db
+      .from("campus_ambassadors")
+      .select("*")
+      .eq("user_id",currentUser.id),
+
+    db
+      .from("campus_opportunities")
+      .select("*")
+      .eq("status","active")
+      .order("created_at",{ascending:false})
+  ]);
+
+  if (profileResult.error) throw profileResult.error;
+  if (ambassadorResult.error) throw ambassadorResult.error;
+  if (opportunityResult.error) throw opportunityResult.error;
+
+  const ambassadors = ambassadorResult.data || [];
+  const opportunities = opportunityResult.data || [];
+  const ambassadorIds = ambassadors.map(item => item.id);
+
+  let referrals = [];
+  let commissions = [];
+
+  if (ambassadorIds.length) {
+    const [
+      referralResult,
+      commissionResult
+    ] = await Promise.all([
+      db
+        .from("campus_referrals")
+        .select("*")
+        .in("ambassador_id",ambassadorIds)
+        .order("referred_at",{ascending:false}),
+
+      db
+        .from("campus_commissions")
+        .select("*")
+        .in("ambassador_id",ambassadorIds)
+        .order("created_at",{ascending:false})
+    ]);
+
+    if (referralResult.error) throw referralResult.error;
+    if (commissionResult.error) throw commissionResult.error;
+
+    referrals = referralResult.data || [];
+    commissions = commissionResult.data || [];
+  }
+
+  renderProfile(profileResult.data,currentUser);
+  renderOpportunities(ambassadors,opportunities);
+  renderReferralCode(ambassadors);
+  renderStats(referrals,commissions);
+  renderCommissions(commissions);
+
+  $("profileForm").addEventListener("submit",saveProfile);
+
+  $("logoutBtn").addEventListener("click",async () => {
+    $("logoutBtn").disabled = true;
+
+    const { error } = await db.auth.signOut();
+
+    if (error) {
+      $("logoutBtn").disabled = false;
+      alert("Unable to log out. Please try again.");
+      return;
     }
 
-    if (event === "SIGNED_OUT") {
-      currentUser = null;
-      currentReferralCode = null;
-      showScreen("login");
-    }
+    window.location.replace("auth.html");
   });
+
+  showDashboard();
+}
+
+async function initialise() {
+  $("year").textContent = new Date().getFullYear();
+
+  if (!window.supabase || !SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    showError("Your account could not be loaded. Please try again later.");
+    return;
+  }
+
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+
+  try {
+    await loadDashboard();
+  } catch (error) {
+    console.error("Campus Money account error:",error);
+    showError("We could not load your account information. Please refresh the page or contact Campus Money support.");
+  }
+}
+
+if (window.lucide) {
+  lucide.createIcons();
 }
 
 initialise();
-
 </script>
 
 </body>
