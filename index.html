@@ -5,8 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07110b">
-  <meta name="description" content="Campus Money connects students around the world to earning opportunities, brand partnerships, referral rewards and entrepreneurship. Your network has value.">
+
   <title>Campus Money | Your Network Has Value</title>
+  <meta name="description" content="Campus Money connects students around the world to earning opportunities, brand partnerships, referral rewards and entrepreneurship. Your network has value.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +27,9 @@
       --max: 1200px;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -35,8 +38,8 @@
     html {
       width: 100%;
       max-width: 100%;
-      scroll-behavior: smooth;
       overflow-x: clip;
+      scroll-behavior: smooth;
       background: var(--bg);
     }
 
@@ -68,8 +71,8 @@
     }
 
     .container {
-      width: min(1200px, calc(100% - 48px));
-      margin: 0 auto;
+      width: min(var(--max), calc(100% - 48px));
+      margin-inline: auto;
     }
 
     .section {
@@ -81,7 +84,7 @@
       align-items: center;
       gap: 9px;
       color: var(--lime);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -102,7 +105,7 @@
 
     .section-heading h2 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(32px, 5vw, 54px);
+      font-size: clamp(32px, 5vw, 55px);
       line-height: 1.12;
       letter-spacing: -2px;
       margin-bottom: 18px;
@@ -110,8 +113,8 @@
 
     .section-heading p {
       color: var(--muted);
-      font-size: 16px;
-      max-width: 620px;
+      font-size: 15px;
+      max-width: 630px;
     }
 
     .lime {
@@ -126,7 +129,7 @@
       min-height: 51px;
       padding: 0 23px;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       transition: .25s ease;
       border: 1px solid transparent;
@@ -162,17 +165,17 @@
       top: 0;
       z-index: 1000;
       width: 100%;
-      background: rgba(7,17,11,.92);
+      background: rgba(7,17,11,.94);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      height: 82px;
+      min-height: 82px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 25px;
+      gap: 22px;
     }
 
     .brand {
@@ -186,7 +189,7 @@
       width: 47px;
       height: 47px;
       object-fit: contain;
-      border-radius: 10px;
+      border-radius: 9px;
     }
 
     .brand-name {
@@ -194,6 +197,7 @@
       font-weight: 800;
       font-size: 19px;
       letter-spacing: -.7px;
+      white-space: nowrap;
     }
 
     .brand-name span {
@@ -203,13 +207,13 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
     }
 
     .nav-links a {
       color: #d3ddcf;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       transition: .2s;
     }
 
@@ -226,7 +230,7 @@
     .nav-actions .btn {
       min-height: 43px;
       padding: 0 17px;
-      font-size: 12px;
+      font-size: 11px;
     }
 
     .menu-toggle {
@@ -245,34 +249,34 @@
 
     .hero {
       position: relative;
-      min-height: 720px;
+      min-height: 710px;
       display: flex;
       align-items: center;
       overflow: hidden;
       background:
-        linear-gradient(90deg, rgba(5,13,8,.98) 0%, rgba(5,13,8,.91) 42%, rgba(5,13,8,.45) 100%),
-        linear-gradient(0deg, var(--bg) 0%, transparent 28%),
+        linear-gradient(90deg, rgba(5,13,8,.98) 0%, rgba(5,13,8,.88) 46%, rgba(5,13,8,.35) 100%),
+        linear-gradient(0deg, var(--bg) 0%, transparent 30%),
         url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=85') center/cover;
     }
 
     .hero::before {
       content: "";
       position: absolute;
-      width: 480px;
-      height: 480px;
+      width: 470px;
+      height: 470px;
       border-radius: 50%;
       background: rgba(184,233,75,.10);
       filter: blur(100px);
-      right: 8%;
-      top: 10%;
+      right: 7%;
+      top: 12%;
       pointer-events: none;
     }
 
     .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 760px;
-      padding: 100px 0 120px;
+      max-width: 770px;
+      padding: 100px 0 115px;
     }
 
     .hero-label {
@@ -284,7 +288,7 @@
       border-radius: 50px;
       background: rgba(184,233,75,.08);
       color: var(--lime);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 1.4px;
       text-transform: uppercase;
@@ -301,7 +305,7 @@
 
     .hero h1 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(44px, 7vw, 83px);
+      font-size: clamp(45px, 7vw, 84px);
       line-height: 1.04;
       letter-spacing: -4px;
       font-weight: 800;
@@ -315,8 +319,8 @@
     .hero-description {
       max-width: 590px;
       color: #d0d9ce;
-      font-size: 17px;
-      line-height: 1.8;
+      font-size: 16px;
+      line-height: 1.85;
       margin-bottom: 34px;
     }
 
@@ -324,7 +328,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 13px;
-      margin-bottom: 55px;
+      margin-bottom: 50px;
     }
 
     .hero-note {
@@ -351,21 +355,20 @@
       background: var(--lime);
       color: #10190d;
       padding: 19px 0;
-      overflow: hidden;
     }
 
     .movement-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 25px;
+      gap: 15px 25px;
       flex-wrap: wrap;
     }
 
     .movement-inner span {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 900;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
     }
 
@@ -388,7 +391,7 @@
       overflow: hidden;
       position: relative;
       background:
-        linear-gradient(0deg, rgba(7,17,11,.7), transparent 55%),
+        linear-gradient(0deg, rgba(7,17,11,.75), transparent 55%),
         url('https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1200&q=85') center/cover;
     }
 
@@ -413,7 +416,7 @@
     .intro-copy p {
       color: var(--muted);
       margin-bottom: 18px;
-      font-size: 15px;
+      font-size: 14px;
     }
 
     .intro-points {
@@ -427,7 +430,7 @@
       gap: 13px;
       align-items: flex-start;
       color: #dce5d9;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .check {
@@ -443,11 +446,11 @@
       font-weight: 900;
     }
 
-    /* OPPORTUNITY FEATURE */
+    /* KOVER FEATURE */
 
     .featured {
       background:
-        radial-gradient(circle at 80% 20%, rgba(184,233,75,.10), transparent 32%),
+        radial-gradient(circle at 80% 20%, rgba(184,233,75,.09), transparent 32%),
         var(--bg2);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
@@ -455,19 +458,24 @@
 
     .featured-card {
       display: grid;
-      grid-template-columns: 1.05fr .95fr;
+      grid-template-columns: 1fr 1fr;
       background: var(--card);
-      border: 1px solid rgba(184,233,75,.2);
+      border: 1px solid rgba(184,233,75,.22);
       border-radius: 20px;
       overflow: hidden;
+      box-shadow: 0 25px 80px rgba(0,0,0,.25);
     }
 
     .featured-content {
-      padding: 55px;
+      padding: 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .partner-tag {
       display: inline-flex;
+      align-self: flex-start;
       background: rgba(184,233,75,.12);
       color: var(--lime);
       border-radius: 50px;
@@ -481,23 +489,16 @@
 
     .featured-content h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(33px, 4vw, 49px);
+      font-size: clamp(34px, 4vw, 51px);
       line-height: 1.12;
       letter-spacing: -2px;
-      margin-bottom: 19px;
+      margin-bottom: 18px;
     }
 
-    .featured-content p {
+    .featured-content > p {
       color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 25px;
-    }
-
-    .featured-image {
-      min-height: 470px;
-      background:
-        linear-gradient(90deg, rgba(17,29,20,.1), transparent),
-        url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1100&q=85') center/cover;
+      font-size: 14px;
+      margin-bottom: 24px;
     }
 
     .reward-grid {
@@ -508,7 +509,7 @@
     }
 
     .reward-box {
-      padding: 20px;
+      padding: 19px;
       border: 1px solid var(--border);
       border-radius: 11px;
       background: rgba(255,255,255,.025);
@@ -525,19 +526,81 @@
 
     .reward-box span {
       color: #b8c4b5;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .watch-visual {
+      position: relative;
+      min-height: 550px;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .watch-visual::before {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: rgba(184,233,75,.10);
+      filter: blur(90px);
+    }
+
+    .watch-visual img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 550px;
+      object-fit: cover;
+      object-position: center;
+      transition: transform .6s ease;
+    }
+
+    .watch-visual:hover img {
+      transform: scale(1.035);
+    }
+
+    .watch-caption {
+      position: absolute;
+      z-index: 2;
+      bottom: 22px;
+      left: 22px;
+      right: 22px;
+      background: rgba(5,12,7,.78);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      padding: 15px 18px;
+      border-radius: 10px;
+    }
+
+    .watch-caption strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px;
+    }
+
+    .watch-caption span {
+      color: var(--lime);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
 
     .fine-print {
-      font-size: 11px !important;
+      font-size: 10px !important;
       line-height: 1.7;
       color: #879586 !important;
-      margin-top: 19px;
+      margin-top: 17px;
       margin-bottom: 0 !important;
     }
 
-    /* OPPORTUNITY CARDS */
+    /* OPPORTUNITIES */
 
     .opportunity-grid {
       display: grid;
@@ -573,19 +636,19 @@
 
     .opportunity-card h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 19px;
+      font-size: 18px;
       margin-bottom: 12px;
     }
 
     .opportunity-card p {
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       margin-bottom: 22px;
     }
 
     .card-link {
       color: var(--lime);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
     }
 
@@ -619,13 +682,13 @@
     }
 
     .step h3 {
-      font-size: 16px;
+      font-size: 15px;
       margin-bottom: 9px;
     }
 
     .step p {
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11px;
     }
 
     /* ECOSYSTEM */
@@ -637,7 +700,7 @@
     }
 
     .ecosystem-card {
-      min-height: 320px;
+      min-height: 330px;
       position: relative;
       overflow: hidden;
       border-radius: 17px;
@@ -687,7 +750,7 @@
 
     .ecosystem-card p {
       color: #c2cec0;
-      font-size: 13px;
+      font-size: 12px;
       max-width: 470px;
       margin-bottom: 20px;
     }
@@ -718,8 +781,8 @@
 
     .vision-inner p {
       color: #c0cbbd;
-      font-size: 15px;
-      margin-bottom: 25px;
+      font-size: 14px;
+      margin-bottom: 20px;
     }
 
     .vision-note {
@@ -729,11 +792,11 @@
       background: rgba(184,233,75,.07);
       padding: 10px 15px;
       border-radius: 50px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
     }
 
-    /* PARTNERS */
+    /* PARTNER CTA */
 
     .partner-cta {
       background: var(--lime);
@@ -759,7 +822,7 @@
 
     .partner-inner p {
       color: rgba(17,26,13,.75);
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .btn-dark {
@@ -783,27 +846,27 @@
     .footer-grid {
       display: grid;
       grid-template-columns: 1.5fr 1fr 1fr 1fr;
-      gap: 45px;
+      gap: 40px;
       padding-bottom: 55px;
     }
 
     .footer-brand p {
       max-width: 310px;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       margin-top: 20px;
     }
 
     .footer-column h4 {
       color: white;
-      font-size: 13px;
+      font-size: 12px;
       margin-bottom: 19px;
     }
 
     .footer-column a {
       display: block;
       color: #9eab9c;
-      font-size: 12px;
+      font-size: 11px;
       margin-bottom: 12px;
       transition: .2s;
     }
@@ -820,7 +883,7 @@
       gap: 20px;
       flex-wrap: wrap;
       color: #718070;
-      font-size: 11px;
+      font-size: 10px;
     }
 
     .footer-socials {
@@ -832,15 +895,15 @@
       color: #b4c0b1;
     }
 
-    /* RESPONSIVE */
+    /* TABLET */
 
     @media (max-width: 1000px) {
       .nav-links {
-        gap: 16px;
+        gap: 14px;
       }
 
       .nav-links a {
-        font-size: 12px;
+        font-size: 11px;
       }
 
       .opportunity-grid {
@@ -852,13 +915,15 @@
       }
 
       .featured-content {
-        padding: 37px;
+        padding: 35px;
       }
 
       .footer-grid {
         grid-template-columns: 1.5fr 1fr 1fr;
       }
     }
+
+    /* MOBILE */
 
     @media (max-width: 760px) {
       .container {
@@ -870,7 +935,7 @@
       }
 
       .nav {
-        height: 70px;
+        min-height: 70px;
       }
 
       .brand img {
@@ -879,7 +944,7 @@
       }
 
       .brand-name {
-        font-size: 17px;
+        font-size: 16px;
       }
 
       .menu-toggle {
@@ -893,7 +958,7 @@
         left: 0;
         right: 0;
         width: 100%;
-        padding: 22px 25px 25px;
+        padding: 20px 25px 25px;
         background: #09140c;
         border-bottom: 1px solid var(--border);
         flex-direction: column;
@@ -907,7 +972,7 @@
 
       .nav-links a {
         padding: 13px 0;
-        font-size: 14px;
+        font-size: 13px;
         border-bottom: 1px solid var(--border);
       }
 
@@ -918,7 +983,7 @@
       .nav-actions .btn {
         min-height: 39px;
         padding: 0 12px;
-        font-size: 11px;
+        font-size: 10px;
       }
 
       .hero {
@@ -927,44 +992,51 @@
       }
 
       .hero-content {
-        padding: 90px 0 85px;
+        padding: 85px 0 80px;
       }
 
       .hero h1 {
-        font-size: clamp(43px, 11vw, 65px);
+        font-size: clamp(43px, 10vw, 65px);
         letter-spacing: -2.8px;
       }
 
       .hero-description {
-        font-size: 15px;
+        font-size: 14px;
       }
 
       .movement-inner {
         justify-content: center;
-        gap: 12px 18px;
+        gap: 12px 17px;
       }
 
       .movement-inner span {
-        font-size: 10px;
+        font-size: 9px;
       }
 
-      .intro-grid,
-      .featured-card {
+      .intro-grid {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 35px;
       }
 
       .intro-image {
         min-height: 350px;
       }
 
-      .featured-image {
-        min-height: 300px;
+      .featured-card {
+        grid-template-columns: 1fr;
+      }
+
+      .watch-visual {
         grid-row: 1;
+        min-height: 370px;
+      }
+
+      .watch-visual img {
+        min-height: 370px;
       }
 
       .featured-content {
-        padding: 28px;
+        padding: 29px;
       }
 
       .opportunity-grid {
@@ -1010,7 +1082,7 @@
       }
 
       .hero-content {
-        padding: 75px 0 75px;
+        padding: 75px 0;
       }
 
       .hero h1 {
@@ -1065,11 +1137,11 @@
       }
 
       .reward-box {
-        padding: 14px;
+        padding: 13px;
       }
 
       .reward-box strong {
-        font-size: 27px;
+        font-size: 26px;
       }
 
       .featured-content {
@@ -1077,7 +1149,12 @@
       }
 
       .featured-content h3 {
-        font-size: 35px;
+        font-size: 36px;
+      }
+
+      .watch-visual,
+      .watch-visual img {
+        min-height: 310px;
       }
 
       .ecosystem-card h3 {
@@ -1102,7 +1179,9 @@
         scroll-behavior: auto;
       }
 
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
       }
@@ -1113,6 +1192,7 @@
 <body>
 
   <!-- HEADER -->
+
   <header>
     <div class="container nav">
 
@@ -1140,6 +1220,7 @@
   <main>
 
     <!-- HERO -->
+
     <section class="hero">
       <div class="container">
         <div class="hero-content">
@@ -1177,6 +1258,7 @@
     </section>
 
     <!-- MOVEMENT STRIP -->
+
     <div class="movement-strip">
       <div class="container movement-inner">
         <span>Discover Opportunities</span>
@@ -1189,7 +1271,8 @@
       </div>
     </div>
 
-    <!-- INTRO -->
+    <!-- INTRODUCTION -->
+
     <section class="section">
       <div class="container intro-grid">
 
@@ -1201,6 +1284,7 @@
         </div>
 
         <div class="intro-copy">
+
           <div class="eyebrow">More than a student network</div>
 
           <h2>
@@ -1220,31 +1304,40 @@
           </p>
 
           <div class="intro-points">
+
             <div class="intro-point">
               <span class="check">✓</span>
               Discover opportunities beyond the classroom.
             </div>
+
             <div class="intro-point">
               <span class="check">✓</span>
               Connect with brands, businesses and other students.
             </div>
+
             <div class="intro-point">
               <span class="check">✓</span>
               Turn skills, ideas and connections into possibilities.
             </div>
-          </div>
 
+          </div>
         </div>
+
       </div>
     </section>
 
-    <!-- FEATURED OPPORTUNITY -->
+    <!-- FEATURED KOVER AMBASSADOR PROGRAMME -->
+
     <section class="section featured" id="featured">
       <div class="container">
 
         <div class="section-heading">
-          <div class="eyebrow">Featured opportunity</div>
-          <h2>Your connections could be worth <span class="lime">more.</span></h2>
+          <div class="eyebrow">Featured brand opportunity</div>
+
+          <h2>
+            Your connections could be worth <span class="lime">more.</span>
+          </h2>
+
           <p>
             Discover opportunities where sharing something you believe
             in can create value for you, your community and a participating brand.
@@ -1254,6 +1347,7 @@
         <div class="featured-card">
 
           <div class="featured-content">
+
             <div class="partner-tag">Campus Money × KOVÉR</div>
 
             <h3>
@@ -1268,14 +1362,17 @@
             </p>
 
             <div class="reward-grid">
+
               <div class="reward-box">
                 <strong>$10</strong>
                 <span>COMMISSION PER QUALIFYING ORDER</span>
               </div>
+
               <div class="reward-box">
                 <strong>5%</strong>
                 <span>CUSTOMER REFERRAL DISCOUNT</span>
               </div>
+
             </div>
 
             <a href="opportunities.html#kover" class="btn btn-primary">
@@ -1288,21 +1385,51 @@
               fulfilment. Earnings are not guaranteed. Payouts depend on
               the programme's operational payment arrangements.
             </p>
+
           </div>
 
-          <div class="featured-image" role="img" aria-label="Luxury wristwatch"></div>
+          <!-- REAL KOVER A001 PRODUCT PHOTO -->
+
+          <div class="watch-visual">
+
+            <img
+              src="assets/Kover%20A001.jpeg"
+              alt="KOVÉR A001 The Heritage watch"
+              loading="lazy"
+              onerror="this.style.display='none';document.getElementById('watchFallback').style.display='flex';"
+            >
+
+            <div id="watchFallback" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:25px;color:#b8e94b;">
+              <div>
+                <strong style="display:block;font-size:25px;">KOVÉR A001</strong>
+                <span style="font-size:12px;color:#ffffff;">Upload Kover A001.jpeg into your assets folder.</span>
+              </div>
+            </div>
+
+            <div class="watch-caption">
+              <strong>KOVÉR A001</strong>
+              <span>The Heritage Collection</span>
+            </div>
+
+          </div>
 
         </div>
       </div>
     </section>
 
     <!-- OPPORTUNITIES -->
+
     <section class="section" id="opportunities">
       <div class="container">
 
         <div class="section-heading">
           <div class="eyebrow">Explore your potential</div>
-          <h2>Different paths.<br><span class="lime">One student network.</span></h2>
+
+          <h2>
+            Different paths.<br>
+            <span class="lime">One student network.</span>
+          </h2>
+
           <p>
             There is more than one way to create opportunities.
             Find the path that matches your skills, interests and ambitions.
@@ -1356,12 +1483,17 @@
     </section>
 
     <!-- HOW IT WORKS -->
+
     <section class="section steps-section">
       <div class="container">
 
         <div class="section-heading">
           <div class="eyebrow">Your journey starts here</div>
-          <h2>Five steps. <span class="lime">More possibilities.</span></h2>
+
+          <h2>
+            Five steps. <span class="lime">More possibilities.</span>
+          </h2>
+
           <p>
             Campus Money is built around helping students move from
             discovering opportunities to creating their own.
@@ -1405,12 +1537,18 @@
     </section>
 
     <!-- ECOSYSTEM -->
+
     <section class="section" id="ecosystem">
       <div class="container">
 
         <div class="section-heading">
           <div class="eyebrow">Connected opportunities</div>
-          <h2>One vision.<br><span class="lime">A connected ecosystem.</span></h2>
+
+          <h2>
+            One vision.<br>
+            <span class="lime">A connected ecosystem.</span>
+          </h2>
+
           <p>
             Campus Money is the wider network connecting students to
             opportunities. Our ecosystem includes specialised platforms
@@ -1422,11 +1560,14 @@
 
           <article class="ecosystem-card studio">
             <small>For aspiring entrepreneurs</small>
+
             <h3>Student Startup Studio</h3>
+
             <p>
               From business ideas to business plans, branding, websites
               and first customers. Helping students turn ambition into action.
             </p>
+
             <a href="https://studentstartupstudio.com" target="_blank" rel="noopener" class="btn btn-primary">
               Discover Student Startup Studio ↗
             </a>
@@ -1434,12 +1575,15 @@
 
           <article class="ecosystem-card zep">
             <small>For student services and local deals</small>
+
             <h3>Zep Swipe</h3>
+
             <p>
               Connecting African students, starting in South Africa,
               with service opportunities, customers and participating
               business deals.
             </p>
+
             <a href="https://www.zepswipe.com" target="_blank" rel="noopener" class="btn btn-primary">
               Discover Zep Swipe ↗
             </a>
@@ -1450,8 +1594,10 @@
     </section>
 
     <!-- LONG-TERM VISION -->
+
     <section class="section vision">
       <div class="container">
+
         <div class="vision-inner">
 
           <div class="eyebrow">The bigger picture</div>
@@ -1481,19 +1627,23 @@
       </div>
     </section>
 
-    <!-- PARTNER CTA -->
+    <!-- BUSINESS PARTNER CTA -->
+
     <section class="partner-cta">
       <div class="container partner-inner">
 
         <div>
           <h2>Reach students. Create opportunities. Grow together.</h2>
+
           <p>
             Are you a brand, business or organisation interested in
             connecting with the next generation?
           </p>
         </div>
 
-        <a href="contact.html" class="btn btn-dark">Partner With Campus Money ↗</a>
+        <a href="contact.html" class="btn btn-dark">
+          Partner With Campus Money ↗
+        </a>
 
       </div>
     </section>
@@ -1501,12 +1651,14 @@
   </main>
 
   <!-- FOOTER -->
+
   <footer>
     <div class="container">
 
       <div class="footer-grid">
 
         <div class="footer-brand">
+
           <a href="index.html" class="brand">
             <img src="assets/logo.jpeg" alt="Campus Money logo">
             <div class="brand-name">CAMPUS<span>MONEY</span></div>
@@ -1516,6 +1668,7 @@
             Connecting students around the world to opportunities,
             partnerships, earning possibilities and entrepreneurship.
           </p>
+
         </div>
 
         <div class="footer-column">
@@ -1560,8 +1713,13 @@
 
     menuToggle.addEventListener('click', function () {
       const isOpen = navLinks.classList.toggle('active');
+
       menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Close navigation' : 'Open navigation'
+      );
+
       menuToggle.textContent = isOpen ? '×' : '☰';
     });
 
@@ -1574,7 +1732,8 @@
       });
     });
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
   </script>
 
 </body>
