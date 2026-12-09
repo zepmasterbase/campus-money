@@ -1,1220 +1,1955 @@
 
+
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <meta name="theme-color" content="#07110b">
 
-  <title>Campus Money | Your Network Has Value</title>
-  <meta name="description" content="Campus Money connects students around the world to earning opportunities, brand partnerships, referral rewards and entrepreneurship. Your network has value.">
+  <meta name="description" content="Campus Money is a global student opportunity marketplace. Discover company campaigns, participate in earning programmes and receive USDC on Base.">
+
+  <meta name="keywords" content="Campus Money, student opportunities, earn USDC, crypto student platform, Base blockchain, student ambassador, affiliate programmes">
+
+  <meta name="author" content="Campus Money">
+
+  <meta property="og:title" content="Campus Money | Your Network Has Value">
+
+  <meta property="og:description" content="Discover global opportunities. Build connections. Earn USDC on Base.">
+
+  <meta property="og:type" content="website">
+
+  <meta property="og:url" content="https://campusmoney.xyz">
+
+  
+
+  <title>Campus Money | Your Network Has Value. Start Earning.</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+
     :root {
+
       --bg: #07110b;
+
       --bg2: #0b160e;
+
       --card: #111d14;
-      --card2: #16251a;
+
+      --card2: #17251a;
+
       --lime: #b8e94b;
+
       --lime2: #d2ff70;
-      --white: #f7faef;
-      --muted: #a5b2a2;
+
+      --white: #f7f9f4;
+
+      --muted: #a0ad9f;
+
       --border: rgba(255,255,255,.09);
-      --max: 1200px;
+
+      --font: 'Plus Jakarta Sans', sans-serif;
+
     }
 
-    *,
-    *::before,
-    *::after {
+    * {
+
       box-sizing: border-box;
+
       margin: 0;
+
       padding: 0;
+
     }
 
     html {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
+
       scroll-behavior: smooth;
-      background: var(--bg);
+
+      scroll-padding-top: 90px;
+
     }
 
     body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
+
       background: var(--bg);
+
       color: var(--white);
-      font-family: 'DM Sans', sans-serif;
+
+      font-family: var(--font);
+
+      overflow-x: hidden;
+
       line-height: 1.6;
-    }
 
-    img, video, iframe, svg {
-      max-width: 100%;
-    }
-
-    img {
-      display: block;
     }
 
     a {
+
       color: inherit;
+
       text-decoration: none;
+
     }
 
     button {
+
       font: inherit;
+
     }
 
     .container {
-      width: min(var(--max), calc(100% - 48px));
-      margin-inline: auto;
-    }
 
-    .section {
-      padding: 105px 0;
-    }
+      width: min(1160px, calc(100% - 44px));
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--lime);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 19px;
-    }
+      margin: auto;
 
-    .eyebrow::before {
-      content: "";
-      width: 24px;
-      height: 2px;
-      background: var(--lime);
-    }
-
-    .section-heading {
-      max-width: 760px;
-      margin-bottom: 48px;
-    }
-
-    .section-heading h2 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(32px, 5vw, 55px);
-      line-height: 1.12;
-      letter-spacing: -2px;
-      margin-bottom: 18px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 630px;
     }
 
     .lime {
+
       color: var(--lime);
+
     }
 
-    .btn {
+    .section {
+
+      padding: 105px 0;
+
+    }
+
+    .eyebrow {
+
       display: inline-flex;
-      justify-content: center;
+
       align-items: center;
-      gap: 10px;
-      min-height: 51px;
-      padding: 0 23px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 800;
-      transition: .25s ease;
-      border: 1px solid transparent;
-      cursor: pointer;
-      text-align: center;
-    }
 
-    .btn-primary {
-      background: var(--lime);
-      color: #101a0c;
-    }
+      gap: 9px;
 
-    .btn-primary:hover {
-      background: var(--lime2);
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      color: var(--white);
-      border-color: rgba(255,255,255,.25);
-      background: rgba(255,255,255,.03);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--lime);
       color: var(--lime);
+
+      font-size: 11px;
+
+      font-weight: 800;
+
+      letter-spacing: 2px;
+
+      text-transform: uppercase;
+
     }
 
-    /* HEADER */
+    .eyebrow::before {
 
-    header {
+      content: "";
+
+      width: 22px;
+
+      height: 1px;
+
+      background: var(--lime);
+
+    }
+
+    .section-heading {
+
+      max-width: 680px;
+
+      margin-bottom: 42px;
+
+    }
+
+    .section-heading h2 {
+
+      font-size: clamp(32px, 5vw, 52px);
+
+      letter-spacing: -2px;
+
+      line-height: 1.13;
+
+      margin: 17px 0;
+
+    }
+
+    .section-heading p {
+
+      color: var(--muted);
+
+      font-size: 15px;
+
+      max-width: 570px;
+
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+
       position: sticky;
+
       top: 0;
+
       z-index: 1000;
-      width: 100%;
-      background: rgba(7,17,11,.94);
+
+      background: rgba(7,17,11,.88);
+
       backdrop-filter: blur(18px);
+
       border-bottom: 1px solid var(--border);
+
     }
 
-    .nav {
-      min-height: 82px;
+    .nav-inner {
+
+      min-height: 78px;
+
       display: flex;
+
       justify-content: space-between;
+
       align-items: center;
-      gap: 22px;
+
+      gap: 25px;
+
     }
 
     .brand {
+
       display: flex;
+
       align-items: center;
+
       gap: 11px;
+
       flex-shrink: 0;
+
     }
 
     .brand img {
-      width: 47px;
-      height: 47px;
-      object-fit: contain;
-      border-radius: 9px;
+
+      width: 39px;
+
+      height: 39px;
+
+      object-fit: cover;
+
+      border-radius: 11px;
+
     }
 
     .brand-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+
+      font-size: 17px;
+
       font-weight: 800;
-      font-size: 19px;
+
       letter-spacing: -.7px;
-      white-space: nowrap;
+
     }
 
     .brand-name span {
+
       color: var(--lime);
+
     }
 
     .nav-links {
+
       display: flex;
+
       align-items: center;
-      gap: 26px;
+
+      gap: 29px;
+
     }
 
     .nav-links a {
-      color: #d3ddcf;
+
       font-size: 12px;
-      font-weight: 700;
+
+      font-weight: 600;
+
+      color: #bdc7bd;
+
       transition: .2s;
+
     }
 
     .nav-links a:hover {
+
       color: var(--lime);
+
     }
 
     .nav-actions {
+
       display: flex;
+
       align-items: center;
-      gap: 10px;
+
+      gap: 19px;
+
     }
 
-    .nav-actions .btn {
-      min-height: 43px;
-      padding: 0 17px;
-      font-size: 11px;
+    .login-link {
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+    }
+
+    .btn {
+
+      display: inline-flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      gap: 10px;
+
+      border: 0;
+
+      border-radius: 9px;
+
+      padding: 14px 22px;
+
+      font-size: 12px;
+
+      font-weight: 800;
+
+      cursor: pointer;
+
+      transition: .25s;
+
+    }
+
+    .btn-primary {
+
+      background: var(--lime);
+
+      color: #10190b;
+
+    }
+
+    .btn-primary:hover {
+
+      background: var(--lime2);
+
+      transform: translateY(-2px);
+
+      box-shadow: 0 10px 30px rgba(184,233,75,.15);
+
+    }
+
+    .btn-outline {
+
+      border: 1px solid rgba(255,255,255,.2);
+
+      color: white;
+
+      background: rgba(255,255,255,.03);
+
+    }
+
+    .btn-outline:hover {
+
+      border-color: var(--lime);
+
+      color: var(--lime);
+
     }
 
     .menu-toggle {
+
       display: none;
-      width: 43px;
-      height: 43px;
+
       border: 1px solid var(--border);
+
       background: var(--card);
+
       color: white;
-      border-radius: 8px;
-      font-size: 23px;
+
+      width: 42px;
+
+      height: 42px;
+
+      border-radius: 9px;
+
+      font-size: 20px;
+
       cursor: pointer;
+
     }
 
     /* HERO */
 
     .hero {
-      position: relative;
-      min-height: 710px;
+
+      min-height: 690px;
+
       display: flex;
+
       align-items: center;
+
+      position: relative;
+
       overflow: hidden;
+
       background:
-        linear-gradient(90deg, rgba(5,13,8,.98) 0%, rgba(5,13,8,.88) 46%, rgba(5,13,8,.35) 100%),
-        linear-gradient(0deg, var(--bg) 0%, transparent 30%),
-        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=85') center/cover;
+
+        radial-gradient(ellipse at 78% 44%, rgba(87,139,45,.15), transparent 38%),
+
+        radial-gradient(ellipse at 12% 15%, rgba(184,233,75,.055), transparent 35%),
+
+        var(--bg);
+
     }
 
     .hero::before {
+
       content: "";
+
       position: absolute;
-      width: 470px;
-      height: 470px;
-      border-radius: 50%;
-      background: rgba(184,233,75,.10);
-      filter: blur(100px);
-      right: 7%;
-      top: 12%;
+
+      inset: 0;
+
       pointer-events: none;
+
+      background-image:
+
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+
+      background-size: 65px 65px;
+
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+
     }
 
-    .hero-content {
+    .hero-grid {
+
       position: relative;
+
       z-index: 2;
-      max-width: 770px;
-      padding: 100px 0 115px;
+
+      display: grid;
+
+      grid-template-columns: 1.08fr .92fr;
+
+      align-items: center;
+
+      gap: 45px;
+
+      padding: 85px 0 100px;
+
+    }
+
+    .hero-copy {
+
+      max-width: 620px;
+
     }
 
     .hero-label {
+
       display: inline-flex;
+
       align-items: center;
-      gap: 9px;
-      padding: 9px 14px;
-      border: 1px solid rgba(184,233,75,.3);
-      border-radius: 50px;
-      background: rgba(184,233,75,.08);
+
+      gap: 10px;
+
+      padding: 8px 13px;
+
+      border: 1px solid rgba(184,233,75,.22);
+
+      border-radius: 30px;
+
+      background: rgba(184,233,75,.06);
+
       color: var(--lime);
+
       font-size: 10px;
+
       font-weight: 800;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
+
+      letter-spacing: 1.6px;
+
       margin-bottom: 27px;
+
     }
 
-    .hero-label span {
+    .live-dot {
+
       width: 7px;
+
       height: 7px;
+
       background: var(--lime);
+
       border-radius: 50%;
+
       box-shadow: 0 0 12px var(--lime);
+
     }
 
     .hero h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(45px, 7vw, 84px);
+
+      font-size: clamp(46px, 6.2vw, 76px);
+
       line-height: 1.04;
-      letter-spacing: -4px;
+
+      letter-spacing: -4.5px;
+
       font-weight: 800;
-      margin-bottom: 25px;
+
     }
 
     .hero h1 span {
+
       color: var(--lime);
+
     }
 
     .hero-description {
-      max-width: 590px;
-      color: #d0d9ce;
+
+      color: #aebbae;
+
       font-size: 16px;
+
       line-height: 1.85;
-      margin-bottom: 34px;
+
+      max-width: 490px;
+
+      margin: 25px 0 31px;
+
     }
 
     .hero-buttons {
+
       display: flex;
+
       flex-wrap: wrap;
-      gap: 13px;
-      margin-bottom: 50px;
+
+      gap: 12px;
+
     }
 
     .hero-note {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: #b6c2b2;
-      font-size: 12px;
-    }
 
-    .hero-note strong {
-      color: var(--white);
-    }
+      color: #839082;
 
-    .hero-note-line {
-      width: 38px;
-      height: 1px;
-      background: var(--lime);
-    }
-
-    /* MOVEMENT STRIP */
-
-    .movement-strip {
-      background: var(--lime);
-      color: #10190d;
-      padding: 19px 0;
-    }
-
-    .movement-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px 25px;
-      flex-wrap: wrap;
-    }
-
-    .movement-inner span {
       font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
+
+      margin-top: 19px;
+
     }
 
-    .movement-inner b {
-      opacity: .45;
-    }
+    /* FUTURISTIC GLOBE */
 
-    /* INTRO */
+    .hero-visual {
 
-    .intro-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 70px;
-    }
+      min-height: 430px;
 
-    .intro-image {
-      min-height: 480px;
-      border-radius: 18px;
-      overflow: hidden;
-      position: relative;
-      background:
-        linear-gradient(0deg, rgba(7,17,11,.75), transparent 55%),
-        url('https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1200&q=85') center/cover;
-    }
-
-    .image-caption {
-      position: absolute;
-      left: 25px;
-      bottom: 25px;
-      right: 25px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 22px;
-      font-weight: 800;
-    }
-
-    .intro-copy h2 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(34px, 4vw, 51px);
-      letter-spacing: -2px;
-      line-height: 1.12;
-      margin-bottom: 22px;
-    }
-
-    .intro-copy p {
-      color: var(--muted);
-      margin-bottom: 18px;
-      font-size: 14px;
-    }
-
-    .intro-points {
-      display: grid;
-      gap: 14px;
-      margin-top: 29px;
-    }
-
-    .intro-point {
       display: flex;
-      gap: 13px;
-      align-items: flex-start;
-      color: #dce5d9;
-      font-size: 13px;
-    }
 
-    .check {
-      display: flex;
-      align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      width: 23px;
-      height: 23px;
+
+      align-items: center;
+
+      position: relative;
+
+    }
+
+    .globe-wrap {
+
+      width: min(420px, 100%);
+
+      aspect-ratio: 1;
+
+      position: relative;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+    }
+
+    .globe {
+
+      width: 75%;
+
+      aspect-ratio: 1;
+
       border-radius: 50%;
-      background: rgba(184,233,75,.13);
-      color: var(--lime);
-      font-weight: 900;
-    }
 
-    /* KOVER FEATURE */
-
-    .featured {
-      background:
-        radial-gradient(circle at 80% 20%, rgba(184,233,75,.09), transparent 32%),
-        var(--bg2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .featured-card {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--card);
-      border: 1px solid rgba(184,233,75,.22);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 25px 80px rgba(0,0,0,.25);
-    }
-
-    .featured-content {
-      padding: 52px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .partner-tag {
-      display: inline-flex;
-      align-self: flex-start;
-      background: rgba(184,233,75,.12);
-      color: var(--lime);
-      border-radius: 50px;
-      padding: 8px 13px;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-    }
-
-    .featured-content h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(34px, 4vw, 51px);
-      line-height: 1.12;
-      letter-spacing: -2px;
-      margin-bottom: 18px;
-    }
-
-    .featured-content > p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 24px;
-    }
-
-    .reward-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 13px;
-      margin-bottom: 25px;
-    }
-
-    .reward-box {
-      padding: 19px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      background: rgba(255,255,255,.025);
-    }
-
-    .reward-box strong {
-      display: block;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 32px;
-      color: var(--lime);
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
-
-    .reward-box span {
-      color: #b8c4b5;
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-    .watch-visual {
       position: relative;
-      min-height: 550px;
-      background: #111;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+
       overflow: hidden;
+
+      background:
+
+        radial-gradient(circle at 34% 29%, rgba(206,255,126,.32), transparent 13%),
+
+        radial-gradient(circle at 40% 42%, rgba(115,172,67,.3), transparent 35%),
+
+        radial-gradient(circle at 68% 67%, rgba(36,88,48,.65), transparent 40%),
+
+        radial-gradient(circle at 50% 50%, #152b1a 0%, #09150d 70%);
+
+      border: 1px solid rgba(184,233,75,.38);
+
+      box-shadow:
+
+        inset -30px -25px 70px rgba(0,0,0,.8),
+
+        inset 10px 10px 35px rgba(184,233,75,.1),
+
+        0 0 65px rgba(133,192,64,.13);
+
+      animation: float 7s ease-in-out infinite;
+
     }
 
-    .watch-visual::before {
+    .globe::before,
+
+    .globe::after {
+
       content: "";
+
       position: absolute;
-      width: 360px;
-      height: 360px;
+
+      inset: 12% -10%;
+
+      border: 1px solid rgba(184,233,75,.3);
+
       border-radius: 50%;
-      background: rgba(184,233,75,.10);
-      filter: blur(90px);
+
+      transform: rotate(-28deg);
+
     }
 
-    .watch-visual img {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      min-height: 550px;
-      object-fit: cover;
-      object-position: center;
-      transition: transform .6s ease;
+    .globe::after {
+
+      inset: -10% 22%;
+
+      transform: rotate(25deg);
+
     }
 
-    .watch-visual:hover img {
-      transform: scale(1.035);
-    }
+    .globe-grid {
 
-    .watch-caption {
       position: absolute;
-      z-index: 2;
-      bottom: 22px;
-      left: 22px;
-      right: 22px;
-      background: rgba(5,12,7,.78);
-      border: 1px solid rgba(255,255,255,.12);
-      backdrop-filter: blur(12px);
-      padding: 15px 18px;
-      border-radius: 10px;
+
+      inset: 0;
+
+      border-radius: 50%;
+
+      background: repeating-linear-gradient(
+
+        0deg,
+
+        transparent 0px,
+
+        transparent 23px,
+
+        rgba(184,233,75,.09) 24px,
+
+        transparent 25px
+
+      );
+
     }
 
-    .watch-caption strong {
+    .orbit {
+
+      position: absolute;
+
+      width: 100%;
+
+      height: 35%;
+
+      border: 1px solid rgba(184,233,75,.35);
+
+      border-radius: 50%;
+
+      transform: rotate(-28deg);
+
+    }
+
+    .orbit-two {
+
+      width: 112%;
+
+      height: 50%;
+
+      transform: rotate(35deg);
+
+      border-color: rgba(184,233,75,.2);
+
+    }
+
+    .orbit-three {
+
+      width: 120%;
+
+      height: 72%;
+
+      transform: rotate(90deg);
+
+      border-color: rgba(184,233,75,.15);
+
+    }
+
+    .globe-core {
+
+      position: absolute;
+
+      width: 9px;
+
+      height: 9px;
+
+      border-radius: 50%;
+
+      background: var(--lime);
+
+      box-shadow: 0 0 25px 7px rgba(184,233,75,.6);
+
+      z-index: 3;
+
+    }
+
+    .orbit-dot {
+
+      position: absolute;
+
+      width: 8px;
+
+      height: 8px;
+
+      background: var(--lime);
+
+      border-radius: 50%;
+
+      box-shadow: 0 0 16px var(--lime);
+
+    }
+
+    .dot-one {
+
+      top: 18%;
+
+      left: 20%;
+
+    }
+
+    .dot-two {
+
+      right: 8%;
+
+      top: 46%;
+
+    }
+
+    .dot-three {
+
+      bottom: 12%;
+
+      left: 30%;
+
+    }
+
+    .float-card {
+
+      position: absolute;
+
+      z-index: 5;
+
+      padding: 14px 17px;
+
+      background: rgba(16,30,19,.9);
+
+      backdrop-filter: blur(14px);
+
+      border: 1px solid rgba(184,233,75,.2);
+
+      border-radius: 12px;
+
+      box-shadow: 0 15px 40px rgba(0,0,0,.35);
+
+    }
+
+    .float-card small {
+
       display: block;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 17px;
-    }
 
-    .watch-caption span {
-      color: var(--lime);
-      font-size: 10px;
-      font-weight: 800;
+      color: #94a193;
+
+      font-size: 9px;
+
       letter-spacing: 1px;
-      text-transform: uppercase;
+
+      margin-bottom: 4px;
+
     }
 
-    .fine-print {
-      font-size: 10px !important;
-      line-height: 1.7;
-      color: #879586 !important;
-      margin-top: 17px;
-      margin-bottom: 0 !important;
+    .float-card strong {
+
+      font-size: 15px;
+
+      color: var(--lime);
+
+    }
+
+    .float-card.one {
+
+      top: 15%;
+
+      right: -1%;
+
+    }
+
+    .float-card.two {
+
+      bottom: 14%;
+
+      left: -3%;
+
+    }
+
+    @keyframes float {
+
+      0%,100% { transform: translateY(0); }
+
+      50% { transform: translateY(-13px); }
+
+    }
+
+    /* TRUST STRIP */
+
+    .trust-strip {
+
+      border-top: 1px solid var(--border);
+
+      border-bottom: 1px solid var(--border);
+
+      background: #0b160e;
+
+    }
+
+    .trust-inner {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 25px;
+
+      padding: 23px 0;
+
+      flex-wrap: wrap;
+
+    }
+
+    .trust-item {
+
+      color: #a8b4a6;
+
+      font-size: 11px;
+
+      font-weight: 700;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 9px;
+
+    }
+
+    .trust-item span {
+
+      color: var(--lime);
+
+      font-size: 16px;
+
     }
 
     /* OPPORTUNITIES */
 
     .opportunity-grid {
+
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+
+      grid-template-columns: repeat(3, 1fr);
+
       gap: 17px;
+
     }
 
     .opportunity-card {
-      background: var(--card);
+
+      background: linear-gradient(145deg, #142218, #0d1810);
+
       border: 1px solid var(--border);
-      padding: 27px;
-      border-radius: 14px;
-      transition: .25s ease;
+
+      border-radius: 17px;
+
+      padding: 28px 25px;
+
+      min-height: 245px;
+
+      transition: .3s;
+
     }
 
     .opportunity-card:hover {
-      transform: translateY(-6px);
+
+      transform: translateY(-5px);
+
       border-color: rgba(184,233,75,.4);
-      background: var(--card2);
+
     }
 
     .card-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 49px;
-      height: 49px;
-      background: rgba(184,233,75,.11);
+
+      width: 46px;
+
+      height: 46px;
+
+      display: grid;
+
+      place-items: center;
+
       border-radius: 12px;
-      font-size: 23px;
+
+      background: rgba(184,233,75,.1);
+
+      color: var(--lime);
+
+      font-size: 21px;
+
       margin-bottom: 25px;
+
     }
 
     .opportunity-card h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 18px;
-      margin-bottom: 12px;
+
+      font-size: 17px;
+
+      margin-bottom: 10px;
+
     }
 
     .opportunity-card p {
+
       color: var(--muted);
+
       font-size: 12px;
-      margin-bottom: 22px;
+
+      line-height: 1.8;
+
     }
 
     .card-link {
+
+      display: inline-block;
+
+      margin-top: 19px;
+
       color: var(--lime);
+
       font-size: 11px;
+
       font-weight: 800;
+
     }
 
     /* HOW IT WORKS */
 
     .steps-section {
-      background: var(--bg2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+
+      background:
+
+        radial-gradient(ellipse at 85% 50%, rgba(105,153,58,.08), transparent 40%),
+
+        #0b160e;
+
     }
 
     .steps-grid {
+
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
+
+      grid-template-columns: repeat(4, 1fr);
+
+      gap: 15px;
+
     }
 
     .step {
-      padding: 25px 19px;
-      border-top: 2px solid rgba(184,233,75,.45);
-      background: var(--card);
-      border-radius: 0 0 12px 12px;
+
+      padding: 25px 20px;
+
+      border: 1px solid var(--border);
+
+      border-radius: 14px;
+
+      background: rgba(255,255,255,.018);
+
     }
 
     .step-number {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 34px;
-      font-weight: 800;
+
       color: var(--lime);
-      margin-bottom: 20px;
+
+      font-size: 32px;
+
+      font-weight: 800;
+
+      letter-spacing: -2px;
+
+      margin-bottom: 25px;
+
     }
 
     .step h3 {
+
       font-size: 15px;
+
       margin-bottom: 9px;
+
     }
 
     .step p {
+
       color: var(--muted);
+
+      font-size: 12px;
+
+      line-height: 1.8;
+
+    }
+
+    /* CRYPTO */
+
+    .crypto-section {
+
+      overflow: hidden;
+
+    }
+
+    .crypto-box {
+
+      position: relative;
+
+      padding: 65px;
+
+      border-radius: 24px;
+
+      border: 1px solid rgba(184,233,75,.2);
+
+      background:
+
+        radial-gradient(circle at 90% 50%, rgba(184,233,75,.13), transparent 35%),
+
+        linear-gradient(120deg, #132319, #0c170f);
+
+      display: grid;
+
+      grid-template-columns: 1.1fr .9fr;
+
+      align-items: center;
+
+      gap: 40px;
+
+    }
+
+    .crypto-box h2 {
+
+      font-size: clamp(32px, 4vw, 48px);
+
+      line-height: 1.13;
+
+      letter-spacing: -2px;
+
+      margin: 18px 0;
+
+    }
+
+    .crypto-box p {
+
+      color: var(--muted);
+
+      font-size: 14px;
+
+      max-width: 480px;
+
+      line-height: 1.9;
+
+    }
+
+    .crypto-symbol {
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      position: relative;
+
+      min-height: 220px;
+
+    }
+
+    .coin {
+
+      width: 175px;
+
+      height: 175px;
+
+      border-radius: 50%;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      background: radial-gradient(circle at 30% 25%, #e0ff9a, #8bbf34 65%, #456b19);
+
+      box-shadow: 0 0 75px rgba(184,233,75,.2), inset -12px -12px 25px rgba(0,0,0,.2);
+
+      color: #10200c;
+
+      font-size: 36px;
+
+      font-weight: 800;
+
+      letter-spacing: -3px;
+
+      transform: rotate(-12deg);
+
+    }
+
+    .coin-ring {
+
+      position: absolute;
+
+      width: 235px;
+
+      height: 235px;
+
+      border: 1px solid rgba(184,233,75,.3);
+
+      border-radius: 50%;
+
+    }
+
+    .coin-ring::after {
+
+      content: "";
+
+      position: absolute;
+
+      inset: 16px;
+
+      border: 1px dashed rgba(184,233,75,.25);
+
+      border-radius: 50%;
+
+    }
+
+    .network-label {
+
+      position: absolute;
+
+      bottom: -2px;
+
+      color: var(--lime);
+
       font-size: 11px;
+
+      font-weight: 800;
+
+      letter-spacing: 2px;
+
+    }
+
+    /* MEMBERSHIP */
+
+    .membership-section {
+
+      background: #0b160e;
+
+    }
+
+    .membership-card {
+
+      max-width: 570px;
+
+      margin: auto;
+
+      border: 1px solid rgba(184,233,75,.3);
+
+      background: linear-gradient(145deg, #17261a, #0d1810);
+
+      border-radius: 22px;
+
+      padding: 39px;
+
+      text-align: center;
+
+      box-shadow: 0 20px 70px rgba(0,0,0,.25);
+
+    }
+
+    .membership-card h3 {
+
+      font-size: 23px;
+
+      margin: 12px 0;
+
+    }
+
+    .price {
+
+      font-size: 53px;
+
+      font-weight: 800;
+
+      letter-spacing: -3px;
+
+      color: var(--lime);
+
+      margin: 20px 0 3px;
+
+    }
+
+    .price small {
+
+      font-size: 14px;
+
+      letter-spacing: 0;
+
+    }
+
+    .membership-subtitle {
+
+      color: var(--muted);
+
+      font-size: 12px;
+
+    }
+
+    .membership-features {
+
+      text-align: left;
+
+      list-style: none;
+
+      margin: 29px 0;
+
+      display: grid;
+
+      gap: 13px;
+
+    }
+
+    .membership-features li {
+
+      font-size: 13px;
+
+      color: #d5ded3;
+
+    }
+
+    .membership-features li::before {
+
+      content: "✓";
+
+      color: var(--lime);
+
+      font-weight: 900;
+
+      margin-right: 11px;
+
+    }
+
+    .membership-card .btn {
+
+      width: 100%;
+
+    }
+
+    .membership-note {
+
+      font-size: 10px;
+
+      color: #829080;
+
+      margin-top: 16px;
+
     }
 
     /* ECOSYSTEM */
 
     .ecosystem-grid {
+
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 18px;
+
     }
 
     .ecosystem-card {
-      min-height: 330px;
-      position: relative;
-      overflow: hidden;
-      border-radius: 17px;
-      padding: 37px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      background-size: cover;
-      background-position: center;
+
       border: 1px solid var(--border);
-    }
 
-    .ecosystem-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(0deg, rgba(4,11,6,.98), rgba(4,11,6,.12));
-    }
+      background: var(--card);
 
-    .ecosystem-card > * {
-      position: relative;
-      z-index: 1;
-    }
+      border-radius: 17px;
 
-    .studio {
-      background-image: url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85');
-    }
+      padding: 29px;
 
-    .zep {
-      background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=85');
-    }
-
-    .ecosystem-card small {
-      color: var(--lime);
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
     }
 
     .ecosystem-card h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 29px;
-      margin-bottom: 10px;
+
+      font-size: 19px;
+
+      margin-bottom: 9px;
+
     }
 
     .ecosystem-card p {
-      color: #c2cec0;
+
       font-size: 12px;
-      max-width: 470px;
-      margin-bottom: 20px;
+
+      color: var(--muted);
+
+      line-height: 1.8;
+
     }
 
-    /* VISION */
+    .ecosystem-card a {
 
-    .vision {
-      background:
-        linear-gradient(90deg, rgba(7,17,11,.98), rgba(7,17,11,.83)),
-        url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=85') center/cover;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .vision-inner {
-      max-width: 800px;
-      text-align: center;
-      margin: auto;
-    }
-
-    .vision-inner h2 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(35px, 5vw, 59px);
-      letter-spacing: -2.5px;
-      line-height: 1.12;
-      margin-bottom: 23px;
-    }
-
-    .vision-inner p {
-      color: #c0cbbd;
-      font-size: 14px;
-      margin-bottom: 20px;
-    }
-
-    .vision-note {
       display: inline-block;
-      border: 1px solid rgba(184,233,75,.3);
+
+      margin-top: 18px;
+
       color: var(--lime);
-      background: rgba(184,233,75,.07);
-      padding: 10px 15px;
-      border-radius: 50px;
-      font-size: 10px;
+
+      font-size: 11px;
+
       font-weight: 800;
+
     }
 
-    /* PARTNER CTA */
+    /* FAQ */
 
-    .partner-cta {
-      background: var(--lime);
-      color: #111a0d;
-      padding: 70px 0;
+    .faq-list {
+
+      max-width: 790px;
+
+      display: grid;
+
+      gap: 10px;
+
     }
 
-    .partner-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 35px;
+    .faq-item {
+
+      border: 1px solid var(--border);
+
+      border-radius: 12px;
+
+      background: var(--card);
+
+      overflow: hidden;
+
     }
 
-    .partner-inner h2 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(30px, 4vw, 45px);
-      letter-spacing: -1.8px;
-      line-height: 1.15;
-      max-width: 650px;
-      margin-bottom: 10px;
-    }
+    .faq-item summary {
 
-    .partner-inner p {
-      color: rgba(17,26,13,.75);
+      cursor: pointer;
+
+      list-style: none;
+
+      padding: 20px 22px;
+
       font-size: 13px;
+
+      font-weight: 700;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      gap: 15px;
+
     }
 
-    .btn-dark {
-      background: #101a0d;
-      color: white;
-      flex-shrink: 0;
+    .faq-item summary::-webkit-details-marker {
+
+      display: none;
+
     }
 
-    .btn-dark:hover {
-      background: #24361c;
-      transform: translateY(-2px);
+    .faq-item summary::after {
+
+      content: "+";
+
+      color: var(--lime);
+
+      font-size: 20px;
+
+    }
+
+    .faq-item[open] summary::after {
+
+      content: "−";
+
+    }
+
+    .faq-answer {
+
+      padding: 0 22px 21px;
+
+      color: var(--muted);
+
+      font-size: 12px;
+
+      line-height: 1.9;
+
+    }
+
+    /* FINAL CTA */
+
+    .final-cta {
+
+      text-align: center;
+
+      padding: 95px 20px;
+
+      background:
+
+        radial-gradient(ellipse at center, rgba(184,233,75,.12), transparent 60%),
+
+        #0b160e;
+
+      border-top: 1px solid var(--border);
+
+    }
+
+    .final-cta h2 {
+
+      font-size: clamp(35px, 5vw, 59px);
+
+      letter-spacing: -3px;
+
+      line-height: 1.1;
+
+      margin: 18px auto;
+
+      max-width: 700px;
+
+    }
+
+    .final-cta p {
+
+      max-width: 480px;
+
+      margin: 0 auto 27px;
+
+      color: var(--muted);
+
+      font-size: 14px;
+
     }
 
     /* FOOTER */
 
     footer {
-      background: #050c07;
-      padding: 70px 0 25px;
+
+      background: #060d08;
+
+      border-top: 1px solid var(--border);
+
+      padding: 45px 0 25px;
+
     }
 
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1fr;
-      gap: 40px;
-      padding-bottom: 55px;
+    .footer-main {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      gap: 35px;
+
+      flex-wrap: wrap;
+
+      padding-bottom: 38px;
+
+    }
+
+    .footer-brand {
+
+      max-width: 300px;
+
     }
 
     .footer-brand p {
-      max-width: 310px;
+
       color: var(--muted);
+
       font-size: 12px;
-      margin-top: 20px;
+
+      margin-top: 16px;
+
+      line-height: 1.8;
+
     }
 
-    .footer-column h4 {
-      color: white;
-      font-size: 12px;
-      margin-bottom: 19px;
+    .footer-links {
+
+      display: flex;
+
+      gap: 55px;
+
+      flex-wrap: wrap;
+
+    }
+
+    .footer-column {
+
+      display: grid;
+
+      align-content: start;
+
+      gap: 12px;
+
+    }
+
+    .footer-column strong {
+
+      font-size: 11px;
+
+      color: var(--lime);
+
+      letter-spacing: 1px;
+
+      margin-bottom: 4px;
+
     }
 
     .footer-column a {
-      display: block;
-      color: #9eab9c;
+
       font-size: 11px;
-      margin-bottom: 12px;
-      transition: .2s;
+
+      color: #a4b0a2;
+
     }
 
     .footer-column a:hover {
+
       color: var(--lime);
+
     }
 
     .footer-bottom {
+
+      padding-top: 20px;
+
       border-top: 1px solid var(--border);
-      padding-top: 22px;
+
       display: flex;
+
       justify-content: space-between;
-      gap: 20px;
+
+      gap: 15px;
+
       flex-wrap: wrap;
-      color: #718070;
+
+      color: #788477;
+
       font-size: 10px;
-    }
 
-    .footer-socials {
-      display: flex;
-      gap: 20px;
-    }
-
-    .footer-socials a {
-      color: #b4c0b1;
-    }
-
-    /* TABLET */
-
-    @media (max-width: 1000px) {
-      .nav-links {
-        gap: 14px;
-      }
-
-      .nav-links a {
-        font-size: 11px;
-      }
-
-      .opportunity-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .steps-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .featured-content {
-        padding: 35px;
-      }
-
-      .footer-grid {
-        grid-template-columns: 1.5fr 1fr 1fr;
-      }
     }
 
     /* MOBILE */
 
-    @media (max-width: 760px) {
+    @media(max-width: 900px) {
+
+      .nav-links {
+
+        gap: 17px;
+
+      }
+
+      .hero-grid {
+
+        gap: 15px;
+
+      }
+
+      .hero h1 {
+
+        font-size: 58px;
+
+      }
+
+      .crypto-box {
+
+        padding: 40px;
+
+      }
+
+      .steps-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+      }
+
+    }
+
+    @media(max-width: 720px) {
+
       .container {
-        width: calc(100% - 36px);
+
+        width: min(100% - 34px, 560px);
+
       }
 
       .section {
+
         padding: 75px 0;
+
       }
 
-      .nav {
-        min-height: 70px;
-      }
+      .nav-inner {
 
-      .brand img {
-        width: 41px;
-        height: 41px;
-      }
+        min-height: 68px;
 
-      .brand-name {
-        font-size: 16px;
       }
 
       .menu-toggle {
+
         display: block;
-      }
 
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        right: 0;
-        width: 100%;
-        padding: 20px 25px 25px;
-        background: #09140c;
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .nav-links a {
-        padding: 13px 0;
-        font-size: 13px;
-        border-bottom: 1px solid var(--border);
       }
 
       .nav-actions {
-        margin-left: auto;
+
+        gap: 10px;
+
+      }
+
+      .nav-actions .login-link {
+
+        display: none;
+
       }
 
       .nav-actions .btn {
-        min-height: 39px;
-        padding: 0 12px;
+
+        padding: 11px 13px;
+
         font-size: 10px;
+
+      }
+
+      .nav-links {
+
+        display: none;
+
+        position: absolute;
+
+        top: 68px;
+
+        left: 0;
+
+        right: 0;
+
+        background: #0b160e;
+
+        padding: 22px;
+
+        border-bottom: 1px solid var(--border);
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 0;
+
+      }
+
+      .nav-links.open {
+
+        display: flex;
+
+      }
+
+      .nav-links a {
+
+        padding: 14px 0;
+
+        border-bottom: 1px solid var(--border);
+
+        font-size: 13px;
+
       }
 
       .hero {
+
         min-height: auto;
-        background-position: 60% center;
+
       }
 
-      .hero-content {
-        padding: 85px 0 80px;
+      .hero-grid {
+
+        grid-template-columns: 1fr;
+
+        padding: 70px 0 60px;
+
+        gap: 5px;
+
       }
 
       .hero h1 {
-        font-size: clamp(43px, 10vw, 65px);
-        letter-spacing: -2.8px;
+
+        font-size: clamp(45px, 12vw, 65px);
+
+        letter-spacing: -3.4px;
+
       }
 
       .hero-description {
+
         font-size: 14px;
+
       }
 
-      .movement-inner {
-        justify-content: center;
-        gap: 12px 17px;
+      .hero-visual {
+
+        min-height: 340px;
+
       }
 
-      .movement-inner span {
-        font-size: 9px;
+      .globe-wrap {
+
+        width: min(330px, 85%);
+
       }
 
-      .intro-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
+      .float-card.one {
+
+        right: -4%;
+
       }
 
-      .intro-image {
-        min-height: 350px;
+      .float-card.two {
+
+        left: -4%;
+
       }
 
-      .featured-card {
-        grid-template-columns: 1fr;
+      .trust-inner {
+
+        justify-content: flex-start;
+
+        gap: 17px 24px;
+
       }
 
-      .watch-visual {
-        grid-row: 1;
-        min-height: 370px;
-      }
+      .trust-item {
 
-      .watch-visual img {
-        min-height: 370px;
-      }
+        font-size: 10px;
 
-      .featured-content {
-        padding: 29px;
       }
 
       .opportunity-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
+
+        grid-template-columns: 1fr;
+
       }
 
       .opportunity-card {
-        padding: 20px;
+
+        min-height: auto;
+
       }
 
       .steps-grid {
+
         grid-template-columns: 1fr 1fr;
+
+      }
+
+      .crypto-box {
+
+        grid-template-columns: 1fr;
+
+        padding: 32px 23px;
+
+        gap: 15px;
+
+      }
+
+      .crypto-symbol {
+
+        min-height: 210px;
+
+      }
+
+      .membership-card {
+
+        padding: 30px 22px;
+
       }
 
       .ecosystem-grid {
+
         grid-template-columns: 1fr;
+
       }
 
-      .ecosystem-card {
-        min-height: 300px;
-        padding: 27px;
+      .footer-links {
+
+        gap: 35px;
+
       }
 
-      .partner-inner {
-        align-items: flex-start;
+      .footer-main {
+
         flex-direction: column;
-      }
 
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 35px 20px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .container {
-        width: calc(100% - 30px);
-      }
-
-      .nav-actions .btn {
-        display: none;
-      }
-
-      .hero-content {
-        padding: 75px 0;
-      }
-
-      .hero h1 {
-        font-size: 43px;
-      }
-
-      .hero-label {
-        font-size: 9px;
-        letter-spacing: 1px;
-      }
-
-      .hero-buttons {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .hero-buttons .btn {
-        width: 100%;
-      }
-
-      .hero-note {
-        font-size: 10px;
-      }
-
-      .section-heading h2 {
-        font-size: 35px;
-        letter-spacing: -1.5px;
-      }
-
-      .intro-copy h2 {
-        font-size: 36px;
-      }
-
-      .opportunity-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .opportunity-card {
-        padding: 24px;
-      }
-
-      .steps-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .step {
-        padding: 22px;
-      }
-
-      .reward-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .reward-box {
-        padding: 13px;
-      }
-
-      .reward-box strong {
-        font-size: 26px;
-      }
-
-      .featured-content {
-        padding: 23px;
-      }
-
-      .featured-content h3 {
-        font-size: 36px;
-      }
-
-      .watch-visual,
-      .watch-visual img {
-        min-height: 310px;
-      }
-
-      .ecosystem-card h3 {
-        font-size: 25px;
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .footer-brand {
-        grid-column: 1 / -1;
       }
 
       .footer-bottom {
+
         flex-direction: column;
+
       }
+
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
+    @media(max-width: 390px) {
+
+      .brand-name {
+
+        font-size: 14px;
+
       }
 
-      *,
-      *::before,
-      *::after {
-        transition-duration: .01ms !important;
+      .brand img {
+
+        width: 34px;
+
+        height: 34px;
+
+      }
+
+      .nav-actions .btn {
+
+        padding: 10px;
+
+      }
+
+      .steps-grid {
+
+        grid-template-columns: 1fr;
+
+      }
+
+      .hero-buttons .btn {
+
+        width: 100%;
+
+      }
+
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+
+      *, *::before, *::after {
+
+        scroll-behavior: auto !important;
+
         animation-duration: .01ms !important;
+
+        transition-duration: .01ms !important;
+
       }
+
     }
+
   </style>
+
 </head>
 
 <body>
 
-  <!-- HEADER -->
+  <!-- NAVIGATION -->
 
-  <header>
-    <div class="container nav">
+  <header class="navbar">
+
+    <div class="container nav-inner">
 
       <a href="index.html" class="brand" aria-label="Campus Money home">
+
         <img src="assets/logo.jpeg" alt="Campus Money logo">
+
         <div class="brand-name">CAMPUS<span>MONEY</span></div>
+
       </a>
 
       <nav class="nav-links" id="navLinks">
+
         <a href="index.html">Home</a>
+
+        <a href="opportunities.html">Opportunities</a>
+
+        <a href="#how-it-works">How It Works</a>
+
         <a href="about.html">About</a>
-        <a href="auth.html">Opportunities</a>
-        <a href="#ecosystem">Our Ecosystem</a>
-        <a href="contact.html">Contact</a>
+
       </nav>
 
       <div class="nav-actions">
+
+        <a href="auth.html" class="login-link">Sign In</a>
+
         <a href="auth.html" class="btn btn-primary">Join Campus Money ↗</a>
+
         <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
       </div>
 
     </div>
+
   </header>
 
   <main>
@@ -1222,430 +1957,833 @@
     <!-- HERO -->
 
     <section class="hero">
-      <div class="container">
-        <div class="hero-content">
+
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
 
           <div class="hero-label">
-            <span></span>
-            The Global Student Opportunity Network
+
+            <span class="live-dot"></span>
+
+            THE GLOBAL STUDENT ECONOMY
+
           </div>
 
           <h1>
+
             Your Network<br>
-            Has <span>Value.</span><br>
-            Start Earning.
+
+            Has Value.<br>
+
+            <span>Start Earning.</span>
+
           </h1>
 
           <p class="hero-description">
-            Your connections, creativity and ambition can open doors.
-            Campus Money connects students around the world to referral
-            rewards, brand partnerships, earning opportunities and
-            entrepreneurship.
+
+            Discover global company campaigns, participate in earning
+
+            programmes, connect with brands and earn USDC on Base.
+
+            Your opportunities go beyond your campus.
+
           </p>
 
           <div class="hero-buttons">
-            <a href="auth.html" class="btn btn-primary">Join the Network ↗</a>
-            <a href="account.html" class="btn btn-outline">Explore Opportunities</a>
-          </div>
 
-          <div class="hero-note">
-            <div class="hero-note-line"></div>
-            <span><strong>Discover.</strong> Connect. Earn. Build. Grow.</span>
-          </div>
+            <a href="opportunities.html" class="btn btn-primary">
 
-        </div>
-      </div>
-    </section>
+              Explore Opportunities →
 
-    <!-- MOVEMENT STRIP -->
-
-    <div class="movement-strip">
-      <div class="container movement-inner">
-        <span>Discover Opportunities</span>
-        <b>✦</b>
-        <span>Build Connections</span>
-        <b>✦</b>
-        <span>Earn Rewards</span>
-        <b>✦</b>
-        <span>Grow Together</span>
-      </div>
-    </div>
-
-    <!-- INTRODUCTION -->
-
-    <section class="section">
-      <div class="container intro-grid">
-
-        <div class="intro-image">
-          <div class="image-caption">
-            A new generation of students.
-            A new world of opportunities.
-          </div>
-        </div>
-
-        <div class="intro-copy">
-
-          <div class="eyebrow">More than a student network</div>
-
-          <h2>
-            Being a student is an opportunity in itself.
-          </h2>
-
-          <p>
-            Students are more than future employees. They are creators,
-            entrepreneurs, marketers, service providers, innovators and
-            the next generation of business leaders.
-          </p>
-
-          <p>
-            Campus Money exists to help students recognise the value of
-            their networks, develop their potential and discover ways to
-            participate in the global economy.
-          </p>
-
-          <div class="intro-points">
-
-            <div class="intro-point">
-              <span class="check">✓</span>
-              Discover opportunities beyond the classroom.
-            </div>
-
-            <div class="intro-point">
-              <span class="check">✓</span>
-              Connect with brands, businesses and other students.
-            </div>
-
-            <div class="intro-point">
-              <span class="check">✓</span>
-              Turn skills, ideas and connections into possibilities.
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- FEATURED KOVER AMBASSADOR PROGRAMME -->
-
-    <section class="section featured" id="featured">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow">Featured brand opportunity</div>
-
-          <h2>
-            Your connections could be worth <span class="lime">more.</span>
-          </h2>
-
-          <p>
-            Discover opportunities where sharing something you believe
-            in can create value for you, your community and a participating brand.
-          </p>
-        </div>
-
-        <div class="featured-card">
-
-          <div class="featured-content">
-
-            <div class="partner-tag">Campus Money × KOVÉR</div>
-
-            <h3>
-              Share style.<br>
-              Earn <span class="lime">rewards.</span>
-            </h3>
-
-            <p>
-              Become a KOVÉR Ambassador. Once approved, receive a unique
-              referral code and introduce friends, classmates and customers
-              to the KOVÉR watch collection.
-            </p>
-
-            <div class="reward-grid">
-
-              <div class="reward-box">
-                <strong>$10</strong>
-                <span>COMMISSION PER QUALIFYING ORDER</span>
-              </div>
-
-              <div class="reward-box">
-                <strong>5%</strong>
-                <span>CUSTOMER REFERRAL DISCOUNT</span>
-              </div>
-
-            </div>
-
-            <a href="opportunities.html#kover" class="btn btn-primary">
-              Explore Ambassador Programme ↗
             </a>
 
-            <p class="fine-print">
-              Ambassador approval and programme terms apply. Commission
-              is subject to referral tracking, order verification and
-              fulfilment. Earnings are not guaranteed. Payouts depend on
-              the programme's operational payment arrangements.
-            </p>
+            <a href="auth.html" class="btn btn-outline">
+
+              Join the Network
+
+            </a>
 
           </div>
 
-          <!-- REAL KOVER A001 PRODUCT PHOTO -->
+          <p class="hero-note">
 
-          <div class="watch-visual">
+            Built for students worldwide · Crypto-first · Powered by Base
 
-            <img
-              src="assets/Kover%20A001.jpeg"
-              alt="KOVÉR A001 The Heritage watch"
-              loading="lazy"
-              onerror="this.style.display='none';document.getElementById('watchFallback').style.display='flex';"
-            >
+          </p>
 
-            <div id="watchFallback" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:25px;color:#b8e94b;">
-              <div>
-                <strong style="display:block;font-size:25px;">KOVÉR A001</strong>
-                <span style="font-size:12px;color:#ffffff;">Upload Kover A001.jpeg into your assets folder.</span>
-              </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Futuristic global digital network illustration">
+
+          <div class="globe-wrap">
+
+            <div class="orbit"></div>
+
+            <div class="orbit orbit-two"></div>
+
+            <div class="orbit orbit-three"></div>
+
+            <div class="globe">
+
+              <div class="globe-grid"></div>
+
             </div>
 
-            <div class="watch-caption">
-              <strong>KOVÉR A001</strong>
-              <span>The Heritage Collection</span>
+            <div class="globe-core"></div>
+
+            <div class="orbit-dot dot-one"></div>
+
+            <div class="orbit-dot dot-two"></div>
+
+            <div class="orbit-dot dot-three"></div>
+
+            <div class="float-card one">
+
+              <small>GLOBAL OPPORTUNITIES</small>
+
+              <strong>Think Beyond Campus.</strong>
+
+            </div>
+
+            <div class="float-card two">
+
+              <small>REWARD CURRENCY</small>
+
+              <strong>USDC · BASE</strong>
+
             </div>
 
           </div>
 
         </div>
+
       </div>
+
+    </section>
+
+    <!-- PLATFORM IDENTITY -->
+
+    <section class="trust-strip">
+
+      <div class="container trust-inner">
+
+        <div class="trust-item">
+
+          <span>◎</span> Global student network
+
+        </div>
+
+        <div class="trust-item">
+
+          <span>↗</span> Company opportunities
+
+        </div>
+
+        <div class="trust-item">
+
+          <span>◈</span> USDC rewards
+
+        </div>
+
+        <div class="trust-item">
+
+          <span>⌁</span> Built on Base
+
+        </div>
+
+      </div>
+
     </section>
 
     <!-- OPPORTUNITIES -->
 
     <section class="section" id="opportunities">
+
       <div class="container">
 
         <div class="section-heading">
-          <div class="eyebrow">Explore your potential</div>
+
+          <div class="eyebrow">The opportunity network</div>
 
           <h2>
-            Different paths.<br>
-            <span class="lime">One student network.</span>
+
+            Turn connections into
+
+            <span class="lime">opportunities.</span>
+
           </h2>
 
           <p>
-            There is more than one way to create opportunities.
-            Find the path that matches your skills, interests and ambitions.
+
+            Companies are looking for new audiences, creative talent
+
+            and people who can help their businesses grow.
+
+            Discover opportunities to contribute and earn.
+
           </p>
+
         </div>
 
         <div class="opportunity-grid">
 
           <article class="opportunity-card">
-            <div class="card-icon">💸</div>
-            <h3>Refer & Earn</h3>
+
+            <div class="card-icon">◈</div>
+
+            <h3>Crypto & Web3 Campaigns</h3>
+
             <p>
-              Discover brand referral programmes, share unique links or
-              codes and earn eligible commissions from qualifying referrals.
+
+              Discover blockchain companies, Web3 communities,
+
+              digital products and crypto ecosystem campaigns.
+
             </p>
-            <a href="opportunities.html#refer" class="card-link">Explore referrals ↗</a>
+
+            <a href="opportunities.html" class="card-link">
+
+              Explore campaigns →
+
+            </a>
+
           </article>
 
           <article class="opportunity-card">
-            <div class="card-icon">💻</div>
-            <h3>Work & Earn</h3>
+
+            <div class="card-icon">↗</div>
+
+            <h3>Company Referral Programmes</h3>
+
             <p>
-              Put your abilities to work through services, freelance
-              opportunities, projects and practical experiences.
+
+              Introduce products and services to genuine customers
+
+              and earn commissions on verified qualifying referrals.
+
             </p>
-            <a href="https://www.zepswipe.com" target="_blank" rel="noopener" class="card-link">Discover Zep Swipe ↗</a>
+
+            <a href="opportunities.html" class="card-link">
+
+              Discover referrals →
+
+            </a>
+
           </article>
 
           <article class="opportunity-card">
-            <div class="card-icon">🚀</div>
-            <h3>Build & Grow</h3>
+
+            <div class="card-icon">✳</div>
+
+            <h3>Brand Partnerships</h3>
+
             <p>
-              Have a business idea? Explore support to develop your idea,
-              establish a brand and take your first steps into business.
+
+              Participate in sponsored campaigns, brand promotions,
+
+              content opportunities and ambassador programmes.
+
             </p>
-            <a href="https://studentstartupstudio.com" target="_blank" rel="noopener" class="card-link">Explore startup support ↗</a>
+
+            <a href="opportunities.html" class="card-link">
+
+              Discover partnerships →
+
+            </a>
+
           </article>
 
           <article class="opportunity-card">
-            <div class="card-icon">🤝</div>
-            <h3>Partner & Connect</h3>
+
+            <div class="card-icon">◎</div>
+
+            <h3>Digital Affiliate Programmes</h3>
+
             <p>
-              Connect with businesses and brands looking to reach,
-              collaborate with and create value for student communities.
+
+              Promote selected software, digital products,
+
+              subscriptions and services through approved campaigns.
+
             </p>
-            <a href="contact.html" class="card-link">Become a partner ↗</a>
+
+            <a href="opportunities.html" class="card-link">
+
+              Explore programmes →
+
+            </a>
+
+          </article>
+
+          <article class="opportunity-card">
+
+            <div class="card-icon">⌘</div>
+
+            <h3>Student Growth Campaigns</h3>
+
+            <p>
+
+              Help businesses reach student communities through
+
+              approved research, engagement and promotional projects.
+
+            </p>
+
+            <a href="opportunities.html" class="card-link">
+
+              Find opportunities →
+
+            </a>
+
+          </article>
+
+          <article class="opportunity-card">
+
+            <div class="card-icon">✦</div>
+
+            <h3>Creator Opportunities</h3>
+
+            <p>
+
+              Work with participating companies on approved
+
+              social media, content and digital marketing campaigns.
+
+            </p>
+
+            <a href="opportunities.html" class="card-link">
+
+              Discover campaigns →
+
+            </a>
+
           </article>
 
         </div>
+
       </div>
+
     </section>
 
     <!-- HOW IT WORKS -->
 
-    <section class="section steps-section">
+    <section class="section steps-section" id="how-it-works">
+
       <div class="container">
 
         <div class="section-heading">
-          <div class="eyebrow">Your journey starts here</div>
+
+          <div class="eyebrow">Simple by design</div>
 
           <h2>
-            Five steps. <span class="lime">More possibilities.</span>
+
+            Four steps.<br>
+
+            <span class="lime">A world of possibilities.</span>
+
           </h2>
 
           <p>
-            Campus Money is built around helping students move from
-            discovering opportunities to creating their own.
+
+            Campus Money connects students to company opportunities
+
+            and provides a transparent way to participate and receive
+
+            approved rewards.
+
           </p>
+
         </div>
 
         <div class="steps-grid">
 
           <div class="step">
+
             <div class="step-number">01</div>
-            <h3>Discover</h3>
-            <p>Find opportunities, programmes and ideas that interest you.</p>
+
+            <h3>Create Your Account</h3>
+
+            <p>
+
+              Join Campus Money, build your student profile
+
+              and discover opportunities.
+
+            </p>
+
           </div>
 
           <div class="step">
+
             <div class="step-number">02</div>
-            <h3>Connect</h3>
-            <p>Join a network of students, businesses and participating brands.</p>
+
+            <h3>Explore & Participate</h3>
+
+            <p>
+
+              Find suitable company campaigns and apply
+
+              or participate according to their requirements.
+
+            </p>
+
           </div>
 
           <div class="step">
+
             <div class="step-number">03</div>
-            <h3>Earn</h3>
-            <p>Participate in eligible opportunities and earn through your efforts.</p>
+
+            <h3>Complete & Verify</h3>
+
+            <p>
+
+              Complete the required activity. Your referral,
+
+              contribution or work must be verified.
+
+            </p>
+
           </div>
 
           <div class="step">
+
             <div class="step-number">04</div>
-            <h3>Build</h3>
-            <p>Develop your skills, projects, ideas and entrepreneurial ambitions.</p>
-          </div>
 
-          <div class="step">
-            <div class="step-number">05</div>
-            <h3>Grow</h3>
-            <p>Use what you learn and build to unlock new possibilities.</p>
+            <h3>Receive USDC</h3>
+
+            <p>
+
+              Receive eligible approved rewards in USDC
+
+              through your compatible Base wallet.
+
+            </p>
+
           </div>
 
         </div>
+
       </div>
+
+    </section>
+
+    <!-- CRYPTO PAYMENTS -->
+
+    <section class="section crypto-section" id="crypto">
+
+      <div class="container">
+
+        <div class="crypto-box">
+
+          <div>
+
+            <div class="eyebrow">The payment infrastructure</div>
+
+            <h2>
+
+              Earn in <span class="lime">USDC.</span><br>
+
+              Powered by Base.
+
+            </h2>
+
+            <p>
+
+              Campus Money is built around a crypto-first earning
+
+              experience. Student membership and eligible campaign
+
+              rewards use USDC on the Base network.
+
+            </p>
+
+            <p style="margin-top:16px">
+
+              Connect a compatible wallet to make payments and
+
+              receive verified rewards. Network fees may apply.
+
+            </p>
+
+            <a href="auth.html" class="btn btn-primary" style="margin-top:26px">
+
+              Get Started →
+
+            </a>
+
+          </div>
+
+          <div class="crypto-symbol">
+
+            <div class="coin-ring"></div>
+
+            <div class="coin">USDC</div>
+
+            <div class="network-label">
+
+              BASE NETWORK
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- MEMBERSHIP -->
+
+    <section class="section membership-section" id="membership">
+
+      <div class="container">
+
+        <div class="section-heading" style="text-align:center;margin-left:auto;margin-right:auto">
+
+          <div class="eyebrow">Campus Money Plus</div>
+
+          <h2>
+
+            Unlock your
+
+            <span class="lime">earning network.</span>
+
+          </h2>
+
+          <p style="margin:auto">
+
+            One membership. Access to eligible premium opportunities
+
+            and additional earning tools.
+
+          </p>
+
+        </div>
+
+        <div class="membership-card">
+
+          <div class="eyebrow">PLUS MEMBERSHIP</div>
+
+          <h3>Campus Money Plus</h3>
+
+          <div class="price">
+
+            $9.99 <small>USDC</small>
+
+          </div>
+
+          <p class="membership-subtitle">
+
+            One-time membership · No recurring subscription
+
+          </p>
+
+          <ul class="membership-features">
+
+            <li>Access to eligible premium earning opportunities</li>
+
+            <li>Personal referral links where supported</li>
+
+            <li>Detailed referral and conversion tracking</li>
+
+            <li>Advanced application and earnings tracking</li>
+
+            <li>Premium student guides and resources</li>
+
+            <li>Access to your verified earnings records</li>
+
+          </ul>
+
+          <a href="auth.html" class="btn btn-primary">
+
+            Join Campus Money →
+
+          </a>
+
+          <p class="membership-note">
+
+            Free account registration and public opportunity browsing
+
+            are available. Membership does not guarantee acceptance,
+
+            referrals, conversions or earnings.
+
+          </p>
+
+        </div>
+
+      </div>
+
     </section>
 
     <!-- ECOSYSTEM -->
 
     <section class="section" id="ecosystem">
+
       <div class="container">
 
         <div class="section-heading">
-          <div class="eyebrow">Connected opportunities</div>
+
+          <div class="eyebrow">Beyond opportunities</div>
 
           <h2>
-            One vision.<br>
-            <span class="lime">A connected ecosystem.</span>
+
+            More than a platform.<br>
+
+            <span class="lime">A student ecosystem.</span>
+
           </h2>
 
           <p>
-            Campus Money is the wider network connecting students to
-            opportunities. Our ecosystem includes specialised platforms
-            designed to help students take their next steps.
+
+            Campus Money connects students to a wider network
+
+            of tools and pathways to develop their ideas,
+
+            skills and opportunities.
+
           </p>
+
         </div>
 
         <div class="ecosystem-grid">
 
-          <article class="ecosystem-card studio">
-            <small>For aspiring entrepreneurs</small>
+          <div class="ecosystem-card">
+
+            <div class="eyebrow">Build your idea</div>
 
             <h3>Student Startup Studio</h3>
 
             <p>
-              From business ideas to business plans, branding, websites
-              and first customers. Helping students turn ambition into action.
+
+              Helping students with business ideas develop
+
+              their concepts, build brands and launch businesses.
+
             </p>
 
-            <a href="https://studentstartupstudio.com" target="_blank" rel="noopener" class="btn btn-primary">
-              Discover Student Startup Studio ↗
-            </a>
-          </article>
+            <a href="https://studentstartupstudio.com" target="_blank" rel="noopener">
 
-          <article class="ecosystem-card zep">
-            <small>For student services and local deals</small>
+              Explore Startup Studio ↗
+
+            </a>
+
+          </div>
+
+          <div class="ecosystem-card">
+
+            <div class="eyebrow">Student economy</div>
 
             <h3>Zep Swipe</h3>
 
             <p>
-              Connecting African students, starting in South Africa,
-              with service opportunities, customers and participating
-              business deals.
+
+              An Africa-first student economy for discovering
+
+              student services, local deals and business opportunities.
+
             </p>
 
-            <a href="https://www.zepswipe.com" target="_blank" rel="noopener" class="btn btn-primary">
-              Discover Zep Swipe ↗
+            <a href="https://www.zepswipe.com" target="_blank" rel="noopener">
+
+              Explore Zep Swipe ↗
+
             </a>
-          </article>
 
-        </div>
-      </div>
-    </section>
-
-    <!-- LONG-TERM VISION -->
-
-    <section class="section vision">
-      <div class="container">
-
-        <div class="vision-inner">
-
-          <div class="eyebrow">The bigger picture</div>
-
-          <h2>
-            Building towards a more connected
-            <span class="lime">student economy.</span>
-          </h2>
-
-          <p>
-            Our long-term vision is to help create an economy where
-            students can connect, exchange value, access opportunities
-            and build together across borders.
-          </p>
-
-          <p>
-            Part of that future vision includes exploring a digital
-            currency designed to support the African student economy
-            as the ecosystem develops.
-          </p>
-
-          <div class="vision-note">
-            LONG-TERM VISION · NOT YET LAUNCHED
           </div>
 
         </div>
+
       </div>
+
     </section>
 
-    <!-- BUSINESS PARTNER CTA -->
+    <!-- FAQ -->
 
-    <section class="partner-cta">
-      <div class="container partner-inner">
+    <section class="section" id="faq">
 
-        <div>
-          <h2>Reach students. Create opportunities. Grow together.</h2>
+      <div class="container">
 
-          <p>
-            Are you a brand, business or organisation interested in
-            connecting with the next generation?
-          </p>
+        <div class="section-heading">
+
+          <div class="eyebrow">Frequently asked questions</div>
+
+          <h2>
+
+            Everything starts
+
+            <span class="lime">with opportunity.</span>
+
+          </h2>
+
         </div>
 
-        <a href="contact.html" class="btn btn-dark">
-          Partner With Campus Money ↗
-        </a>
+        <div class="faq-list">
+
+          <details class="faq-item">
+
+            <summary>What is Campus Money?</summary>
+
+            <div class="faq-answer">
+
+              Campus Money is a global student opportunity marketplace
+
+              connecting students with company campaigns, referral
+
+              programmes, brand partnerships and digital earning opportunities.
+
+            </div>
+
+          </details>
+
+          <details class="faq-item">
+
+            <summary>Who can join Campus Money?</summary>
+
+            <div class="faq-answer">
+
+              Campus Money is designed for students around the world.
+
+              Individual opportunities may have country, age,
+
+              institution or other eligibility requirements.
+
+            </div>
+
+          </details>
+
+          <details class="faq-item">
+
+            <summary>How do students earn?</summary>
+
+            <div class="faq-answer">
+
+              Students participate in approved company programmes,
+
+              complete required activities and receive eligible
+
+              rewards after the relevant results have been verified.
+
+            </div>
+
+          </details>
+
+          <details class="faq-item">
+
+            <summary>Does Campus Money pay in cryptocurrency?</summary>
+
+            <div class="faq-answer">
+
+              Campus Money's intended payment model is USDC on Base.
+
+              Eligible rewards are paid after verification and subject
+
+              to the terms of each opportunity.
+
+            </div>
+
+          </details>
+
+          <details class="faq-item">
+
+            <summary>Do I need a crypto wallet?</summary>
+
+            <div class="faq-answer">
+
+              You can create an account and explore public opportunities
+
+              without connecting a wallet. A compatible Base wallet
+
+              is needed for USDC membership payments and payouts.
+
+            </div>
+
+          </details>
+
+          <details class="faq-item">
+
+            <summary>Is Campus Money Plus a monthly subscription?</summary>
+
+            <div class="faq-answer">
+
+              The proposed Plus membership is a one-time $9.99 USDC
+
+              payment, with no automatic recurring charge.
+
+              Check the membership terms before purchasing.
+
+            </div>
+
+          </details>
+
+          <details class="faq-item">
+
+            <summary>Does joining guarantee that I will earn money?</summary>
+
+            <div class="faq-answer">
+
+              No. Opportunities have their own requirements and selection
+
+              processes. Earnings depend on successful participation,
+
+              verified results and the relevant company payment terms.
+
+            </div>
+
+          </details>
+
+          <details class="faq-item">
+
+            <summary>Can companies partner with Campus Money?</summary>
+
+            <div class="faq-answer">
+
+              Yes. Companies and brands can explore partnerships
+
+              to introduce referral programmes, sponsored campaigns
+
+              and earning opportunities to student communities.
+
+            </div>
+
+          </details>
+
+        </div>
 
       </div>
+
+    </section>
+
+    <!-- FINAL CTA -->
+
+    <section class="final-cta">
+
+      <div class="eyebrow">The future is global</div>
+
+      <h2>
+
+        Your campus is just
+
+        <span class="lime">the beginning.</span>
+
+      </h2>
+
+      <p>
+
+        Connect with opportunities beyond your borders.
+
+        Turn your network into something valuable.
+
+      </p>
+
+      <a href="auth.html" class="btn btn-primary">
+
+        Join Campus Money →
+
+      </a>
+
     </section>
 
   </main>
@@ -1653,88 +2791,139 @@
   <!-- FOOTER -->
 
   <footer>
+
     <div class="container">
 
-      <div class="footer-grid">
+      <div class="footer-main">
 
         <div class="footer-brand">
 
           <a href="index.html" class="brand">
+
             <img src="assets/logo.jpeg" alt="Campus Money logo">
+
             <div class="brand-name">CAMPUS<span>MONEY</span></div>
+
           </a>
 
           <p>
-            Connecting students around the world to opportunities,
-            partnerships, earning possibilities and entrepreneurship.
+
+            A global student opportunity marketplace.
+
+            Discover opportunities, build connections
+
+            and earn USDC.
+
           </p>
 
         </div>
 
-        <div class="footer-column">
-          <h4>Explore</h4>
-          <a href="about.html">About Campus Money</a>
-          <a href="opportunities.html">Opportunities</a>
-          <a href="auth.html">Join the Network</a>
-          <a href="#ecosystem">Our Ecosystem</a>
-        </div>
+        <div class="footer-links">
 
-        <div class="footer-column">
-          <h4>Our Platforms</h4>
-          <a href="https://studentstartupstudio.com" target="_blank" rel="noopener">Student Startup Studio</a>
-          <a href="https://www.zepswipe.com" target="_blank" rel="noopener">Zep Swipe</a>
-          <a href="#featured">KOVÉR Ambassador Programme</a>
-        </div>
+          <div class="footer-column">
 
-        <div class="footer-column">
-          <h4>Connect</h4>
-          <a href="contact.html">Contact Us</a>
-          <a href="https://x.com/campusmoneyhq?s=11" target="_blank" rel="noopener">X / Twitter</a>
-          <a href="https://t.me/+jYkKKBNCIMoyZjY0" target="_blank" rel="noopener">Telegram Community</a>
+            <strong>PLATFORM</strong>
+
+            <a href="index.html">Home</a>
+
+            <a href="opportunities.html">Opportunities</a>
+
+            <a href="about.html">About Us</a>
+
+            <a href="#how-it-works">How It Works</a>
+
+          </div>
+
+          <div class="footer-column">
+
+            <strong>COMMUNITY</strong>
+
+            <a href="auth.html">Join Campus Money</a>
+
+            <a href="https://x.com/campusmoneyhq?s=11" target="_blank" rel="noopener">X / Twitter ↗</a>
+
+            <a href="https://t.me/+jYkKKBNCIMoyZjY0" target="_blank" rel="noopener">Telegram ↗</a>
+
+          </div>
+
+          <div class="footer-column">
+
+            <strong>ECOSYSTEM</strong>
+
+            <a href="https://studentstartupstudio.com" target="_blank" rel="noopener">Startup Studio ↗</a>
+
+            <a href="https://www.zepswipe.com" target="_blank" rel="noopener">Zep Swipe ↗</a>
+
+          </div>
+
         </div>
 
       </div>
 
       <div class="footer-bottom">
+
         <span>© <span id="year"></span> Campus Money. All rights reserved.</span>
 
-        <div class="footer-socials">
-          <a href="about.html">Our Mission</a>
-          <a href="contact.html">Get in Touch</a>
-        </div>
+        <span>Global opportunities. USDC rewards. Built for students.</span>
+
       </div>
 
     </div>
+
   </footer>
 
   <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
 
-    menuToggle.addEventListener('click', function () {
-      const isOpen = navLinks.classList.toggle('active');
+    // MOBILE NAVIGATION
 
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    const menuToggle = document.getElementById("menuToggle");
+
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+
       menuToggle.setAttribute(
-        'aria-label',
-        isOpen ? 'Close navigation' : 'Open navigation'
+
+        "aria-label",
+
+        isOpen ? "Close navigation" : "Open navigation"
+
       );
 
-      menuToggle.textContent = isOpen ? '×' : '☰';
+      menuToggle.textContent = isOpen ? "×" : "☰";
+
     });
 
-    navLinks.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        navLinks.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open navigation');
-        menuToggle.textContent = '☰';
+    // CLOSE MOBILE MENU AFTER NAVIGATION
+
+    document.querySelectorAll(".nav-links a").forEach(function(link) {
+
+      link.addEventListener("click", function() {
+
+        navLinks.classList.remove("open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.setAttribute("aria-label", "Open navigation");
+
+        menuToggle.textContent = "☰";
+
       });
+
     });
 
-    document.getElementById('year').textContent =
+    // CURRENT YEAR
+
+    document.getElementById("year").textContent =
+
       new Date().getFullYear();
+
   </script>
 
 </body>
+
 </html>
